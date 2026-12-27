@@ -15,7 +15,9 @@ def entries(lang, projects, repos):
     notes = json.loads(notes_file.read_text()) if notes_file.exists() else {}
     for story in json.loads((DATA / 'news.json').read_text()):
         title, summary = story[lang]
-        items.append((story['published'], story['id'], title, summary, story['path'], ''))
+        update = story.get('update', {}).get(lang, '')
+        items.append((story['published'], story['id'], title, summary, story['path'],
+                      update, story.get('project', ''), story.get('component', '')))
     archive = DATA / 'releases.json'
     releases = json.loads(archive.read_text()) if archive.exists() else {}
     by_repo = {r: p for p in projects for r in p['repos']}
@@ -29,13 +31,15 @@ def entries(lang, projects, repos):
             continue
         p = by_repo[repo]
         name = p.get('name_' + lang, p['name'])
+        component = ''
         if len(p['repos']) > 1:
-            name += ' App' if repo == 'HA-Apps' else ' Integration'
+            component = 'app' if repo == 'HA-Apps' else 'integration'
+            name += ' ' + component.title()
         title = f"{name} {rel['tag']}"
         note = notes.get(repo, {}).get(rel['tag'], {})
         summary = note.get(lang, '')
         update = note.get('update', {}).get(lang, '')
-        items.append((rel['published'], url, title, summary, 'projects/' + p['id'] + '.html', update))
+        items.append((rel['published'], url, title, summary, 'projects/' + p['id'] + '.html', update, p['id'], component))
     return sorted(items, reverse=True)
 
 
@@ -51,10 +55,12 @@ def render(out, base, lang, projects, repos):
     rows = []
     update_label = 'Beim Update' if de else 'When updating'
     release_label = 'Versionshinweise' if de else 'Release notes'
-    for index, (stamp, uid, headline, summary, path, update) in enumerate(entries(lang, projects, repos)):
+    for index, (stamp, uid, headline, summary, path, update, project, component) in enumerate(entries(lang, projects, repos)):
         published = dt.datetime.fromisoformat(stamp.replace('Z', '+00:00'))
         release = uid.startswith('https://github.com/')
         link = uid if release else base + path
+        if component == 'app' and not release:
+            link = base + 'news.html#' + uid
         description_text = summary or release_label
         if update:
             description_text += f' {update_label}: {update}'
@@ -66,14 +72,41 @@ def render(out, base, lang, projects, repos):
             ET.SubElement(item, 'guid', isPermaLink='false').text = uid if release else base+'news.html#'+uid
         day = published.strftime('%d.%m.%Y' if de else '%Y-%m-%d')
         action = f'<a href="{escape(uid)}">{release_label} ↗</a>' if release else ''
+        if component == 'app' and not release:
+            changelog = 'CHANGELOG.de.md' if de else 'CHANGELOG.md'
+            action = f'<a href="https://github.com/bertel2020/HA-Apps/blob/main/zeitarchiv/{changelog}">{release_label} ↗</a>'
         anchor = '' if release else f' id="{escape(uid)}"'
         text = f'<p>{escape(summary)}</p>' if summary else ''
         if update:
             text += f'<p class="release-update"><strong>{update_label}</strong> {escape(update)}</p>'
-        rows.append(f'''<article class="story"{anchor}><time datetime="{escape(stamp)}">{day}</time>
+        attributes = f' data-project="{escape(project)}" data-component="{component}"' if project else ''
+        rows.append(f'''<article class="story"{anchor}{attributes}><time datetime="{escape(stamp)}">{day}</time>
 <div><h2><a href="{escape(path)}">{escape(headline)}</a></h2>{text}</div>{action}</article>''')
     ET.ElementTree(rss).write(out/'rss.xml', encoding='utf-8', xml_declaration=True)
     label = 'RSS abonnieren' if de else 'Subscribe via RSS'
+    options = []
+    for project in sorted(projects, key=lambda p: p.get('name_' + lang, p['name']).casefold()):
+        name = project.get('name_' + lang, project['name'])
+        components = ' data-components' if len(project['repos']) > 1 else ''
+        options.append(f'<option value="{escape(project["id"])}"{components}>{escape(name)}</option>')
+    filters = f"""<form id="news-filters" class="news-filters" hidden>
+<label>{'Projekt' if de else 'Project'}
+<select name="project">
+<option value="">{'Alle Projekte' if de else 'All projects'}</option>
+{''.join(options)}
+</select></label>
+<label hidden>{'Komponente' if de else 'Component'}
+<select name="component">
+<option value="">{'App und Integration' if de else 'App and integration'}</option>
+<option value="app">App</option>
+<option value="integration">Integration</option>
+</select></label>
+<label class="update-filter"><input type="checkbox" name="updates" value="1">
+{'Nur mit Update-Hinweis' if de else 'Only with update instructions'}</label>
+<button type="reset" class="btn btn-outline">{'Zurücksetzen' if de else 'Reset'}</button>
+</form>
+<p id="news-status" role="status" hidden></p>"""
     return title, description, f'''<section class="wrap insight-top"><div class="insight-heading">
 <div><h1>{title}</h1><p>{description}</p></div><a class="btn" href="rss.xml">{label}</a></div>
+{filters}
 {''.join(rows)}</section>'''

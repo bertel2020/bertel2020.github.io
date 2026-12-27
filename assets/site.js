@@ -55,3 +55,69 @@ document.addEventListener('DOMContentLoaded', () => {
   search.addEventListener('input', filter);
   filter();
 });
+
+const newsFilters = document.querySelector('#news-filters');
+if (newsFilters) {
+  const { project, component, updates } = newsFilters.elements;
+  const stories = document.querySelectorAll('.story');
+  const status = document.querySelector('#news-status');
+  const languageLink = document.querySelector('.navlinks .lang');
+  const languagePath = languageLink.getAttribute('href');
+  const german = document.documentElement.lang === 'de';
+
+  function showNews() {
+    const hasComponents = project.selectedOptions[0].hasAttribute('data-components');
+    component.closest('label').hidden = !hasComponents;
+    if (!hasComponents) component.value = '';
+
+    let count = 0;
+    for (const story of stories) {
+      const match = (!project.value || story.dataset.project === project.value)
+        && (!component.value || story.dataset.component === component.value)
+        && (!updates.checked || story.querySelector('.release-update'));
+      story.hidden = !match;
+      if (match) count++;
+    }
+    const label = german ? (count === 1 ? 'Meldung' : 'Meldungen') : (count === 1 ? 'item' : 'items');
+    status.textContent = count ? count + ' ' + label
+      : german ? 'Keine passenden Meldungen gefunden.' : 'No matching news found.';
+    status.hidden = !project.value && !updates.checked;
+  }
+
+  function restoreFilters() {
+    const params = new URLSearchParams(location.search);
+    project.value = params.get('project') || '';
+    if (project.selectedIndex < 0) project.value = '';
+    component.value = params.get('component') || '';
+    if (component.selectedIndex < 0) component.value = '';
+    updates.checked = params.get('updates') === '1';
+    showNews();
+    languageLink.setAttribute('href', languagePath + location.search + location.hash);
+  }
+
+  function changeFilters() {
+    showNews();
+    const url = new URL(location.href);
+    for (const field of [project, component, updates]) {
+      url.searchParams.delete(field.name);
+    }
+    for (const [key, value] of new FormData(newsFilters)) {
+      if (value) url.searchParams.set(key, value);
+    }
+    url.hash = '';
+    if (url.href !== location.href) history.pushState(null, '', url);
+    languageLink.setAttribute('href', languagePath + url.search);
+  }
+
+  newsFilters.hidden = false;
+  newsFilters.addEventListener('change', changeFilters);
+  newsFilters.addEventListener('reset', event => {
+    event.preventDefault();
+    project.value = '';
+    component.value = '';
+    updates.checked = false;
+    changeFilters();
+  });
+  window.addEventListener('popstate', restoreFilters);
+  restoreFilters();
+}

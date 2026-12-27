@@ -3,7 +3,137 @@
     "id": "project-insights",
     "published": "2026-12-27T10:47:24Z",
     "path": "insights.html",
-    "de": ["Wie häufig werden die Projekte genutzt?", "Project Insights zeigt Stars, Downloads und freiwillig gemeldete Installationen. Für Zeitarchiv kannst du App und Integration getrennt vergleichen."],
-    "en": ["How many people use the projects?", "Project Insights tracks stars, downloads and opt-in installation reports. You can compare the Zeitarchiv app and integration separately."]
+    "de": [
+      "Wie häufig werden die Projekte genutzt?",
+      "Project Insights zeigt Stars, Downloads und freiwillig gemeldete Installationen. Für Zeitarchiv kannst du App und Integration getrennt vergleichen."
+    ],
+    "en": [
+      "How many people use the projects?",
+      "Project Insights tracks stars, downloads and opt-in installation reports. You can compare the Zeitarchiv app and integration separately."
+    ]
+  },
+  {
+    "id": "zeitarchiv-app-1-71-0",
+    "published": "2026-12-26T00:00:00Z",
+    "path": "projects/zeitarchiv.html",
+    "project": "zeitarchiv",
+    "component": "app",
+    "de": [
+      "Zeitarchiv App 1.71.0",
+      "Die Datenqualität bündelt auffällige Werte nach Ereignis. Das Energiedashboard kann mehrere Zähler für Netzbezug und Einspeisung zusammenfassen."
+    ],
+    "en": [
+      "Zeitarchiv App 1.71.0",
+      "Data quality groups suspicious readings by event. The energy dashboard can combine multiple meters for grid import and feed-in."
+    ]
+  },
+  {
+    "id": "zeitarchiv-app-1-70-1",
+    "published": "2026-12-20T00:00:00Z",
+    "path": "projects/zeitarchiv.html",
+    "project": "zeitarchiv",
+    "component": "app",
+    "de": [
+      "Zeitarchiv App 1.70.1",
+      "Ungültige Zeitstempel legen die Übersicht und die Dashboards nicht mehr lahm. Beim CSV-Import werden solche Zeilen übersprungen."
+    ],
+    "en": [
+      "Zeitarchiv App 1.70.1",
+      "Invalid timestamps no longer break the overview or dashboards. CSV imports skip affected rows."
+    ]
+  },
+  {
+    "id": "zeitarchiv-app-1-70-0",
+    "published": "2026-12-18T00:00:00Z",
+    "path": "projects/zeitarchiv.html",
+    "project": "zeitarchiv",
+    "component": "app",
+    "de": [
+      "Zeitarchiv App 1.70.0",
+      "Mittelwerte werden nach Dauer gewichtet. Die App berechnet ältere Mittelwerte und Zählerzusammenfassungen im Hintergrund neu."
+    ],
+    "en": [
+      "Zeitarchiv App 1.70.0",
+      "Averages are weighted by duration. The app recalculates past averages and meter summaries in the background."
+    ],
+    "update": {
+      "de": "Aktualisiere auch die Zeitarchiv-Integration, damit Ausfallzeiten bei der Mittelwertbildung unberücksichtigt bleiben.",
+      "en": "Update the Zeitarchiv integration as well to exclude outages from averages."
+    }
+  },
+  {
+    "id": "zeitarchiv-app-1-64-0",
+    "published": "2026-12-12T00:00:00Z",
+    "path": "projects/zeitarchiv.html",
+    "project": "zeitarchiv",
+    "component": "app",
+    "de": [
+      "Zeitarchiv App 1.64.0",
+      "Das Energiedashboard zeigt Kalenderwochen und vergleicht sie mit der Vorwoche. Monatsberichte lassen sich als Lade- oder Verbrauchsbericht beschriften."
+    ],
+    "en": [
+      "Zeitarchiv App 1.64.0",
+      "The energy dashboard compares calendar weeks. Monthly reports can be labelled as charging or consumption reports."
+    ]
+  },
+  {
+    "id": "zeitarchiv-app-1-63-0",
+    "published": "2026-12-06T00:00:00Z",
+    "path": "projects/zeitarchiv.html",
+    "project": "zeitarchiv",
+    "component": "app",
+    "de": [
+      "Zeitarchiv App 1.63.0",
+      "Sechs weitere Sprachen stehen als Beta zur Verfügung. Datum und Zahlen passen sich der gewählten Sprache an."
+    ],
+    "en": [
+      "Zeitarchiv App 1.63.0",
+      "Six additional languages are available in beta, with regional date and number formats."
+    ]
+  },
+  {
+    "id": "zeitarchiv-app-1-62-0",
+    "published": "2026-12-05T00:00:00Z",
+    "path": "projects/zeitarchiv.html",
+    "project": "zeitarchiv",
+    "component": "app",
+    "de": [
+      "Zeitarchiv App 1.62.0",
+      "Die Datenpflege erkennt mehrere zu hohe Werte vor einem Zählerrückgang und kann sie gemeinsam markieren."
+    ],
+    "en": [
+      "Zeitarchiv App 1.62.0",
+      "Data maintenance identifies and flags groups of unusually high readings before a meter reading drops."
+    ]
+  },
+  {
+    "id": "zeitarchiv-app-1-61-0",
+    "published": "2026-12-03T00:00:00Z",
+    "path": "projects/zeitarchiv.html",
+    "project": "zeitarchiv",
+    "component": "app",
+    "de": [
+      "Zeitarchiv App 1.61.0",
+      "Der InfluxDB-Import berücksichtigt Zähler, die täglich, monatlich oder jährlich zurückgesetzt werden."
+    ],
+    "en": [
+      "Zeitarchiv App 1.61.0",
+      "InfluxDB import supports meters that reset daily, monthly or yearly."
+    ]
+  },
+  {
+    "id": "zeitarchiv-app-1-60-0",
+    "published": "2026-12-01T00:00:00Z",
+    "path": "projects/zeitarchiv.html",
+    "project": "zeitarchiv",
+    "component": "app",
+    "de": [
+      "Zeitarchiv App 1.60.0",
+      "Das Wetterdashboard berücksichtigt manuell abgelesene Heizzähler über den gesamten Zeitraum zwischen zwei Ablesungen."
+    ],
+    "en": [
+      "Zeitarchiv App 1.60.0",
+      "The weather dashboard accounts for manually read heating meters across the full interval between readings."
+    ]
   }
 ]

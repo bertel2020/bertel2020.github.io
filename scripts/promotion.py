@@ -12,7 +12,7 @@ out.mkdir(exist_ok=True)
 for lang, prefix in [('de', ''), ('en', 'en/')]:
     root = base + prefix
     drafts = []
-    for stamp, uid, title, summary, path, update in news.entries(lang, projects, repos)[:10]:
+    for stamp, uid, title, summary, path, update, _, _ in news.entries(lang, projects, repos)[:10]:
         source = '\n' + uid if uid.startswith('https://') else ''
         if update:
             summary += '\n' + update
