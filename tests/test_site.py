@@ -104,12 +104,15 @@ class Website(unittest.TestCase):
         samples = {'amd64':sample, 'aarch64':dict(sample)}
         result = collector.container_metrics(samples)
         self.assertEqual(result['container_version_downloads'], 2468)
+        self.assertEqual(len(result['container_daily']), 30)
+        self.assertEqual(sum(result['container_daily'].values()), result['container_30d'])
         self.assertEqual([result[f'container_{n}d'] for n in (1,7,30)], [10,70,300])
         samples['aarch64']['version'] = '1.2.2'
         sample['daily'].pop(days[9])
         result = collector.container_metrics(samples)
         self.assertNotIn('container_version_downloads', result)
         self.assertNotIn('container_30d', result)
+        self.assertIsNone(result['container_daily'][days[9]])
         self.assertEqual(result['container_7d'], 70)
 
     def test_video_counts(self):

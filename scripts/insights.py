@@ -50,6 +50,46 @@ def container_cell(repo, row, lang):
     return f'<td class="numeric container-count"><strong>{total}</strong>{"".join(links)}</td>'
 
 
+def container_charts(repos, names, lang):
+    series = {repo: repos.get(repo, {}).get('container_daily', {}) for repo in CONFIG['containers']}
+    dates = sorted({day for values in series.values() for day in values})
+    if not dates:
+        return ''
+
+    charts = []
+    for repo, values in series.items():
+        peak = max((value for value in values.values() if value is not None), default=0)
+        bars = []
+        for day in dates:
+            count = values.get(day)
+            label = f'{date(day, lang)} · {number(count, lang)}'
+            height = 100 * count / peak if count and peak else 0
+            state = 'missing' if count is None else 'zero' if count == 0 else ''
+            bars.append(f'<span class="daily-bar {state}" title="{label}"><i style="height:{height:.3f}%"></i></span>')
+        charts.append(f"""<div class="daily-chart">
+<h3>{e(names[repo])}</h3>
+<div class="daily-plot" aria-hidden="true">
+<div class="daily-scale"><span>{number(peak,lang)}</span><span>0</span></div>
+<div class="daily-bars">{''.join(bars)}</div></div>
+<div class="daily-dates"><span>{date(dates[0],lang)}</span><span>{date(dates[-1],lang)}</span></div>
+</div>""")
+
+    headings = ''.join(f'<th scope="col">{e(names[repo])}</th>' for repo in series)
+    rows = []
+    for day in reversed(dates):
+        cells = ''.join(f'<td>{number(values.get(day),lang)}</td>' for values in series.values())
+        rows.append(f'<tr><th scope="row">{date(day,lang)}</th>{cells}</tr>')
+    title = t(lang,'Downloads pro Tag','Downloads per day')
+    note = t(lang,'Die Skala jeder App reicht von 0 bis zu ihrem höchsten Tageswert. Grau markiert fehlende Daten.',
+             'Each app has its own scale from zero to its highest daily count. Grey marks missing data.')
+    return f"""<div class="daily-downloads">
+<h3>{title}</h3><p>{note}</p>
+<div class="daily-charts">{''.join(charts)}</div>
+<details class="insight-data"><summary>{t(lang,'Alle Tageswerte anzeigen','Show all daily values')}</summary>
+<table><thead><tr><th scope="col">{t(lang,'Datum (UTC)','Date (UTC)')}</th>{headings}</tr></thead>
+<tbody>{''.join(rows)}</tbody></table></details></div>"""
+
+
 def container_summary(repos, names, lang):
     title = t(lang, 'Container-Downloads', 'Container downloads')
     version_label = t(lang, 'Aktuelle Version', 'Current version')
@@ -68,7 +108,7 @@ def container_summary(repos, names, lang):
 <div class="insight-table-wrap" tabindex="0" aria-label="{title}">
 <table class="insight-table container-summary"><thead><tr><th scope="col">App</th>
 <th scope="col">{version_label}</th>{headings}</tr></thead><tbody>{''.join(rows)}</tbody></table>
-</div></div></section>"""
+</div>{container_charts(repos,names,lang)}</div></section>"""
 
 
 def content(l,root):

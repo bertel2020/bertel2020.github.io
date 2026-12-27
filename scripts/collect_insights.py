@@ -97,9 +97,14 @@ def container_metrics(samples):
 
     # GitHub's 30-day chart includes the current, possibly incomplete day.
     today = datetime.date.fromisoformat(DAY)
+    daily = {}
+    for offset in reversed(range(30)):
+        day = (today - datetime.timedelta(days=offset)).isoformat()
+        counts = [sample['daily'].get(day) for sample in samples.values()]
+        daily[day] = sum(counts) if all(count is not None for count in counts) else None
+    metrics['container_daily'] = daily
     for span in (1, 7, 30):
-        dates = [(today - datetime.timedelta(days=i)).isoformat() for i in range(span)]
-        counts = [sample['daily'].get(day) for sample in samples.values() for day in dates]
+        counts = list(daily.values())[-span:]
         if all(count is not None for count in counts):
             metrics[f'container_{span}d'] = sum(counts)
     return metrics
