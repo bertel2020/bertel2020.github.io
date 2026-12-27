@@ -394,3 +394,37 @@ main{overflow-wrap:break-word}
   .news-filters label:not(.update-filter) { width: 100%; }
   .news-filters .btn { padding-inline: 12px; }
 }
+
+.install-section { margin-bottom: 22px; }
+.install-requirements, .install-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 32px;
+}
+.install-requirements { margin: 0 0 24px; }
+.install-requirements dt, .install-step h3 {
+  font-size: 16px;
+  font-weight: 650;
+  margin: 0 0 6px;
+}
+.install-requirements dd {
+  margin: 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.install-step {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+.install-step:only-child { grid-column: 1 / -1; }
+.install-step p { max-width: 72ch; margin: 0 0 16px; }
+.install-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 10px;
+}
+.install-links a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 760px) {
+  .install-requirements, .install-steps { grid-template-columns: 1fr; }
+}

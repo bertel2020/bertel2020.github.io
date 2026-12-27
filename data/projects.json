@@ -4,6 +4,12 @@
     "name": "HA Housekeeper",
     "category": "system",
     "kind": "integration",
+    "installation": {
+      "minimum_ha": "2026.8.0",
+      "domain": "ha_housekeeper",
+      "de": "Du brauchst keine zusätzliche Hardware. Für Wartungsarbeiten benötigst du ein Administratorkonto.",
+      "en": "No additional hardware is required. Maintenance tasks require an administrator account."
+    },
     "repos": [
       "HA-Housekeeper"
     ],
@@ -224,6 +230,11 @@
     "name": "Zeitarchiv",
     "category": "energy",
     "kind": "bundle",
+    "installation": {
+      "domain": "zeitarchiv",
+      "de": "Ein System mit Home Assistant Supervisor und App-Store auf amd64 oder aarch64. Die Integration muss die App im Netzwerk erreichen können.",
+      "en": "A system with Home Assistant Supervisor and the app store on amd64 or aarch64. The integration needs network access to the app."
+    },
     "repos": [
       "HA-Apps",
       "HA-Zeitarchiv"
@@ -409,6 +420,10 @@
     "name": "Device Proxy",
     "category": "connect",
     "kind": "app",
+    "installation": {
+      "de": "Home Assistant OS auf amd64 oder aarch64. Verbinde dein USB- oder serielles Gerät oder halte die Netzwerkadresse des Geräts bereit.",
+      "en": "Home Assistant OS on amd64 or aarch64. Connect your USB or serial device or have its network address ready."
+    },
     "repos": [
       "HA-Device-Proxy"
     ],
@@ -458,6 +473,12 @@
     "name": "EnOcean Eltako",
     "category": "connect",
     "kind": "integration",
+    "installation": {
+      "minimum_ha": "2026.9.0",
+      "domain": "enocean_eltako",
+      "de": "Ein EnOcean-Gateway, etwa FGW14-USB, FAM-USB, PioTek MGW-ETH, Symcon EnOcean LAN Gateway oder ein ESP2-/ESP3-Gateway. USB-Gateways lassen sich auch über ser2net anbinden.",
+      "en": "An EnOcean gateway such as FGW14-USB, FAM-USB, PioTek MGW-ETH, Symcon EnOcean LAN Gateway or an ESP2/ESP3 gateway. USB gateways also work through ser2net."
+    },
     "repos": [
       "HA-Enocean-Eltako"
     ],
@@ -503,6 +524,12 @@
     "name_en": "FRITZ!Box Network",
     "category": "connect",
     "kind": "integration",
+    "installation": {
+      "minimum_ha": "2026.8.0",
+      "domain": "fritzbox_network",
+      "de": "Eine erreichbare FRITZ!Box mit aktiviertem TR-064. Lege einen Benutzer mit der Berechtigung „FRITZ!Box Einstellungen“ an.",
+      "en": "A reachable FRITZ!Box with TR-064 enabled. Create a user with permission to access FRITZ!Box settings."
+    },
     "repos": [
       "HA-fritzbox_network"
     ],
@@ -550,6 +577,12 @@
     "name_en": "FRITZ!Box Phone",
     "category": "connect",
     "kind": "integration",
+    "installation": {
+      "minimum_ha": "2025.10.0",
+      "domain": "fritzbox_phone",
+      "de": "Eine FRITZ!Box mit aktiviertem TR-064 und einem Benutzer mit Zugriff auf die FRITZ!Box-Einstellungen. Für den Anrufmonitor wähle einmal #96*5* an einem angeschlossenen Telefon.",
+      "en": "A FRITZ!Box with TR-064 enabled and a user authorised to access its settings. To enable call monitoring, dial #96*5* once on a connected phone."
+    },
     "repos": [
       "HA-fritzbox_phone"
     ],
@@ -596,6 +629,12 @@
     "name": "Proxon FWT",
     "category": "climate",
     "kind": "integration",
+    "installation": {
+      "minimum_ha": "2026.9.0",
+      "domain": "proxon_modbus",
+      "de": "Eine Proxon FWT 1.0 mit Modbus-Modul. Verbinde das Gateway über Modbus TCP oder per USB-RS-485-Adapter über Modbus RTU.",
+      "en": "A Proxon FWT 1.0 with a Modbus module. Connect the gateway over Modbus TCP or use a USB-to-RS-485 adapter for Modbus RTU."
+    },
     "repos": [
       "HA-Proxon_FWT"
     ],
@@ -640,6 +679,12 @@
     "name": "Kostal Piko",
     "category": "energy",
     "kind": "integration",
+    "installation": {
+      "minimum_ha": "2025.8.0",
+      "domain": "kostal",
+      "de": "Ein PIKO 3.0 bis 10.1 der ersten Generation mit erreichbarer Weboberfläche unter /index.fhtml. PIKO IQ und PLENTICORE plus werden nicht unterstützt.",
+      "en": "A first-generation PIKO 3.0 to 10.1 with the web interface reachable at /index.fhtml. PIKO IQ and PLENTICORE plus are unsupported."
+    },
     "repos": [
       "HA-kostal_piko"
     ],
@@ -674,6 +719,12 @@
     "name": "EDL21 / SML",
     "category": "energy",
     "kind": "integration",
+    "installation": {
+      "minimum_ha": "2026.12.0",
+      "domain": "edl21",
+      "de": "Ein Stromzähler mit optischer SML-Schnittstelle und Lesekopf mit 9600 Baud. Verbinde ihn über USB oder ser2net. Zähler mit ausschließlich D0/IEC 62056-21 ASCII sind inkompatibel.",
+      "en": "An electricity meter with an optical SML interface and a 9600 baud reading head. Connect over USB or ser2net. Meters with only D0/IEC 62056-21 ASCII are incompatible."
+    },
     "repos": [
       "HA-EDL21"
     ],
@@ -708,6 +759,12 @@
     "name": "BWT AQA Perla",
     "category": "climate",
     "kind": "integration",
+    "installation": {
+      "minimum_ha": "2026.10.0",
+      "domain": "bwt_aqa_perla",
+      "de": "Eine BWT AQA Perla mit serieller Schnittstelle. Nutze einen USB-Seriell- oder UART-Adapter oder eine transparente TCP-Bridge wie ser2net.",
+      "en": "A BWT AQA Perla with a serial interface. Use a USB-to-serial or UART adapter, or a transparent TCP bridge such as ser2net."
+    },
     "repos": [
       "HA-bwt_aqa_perla"
     ],
@@ -742,6 +799,12 @@
     "name": "TP-Link Switch",
     "category": "connect",
     "kind": "integration",
+    "installation": {
+      "minimum_ha": "2026.10.0",
+      "domain": "tplink_switch_snmp",
+      "de": "Ein TP-Link JetStream Switch mit aktiviertem SNMP. Halte die Community für SNMP v1/v2c oder die Zugangsdaten für SNMP v3 bereit. Getestet mit TL-SG3424.",
+      "en": "A TP-Link JetStream switch with SNMP enabled. Have the SNMP v1/v2c community or SNMP v3 credentials ready. Tested with the TL-SG3424."
+    },
     "repos": [
       "HA-TPLink_Switch"
     ],

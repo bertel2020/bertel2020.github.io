@@ -1,5 +1,6 @@
 """Generate bilingual static HTML. No external runtime dependencies."""
 import hashlib, datetime, html, json, os, pathlib, shutil, struct
+from urllib.parse import quote
 import insights, news
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 OUT=ROOT/'dist'
@@ -135,6 +136,72 @@ def screenshot_demo(project, lang, root, demo):
 </section>"""
 
 
+def installation(project, lang):
+    info = project['installation']
+    kind = project['kind']
+    bundle = kind == 'bundle'
+    redirect = 'https://my.home-assistant.io/redirect/'
+    version = info.get('minimum_ha')
+    if version:
+        requirement = t(lang, f'Home Assistant ab {version}', f'Home Assistant {version} or later')
+    elif bundle:
+        requirement = t(lang, 'App und Integration haben getrennte Versionsnummern. Die Dashboard-Karte benötigt die App ab 1.12.0, Dashboard-Elemente ab 1.30.0.',
+                        'The app and integration have separate version numbers. The dashboard card requires app version 1.12.0 or later, dashboard elements require 1.30.0 or later.')
+    else:
+        requirement = t(lang, 'Die Anleitung nennt keine feste Mindestversion für Home Assistant OS.',
+                        'The guide specifies no minimum Home Assistant OS version.')
+
+    steps = []
+    for repo in project['repos']:
+        app = repo == project['repos'][0] and kind in ('app', 'bundle')
+        guide = f'{GH}/{repo}/blob/main/'
+        if bundle and app:
+            guide += 'zeitarchiv/'
+        default_lang = 'de' if repo in ('HA-fritzbox_network', 'HA-fritzbox_phone', 'HA-Proxon_FWT', 'HA-kostal_piko', 'HA-bwt_aqa_perla') else 'en'
+        guide += 'README.md' if lang == default_lang else f'README.{lang}.md'
+        if app:
+            title = t(lang, 'App installieren', 'Install the app')
+            url = redirect + 'supervisor_add_addon_repository/?repository_url=' + quote(GH + '/' + repo, safe='')
+            button = t(lang, 'App-Repository hinzufügen', 'Add app repository')
+            text = t(lang, 'Füge das Repository hinzu. Installiere und starte die App im App-Store.',
+                     'Add the repository, then install and start the app from the app store.')
+            if bundle:
+                text += t(lang, ' Kopiere in Zeitarchiv unter „Einstellungen → Verbindung“ den API-Token.',
+                          ' In Zeitarchiv, copy the API token under Settings → Connection.')
+            else:
+                text += t(lang, ' Öffne Device Proxy in der Seitenleiste und richte eine Verbindung ein.',
+                          ' Open Device Proxy in the sidebar and set up a connection.')
+            setup = ''
+        else:
+            title = t(lang, 'Integration installieren', 'Install the integration')
+            url = redirect + f'hacs_repository/?owner=bertel2020&repository={repo}&category=integration'
+            button = 'HACS / Marketplace'
+            text = t(lang, 'Lade die Integration herunter und starte Home Assistant neu. Füge danach die Integration unter „Geräte & Dienste“ hinzu.',
+                     'Download the integration and restart Home Assistant. Then add the integration under Devices & services.')
+            if bundle:
+                text += t(lang, ' Gib den Host der App, den Port (Standard 8127) und den kopierten API-Token ein.',
+                          ' Enter the app host, port (default 8127) and the API token you copied.')
+            setup_url = redirect + 'config_flow_start/?domain=' + info['domain']
+            setup = f'<a class="button-link" href="{esc(setup_url)}">{t(lang,"Integration hinzufügen","Add integration")} ↗</a>'
+        prefix = f'{len(steps) + 1}. ' if bundle else ''
+        steps.append(f"""<div class="install-step">
+<h3>{prefix}{title}</h3>
+<p>{esc(text)}</p>
+<a class="btn" href="{esc(url)}">{button} ↗</a>
+<div class="install-links">{setup}<a class="button-link" href="{esc(guide)}">{t(lang,"Anleitung","Guide")} ↗</a></div>
+</div>""")
+
+    return f"""<section class="wrap install-section">
+<div class="panel">
+<h2 id="installation">Installation</h2>
+<dl class="install-requirements">
+<div><dt>{t(lang,"Version","Version")}</dt><dd>{esc(requirement)}</dd></div>
+<div><dt>{t(lang,"Hardware und Zugang","Hardware and access")}</dt><dd>{esc(info[lang])}</dd></div>
+</dl>
+<div class="install-steps">{''.join(steps)}</div>
+</div></section>"""
+
+
 def details(p,l):
     root='../../' if l=='en' else '../'
     path=folder(l)+f"projects/{p['id']}.html"
@@ -143,14 +210,6 @@ def details(p,l):
     preview=f'<img class="preview" src="{root}assets/{src}" alt="{esc(name(p,l))} – {t(l,"Original-Screenshot","Original screenshot")}">' if src else ''
     repo=p['repos'][0]
     primary=GH+'/'+repo+('/tree/main/zeitarchiv' if p['id']=='zeitarchiv' else '')
-    if p['kind'] in ('app','bundle'):
-        from urllib.parse import quote
-        install='https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url='+quote(GH+'/'+repo,safe='')
-        install_text=t(l,'App-Repository hinzufügen','Add app repository')
-    else:
-        from urllib.parse import quote
-        install='https://my.home-assistant.io/redirect/hacs_repository/?repository='+quote(GH+'/'+repo,safe='')+'&category=integration'
-        install_text=t(l,'In HACS / Marketplace öffnen','Open in HACS / Marketplace')
     fts=''.join(f'<li>{esc(v)}</li>' for v in p[l]['features'])
     rows=''
     for r in p['repos']:
@@ -162,24 +221,23 @@ def details(p,l):
             stats+=f'<span>{release["downloads"]:,} {t(l,"Release-Downloads","release downloads")}</span>'
         link=f'<a href="{esc(release["html_url"])}">{t(l,"Release ansehen","View release")} ↗</a>' if release.get('html_url') else ''
         rows+=f'<div class="repo-row"><a href="{GH}/{r}">{r} ↗</a><div class="info"><a href="{GH}/{r}{'/tree/main/zeitarchiv' if r=='HA-Apps' else ''}#readme">README ↗</a>{stats}{link}</div></div>'
-    how=t(l,'Lies die aktuelle Anleitung im jeweiligen Repository. Prüfe dort die Voraussetzungen für deine Home-Assistant-Version und Hardware.','Read the current guide in the repository. Check requirements for your Home Assistant version and hardware there.')
-    if p['kind']=='bundle':how+=t(l,' Zeitarchiv benötigt die App und die separate Integration. Installiere beide gemäß Anleitung.',' Zeitarchiv requires both the app and separate integration. Follow the guide to install both.')
     med=media(p,l,root)
     demos = p[l].get('demo', [])
-    links = [(demo['id'], demo['label']) for demo in demos]
+    links = [('installation', 'Installation')]
+    links.extend((demo['id'], demo['label']) for demo in demos)
     links.extend([
         ('features', t(l, 'Funktionen', 'Features')),
-        ('installation', 'Installation'),
         ('github', 'GitHub'),
     ])
     if med:
         links.append(('media', t(l, 'Videos & Berichte', 'Videos & coverage')))
     jumps = ''.join(f'<a href="#{esc(target)}">{esc(label)}</a>' for target, label in links)
     demo_panel = ''.join(screenshot_demo(p, l, root, demo) for demo in demos)
-    body=f'''<section class="detail-top wrap"><div class="breadcrumbs"><a href="../index.html">{t(l,"Projekte","Projects")}</a> / {esc(name(p,l))}</div><div class="detail-grid {"" if src else "no-image"}"><div><div class="kicker">{esc(kind(p,l))} · {esc(name(p,l))}</div><h1>{esc(p[l]['headline'])}</h1><p class="lead">{esc(p[l]['description'])}</p><div class="actions"><a class="btn" href="{esc(install)}">{install_text} ↗</a><a class="btn btn-outline" href="{esc(primary)}">GitHub ↗</a><a class="btn btn-outline" href="../news.html?project={esc(p['id'])}">{t(l,"Alle Änderungen","All changes")}</a></div></div>{preview}</div>
+    body=f'''<section class="detail-top wrap"><div class="breadcrumbs"><a href="../index.html">{t(l,"Projekte","Projects")}</a> / {esc(name(p,l))}</div><div class="detail-grid {"" if src else "no-image"}"><div><div class="kicker">{esc(kind(p,l))} · {esc(name(p,l))}</div><h1>{esc(p[l]['headline'])}</h1><p class="lead">{esc(p[l]['description'])}</p><div class="actions"><a class="btn" href="#installation">Installation ↓</a><a class="btn btn-outline" href="{esc(primary)}">GitHub ↗</a><a class="btn btn-outline" href="../news.html?project={esc(p['id'])}">{t(l,"Alle Änderungen","All changes")}</a></div></div>{preview}</div>
 <nav class="project-nav" aria-label="{t(l,"Auf dieser Seite","On this page")}">{jumps}</nav></section>
+{installation(p,l)}
 {demo_panel}
-<section class="wrap detail-body"><article class="panel"><h2 id="features">{t(l,"Funktionen","Features")}</h2><ul>{fts}</ul><h2 id="installation" style="margin-top:24px">{t(l,"Installation","Installation")}</h2><p>{how}</p><a class="button-link" href="{esc(primary)}">{t(l,"Anleitung und Voraussetzungen","Guide and requirements")} ↗</a></article><aside class="panel"><h2 id="github">GitHub</h2>{rows}<p class="note">{t(l,"Downloadzahlen zählen Release-Dateien, nicht eindeutige Installationen.","Download counts refer to release assets, not unique installations.")}</p><p><a class="button-link" href="{GH}/{repo}/issues">{t(l,"Feedback und Fehlermeldungen","Feedback and issues")} ↗</a></p></aside></section>
+<section class="wrap detail-body"><article class="panel"><h2 id="features">{t(l,"Funktionen","Features")}</h2><ul>{fts}</ul></article><aside class="panel"><h2 id="github">GitHub</h2>{rows}<p class="note">{t(l,"Downloadzahlen zählen Release-Dateien, nicht eindeutige Installationen.","Download counts refer to release assets, not unique installations.")}</p><p><a class="button-link" href="{GH}/{repo}/issues">{t(l,"Feedback und Fehlermeldungen","Feedback and issues")} ↗</a></p></aside></section>
 {('<section class="wrap section"><div class="section-title"><h2 id="media">'+t(l,"Videos & Berichte","Videos & coverage")+'</h2></div><div class="media-grid">'+med+'</div></section>') if med else ''}
 <section class="wrap section"><div class="section-title"><h2>{t(l,"Weitere Projekte","More projects")}</h2></div><div class="catalog">{''.join(card(q,l,root).replace('href="projects/','href="') for q in PROJECTS if q!=p and q.get('featured'))}</div><a class="back" href="../index.html#projects">← {t(l,"Alle Projekte","All projects")}</a></section>'''
     return path,page(l,f'{name(p,l)} | Roberto Martins',p[l]['description'],path,other,root,body,src)
