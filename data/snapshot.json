@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T20:25:34.423902+00:00",
+  "updated_at": "2026-12-27T20:34:55.767067+00:00",
   "repos": {
     "HA-Apps": {
       "stars": 64,
@@ -65,7 +65,7 @@
         "name": "v2.6.0",
         "html_url": "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v2.6.0",
         "published_at": "2026-12-17T08:25:29Z",
-        "downloads": 4862,
+        "downloads": 4864,
         "asset_count": 1
       }
     },
