@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T11:44:30.956030+00:00",
+  "updated_at": "2026-12-27T11:57:42.489612+00:00",
   "repos": {
     "HA-Apps": {
       "stars": 64,
@@ -110,7 +110,7 @@
         "name": "Zeitarchiv Integration 1.14.0",
         "html_url": "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.14.0",
         "published_at": "2026-12-26T18:58:46Z",
-        "downloads": 731,
+        "downloads": 739,
         "asset_count": 1
       }
     },
@@ -170,7 +170,7 @@
         "name": "v2.8.3",
         "html_url": "https://github.com/bertel2020/HA-kostal_piko/releases/tag/v2.8.3",
         "published_at": "2026-12-03T16:44:50Z",
-        "downloads": 88,
+        "downloads": 89,
         "asset_count": 1
       }
     }
