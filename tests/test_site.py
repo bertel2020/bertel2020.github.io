@@ -37,7 +37,10 @@ class Page(HTMLParser):
 
 class Website(unittest.TestCase):
     def test_links_and_sitemap(self):
-        pages = {path: Page(path) for path in OUT.rglob('*.html')}
+        static_files = {OUT / path.name for path in (ROOT / 'static').glob('*.html')}
+        for path in static_files:
+            self.assertEqual(path.read_bytes(), (ROOT / 'static' / path.name).read_bytes())
+        pages = {path: Page(path) for path in OUT.rglob('*.html') if path not in static_files}
         self.assertEqual(len(pages), 2*(len(insights.PROJECTS)+3))
         urls = [loc.text for loc in ET.parse(OUT/'sitemap.xml').iterfind('.//{*}loc')]
         self.assertCountEqual(urls, [page.canonical for page in pages.values()])

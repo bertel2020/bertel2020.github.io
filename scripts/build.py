@@ -125,6 +125,7 @@ def details(p,l):
     return path,page(l,f'{name(p,l)} | Roberto Martins',p[l]['description'],path,other,root,body,src)
 if OUT.exists():shutil.rmtree(OUT)
 OUT.mkdir()
+shutil.copytree(ROOT/'static', OUT, dirs_exist_ok=True)
 shutil.copytree(ROOT/'assets',OUT/'assets')
 paths=[]
 for l in ['de','en']:
