@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T13:04:16.893609+00:00",
+  "updated_at": "2026-12-27T17:25:19.066060+00:00",
   "repos": {
     "HA-Apps": {
       "stars": 64,
@@ -50,7 +50,7 @@
         "name": "v1.20.0",
         "html_url": "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v1.20.0",
         "published_at": "2026-12-23T17:44:25Z",
-        "downloads": 28,
+        "downloads": 33,
         "asset_count": 1
       }
     },
@@ -65,7 +65,7 @@
         "name": "v2.6.0",
         "html_url": "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v2.6.0",
         "published_at": "2026-12-17T08:25:29Z",
-        "downloads": 4828,
+        "downloads": 4848,
         "asset_count": 1
       }
     },
@@ -110,7 +110,7 @@
         "name": "Zeitarchiv Integration 1.14.0",
         "html_url": "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.14.0",
         "published_at": "2026-12-26T18:58:46Z",
-        "downloads": 780,
+        "downloads": 897,
         "asset_count": 1
       }
     },
@@ -125,7 +125,7 @@
         "name": "v1.5.0",
         "html_url": "https://github.com/bertel2020/HA-bwt_aqa_perla/releases/tag/v1.5.0",
         "published_at": "2026-12-01T15:36:23Z",
-        "downloads": 20,
+        "downloads": 21,
         "asset_count": 1
       }
     },
@@ -140,7 +140,7 @@
         "name": "Release 1.31.0",
         "html_url": "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.31.0",
         "published_at": "2026-12-23T16:38:14Z",
-        "downloads": 122,
+        "downloads": 125,
         "asset_count": 1
       }
     },
@@ -155,7 +155,7 @@
         "name": "Release 2.9.1",
         "html_url": "https://github.com/bertel2020/HA-fritzbox_phone/releases/tag/v2.9.1",
         "published_at": "2026-12-16T13:37:53Z",
-        "downloads": 428,
+        "downloads": 434,
         "asset_count": 1
       }
     },
@@ -170,7 +170,7 @@
         "name": "v2.8.3",
         "html_url": "https://github.com/bertel2020/HA-kostal_piko/releases/tag/v2.8.3",
         "published_at": "2026-12-03T16:44:50Z",
-        "downloads": 90,
+        "downloads": 91,
         "asset_count": 1
       }
     }
