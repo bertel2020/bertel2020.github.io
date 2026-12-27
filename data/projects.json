@@ -88,6 +88,12 @@
       ],
       "headline": "Wartung ohne Blindflug.",
       "description": "Home Assistant verstehen, Fehler aufspüren und kontrolliert aufräumen. Mit Abhängigkeitsanalyse, Vorschau und Rückgängig-Funktionen.",
+      "search": [
+        {"text": "Batteriestände überwachen", "keywords": "Batterie Akku Batteriewarnung Batteriestatus"},
+        {"text": "Fehlerhafte Automationen finden und Verweise reparieren", "keywords": "Automation reparieren Automatisierung Fehler beheben defekte Entitäten"},
+        {"text": "Verwaiste Entitäten aufräumen", "keywords": "Altlasten löschen"},
+        {"text": "Abhängigkeiten vor Änderungen prüfen", "keywords": "Verwendung"}
+      ],
       "features": [
         "Kaputte Verweise, verwaiste Entitäten und fehlerhafte Automationen finden",
         "Abhängigkeiten vor Änderungen nachvollziehen",
@@ -174,6 +180,12 @@
       ],
       "headline": "Maintain your home with confidence.",
       "description": "Understand your Home Assistant installation, find broken references and clean up with controlled plans, dependency analysis and undo.",
+      "search": [
+        {"text": "Monitor battery levels", "keywords": "battery batteries low battery alerts"},
+        {"text": "Find failing automations and repair broken references", "keywords": "fix automation repair automation errors missing entity"},
+        {"text": "Clean up orphaned entities", "keywords": "remove unused entities"},
+        {"text": "Check dependencies before making changes", "keywords": "usage"}
+      ],
       "features": [
         "Find broken references, orphaned entities and failing automations",
         "Inspect dependencies before changing anything",
@@ -280,6 +292,11 @@
       ],
       "headline": "Deine Daten. Über Jahre.",
       "description": "Langzeitarchiv, Energie- und Wetterauswertungen sowie individuelle Zeitvergleiche – direkt in Home Assistant, ohne separaten InfluxDB/Grafana-Stack.",
+      "search": [
+        {"text": "Stromverbrauch über mehrere Zeiträume vergleichen", "keywords": "Energieverbrauch Stromkosten Stromverbrauch Vergleich"},
+        {"text": "Messwerte langfristig speichern", "keywords": "Verlauf Historie Langzeitdaten"},
+        {"text": "Wetterdaten auswerten", "keywords": "Temperatur Niederschlag"}
+      ],
       "features": [
         "Kompaktes Zeitreihenarchiv mit Parquet",
         "Energie- und Wetterberichte, Charts, Tabellen und Dashboards",
@@ -349,6 +366,11 @@
       ],
       "headline": "Your data, for years.",
       "description": "Long-term archive, energy and weather reports, plus time comparisons directly in Home Assistant, without a separate InfluxDB/Grafana stack.",
+      "search": [
+        {"text": "Compare electricity use across time periods", "keywords": "compare power consumption energy usage electricity consumption"},
+        {"text": "Keep a long-term history of sensor readings", "keywords": "archive historical data"},
+        {"text": "Review weather data", "keywords": "temperature rainfall"}
+      ],
       "features": [
         "Compact Parquet time-series archive",
         "Energy and weather reports, charts, tables and dashboards",
@@ -395,6 +417,10 @@
     "de": {
       "headline": "Ein Gerät, mehrere Anwendungen.",
       "description": "Serielle Geräte, Modbus, EnOcean und 1-Wire zentral bereitstellen, Verbindungen überwachen und Telegramme analysieren.",
+      "search": [
+        {"text": "Serielle Geräte im Netzwerk teilen", "keywords": "USB Netzwerk seriell Freigabe"},
+        {"text": "Modbus für mehrere Clients bereitstellen", "keywords": "Modbus Gateway"}
+      ],
       "features": [
         "USB und serielle Schnittstellen über ser2net teilen",
         "Modbus TCP/RTU für mehrere Clients bereitstellen",
@@ -405,6 +431,10 @@
     "en": {
       "headline": "One device, many applications.",
       "description": "Share serial devices, Modbus, EnOcean and 1-Wire, monitor connections and analyze protocol traffic.",
+      "search": [
+        {"text": "Share serial devices over the network", "keywords": "USB network port"},
+        {"text": "Share Modbus with multiple clients", "keywords": "Modbus gateway"}
+      ],
       "features": [
         "Share USB and serial ports with ser2net",
         "Multiplex Modbus TCP/RTU for several clients",
@@ -435,6 +465,9 @@
     "de": {
       "headline": "Bus und Funk zusammenbringen.",
       "description": "Lokale Integration für Eltako Baureihe 14 und EnOcean-Geräte. Inklusive Gateway-Verwaltung und Live-Telegrammmonitor.",
+      "search": [
+        {"text": "Rollläden und Sensoren einrichten", "keywords": "Jalousien Rolladen Funk Eltako"}
+      ],
       "features": [
         "FGW14-USB, FAM14, FAM-USB und weitere ESP2/ESP3-Gateways",
         "Aktoren, Rollläden und Sensoren in der Oberfläche einrichten",
@@ -444,6 +477,9 @@
     "en": {
       "headline": "Bring bus and radio together.",
       "description": "Local integration for Eltako Series 14 and EnOcean devices, including gateway management and a live telegram monitor.",
+      "search": [
+        {"text": "Set up blinds and sensors", "keywords": "shutters roller blinds wireless Eltako"}
+      ],
       "features": [
         "FGW14-USB, FAM14, FAM-USB and additional ESP2/ESP3 gateways",
         "Configure actuators, covers and sensors in the UI",
@@ -474,6 +510,10 @@
     "de": {
       "headline": "Das Heimnetz im Blick.",
       "description": "FRITZ!Box-Netzwerkdashboard und Device Tracker für Internet, WLAN, Mesh, VPN und Geräteverwaltung.",
+      "search": [
+        {"text": "Geräte im Heimnetz verfolgen", "keywords": "Anwesenheit Netzwerk Geräte WLAN Fritzbox"},
+        {"text": "WLAN und Mesh prüfen", "keywords": "Wifi Funknetz"}
+      ],
       "features": [
         "Geräte anhand ihrer MAC-Adresse verfolgen",
         "Internet, WLAN, Mesh, VPN und Routen einsehen",
@@ -483,6 +523,10 @@
     "en": {
       "headline": "Your network at a glance.",
       "description": "FRITZ!Box network dashboard and device tracker for internet, Wi-Fi, mesh, VPN and connected devices.",
+      "search": [
+        {"text": "Track devices on your home network", "keywords": "presence connected devices Fritzbox"},
+        {"text": "Check Wi-Fi and mesh status", "keywords": "wifi wireless network"}
+      ],
       "features": [
         "Track devices by MAC address",
         "Inspect internet, Wi-Fi, mesh, VPN and routes",
@@ -513,6 +557,10 @@
     "de": {
       "headline": "Telefonie in Home Assistant.",
       "description": "Telefonbuch, Anrufliste, Anrufbeantworter und Echtzeit-Anrufmonitor. Mit Dashboard-Karte und Rückwärtssuche.",
+      "search": [
+        {"text": "Anrufe und Nachrichten im Dashboard sehen", "keywords": "Telefon Anrufliste Fritzbox verpasste Anrufe"},
+        {"text": "Telefonbuch verwalten", "keywords": "Kontakte Rufnummern"}
+      ],
       "features": [
         "Anrufe und Nachrichten im Dashboard sehen",
         "Telefonbuch verwalten",
@@ -522,6 +570,10 @@
     "en": {
       "headline": "Telephony in Home Assistant.",
       "description": "Phonebook, call list, answering machine and real-time call monitoring, with dashboard card and reverse lookup.",
+      "search": [
+        {"text": "View calls and messages on a dashboard", "keywords": "phone missed calls Fritzbox call log"},
+        {"text": "Manage phonebook entries", "keywords": "contacts phone numbers"}
+      ],
       "features": [
         "View calls and messages on a dashboard",
         "Manage phonebook entries",
@@ -551,6 +603,9 @@
     "de": {
       "headline": "Lüftung und Wärme lokal steuern.",
       "description": "Proxon FWT 1.0 mit Modbus Bridge in Home Assistant integrieren, Lüftung, Filter und Klimafunktionen verwalten.",
+      "search": [
+        {"text": "Lüftung und Filter verwalten", "keywords": "Lüftungsanlage Luftfilter Klima"}
+      ],
       "features": [
         "Modbus TCP oder RTU",
         "Bedienung über Seitenpanel und Dashboard-Karten",
@@ -560,6 +615,9 @@
     "en": {
       "headline": "Local ventilation and climate control.",
       "description": "Integrate Proxon FWT 1.0 with a Modbus bridge, managing ventilation, filters and climate functions in Home Assistant.",
+      "search": [
+        {"text": "Manage ventilation and filters", "keywords": "air filter climate control"}
+      ],
       "features": [
         "Modbus TCP or RTU",
         "Sidebar panel and dashboard cards",
@@ -589,6 +647,9 @@
     "de": {
       "headline": "Solarertrag lokal erfassen.",
       "description": "Lokale Abfrage der Kostal-Piko-Wechselrichter-Weboberfläche mit Energie-Dashboard-Sensoren und Lovelace-Karte.",
+      "search": [
+        {"text": "Wechselrichter lokal auslesen", "keywords": "Solar PV Photovoltaik Stromerzeugung"}
+      ],
       "features": [
         "Lokale Abfrage ohne Cloud",
         "Einrichtung über die Oberfläche",
@@ -598,6 +659,9 @@
     "en": {
       "headline": "Track solar production locally.",
       "description": "Local polling of the Kostal Piko inverter web interface with energy dashboard sensors and a Lovelace card.",
+      "search": [
+        {"text": "Read inverter data locally", "keywords": "solar PV photovoltaic power generation"}
+      ],
       "features": [
         "Local polling without cloud",
         "UI-based setup",
@@ -617,6 +681,9 @@
     "de": {
       "headline": "Stromzähler direkt auslesen.",
       "description": "EDL21/SML-Zähler über USB-Lesekopf oder ser2net in Home Assistant einbinden.",
+      "search": [
+        {"text": "Stromzähler per Lesekopf auslesen", "keywords": "Zählerstand Smart Meter Stromverbrauch"}
+      ],
       "features": [
         "Lokale SML-Datenerfassung",
         "USB oder TCP über ser2net",
@@ -626,6 +693,9 @@
     "en": {
       "headline": "Read smart meters directly.",
       "description": "Connect EDL21/SML electricity meters using a USB reading head or ser2net.",
+      "search": [
+        {"text": "Read electricity meters using a USB reading head", "keywords": "smart meter power consumption meter readings"}
+      ],
       "features": [
         "Local SML data collection",
         "USB or TCP via ser2net",
@@ -645,6 +715,9 @@
     "de": {
       "headline": "Wasserenthärtung überwachen.",
       "description": "BWT AQA Perla per USB-Serial oder serieller Schnittstelle über TCP in Home Assistant integrieren.",
+      "search": [
+        {"text": "BWT AQA Perla seriell anbinden", "keywords": "Wasserenthärtung Enthärtungsanlage Wasser"}
+      ],
       "features": [
         "Direkte serielle Anbindung",
         "USB oder Serial-over-TCP",
@@ -654,6 +727,9 @@
     "en": {
       "headline": "Monitor water softening.",
       "description": "Integrate BWT AQA Perla into Home Assistant over USB serial or serial over TCP.",
+      "search": [
+        {"text": "Connect a BWT AQA Perla via a serial port", "keywords": "water softener water treatment"}
+      ],
       "features": [
         "Direct serial connection",
         "USB or serial over TCP",
@@ -673,6 +749,9 @@
     "de": {
       "headline": "Switches lokal überwachen.",
       "description": "TP-Link JetStream Switches über SNMP überwachen: Ports, Durchsatz, Fehler und gelernte Geräte.",
+      "search": [
+        {"text": "Ports und Durchsatz überwachen", "keywords": "Netzwerk Bandbreite Switch Datenverkehr"}
+      ],
       "features": [
         "Lokale SNMP-Daten",
         "Ports und Durchsatz im Überblick",
@@ -682,6 +761,9 @@
     "en": {
       "headline": "Monitor switches locally.",
       "description": "Monitor TP-Link JetStream switches via SNMP: ports, throughput, errors and learned devices.",
+      "search": [
+        {"text": "Monitor ports and throughput", "keywords": "network bandwidth switch traffic"}
+      ],
       "features": [
         "Local SNMP data",
         "Port and throughput overview",

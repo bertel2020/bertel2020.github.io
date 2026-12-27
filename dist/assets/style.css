@@ -271,3 +271,14 @@ main{overflow-wrap:break-word}
   box-shadow: 0 3px 12px #102f3433;
 }
 #insight-canvas { cursor: crosshair; }
+
+.catalog .card .search-match {
+  flex: none;
+  margin: 0 0 18px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--teal);
+  background: #edf6f3;
+  color: var(--deep);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}

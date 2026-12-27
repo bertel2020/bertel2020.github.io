@@ -3,6 +3,7 @@ import hashlib, datetime, html, json, os, pathlib, shutil, struct
 import insights, news
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 OUT=ROOT/'dist'
+JS_VERSION = hashlib.sha256((ROOT/'assets/site.js').read_bytes()).hexdigest()[:12]
 CSS_VERSION = hashlib.sha256((ROOT/'assets/style.css').read_bytes()).hexdigest()[:12]
 PROJECTS=json.loads((ROOT/'data/projects.json').read_text())
 SNAP=json.loads((ROOT/'data/snapshot.json').read_text())
@@ -62,13 +63,20 @@ def page(l,title,desc,path,otherpath,root,body,og_image=None):
 <meta property="og:locale" content="{t(l,'de_DE','en_GB')}"><meta property="og:site_name" content="Roberto Martins · Home Assistant"><meta name="twitter:card" content="{'summary_large_image' if og_image else 'summary'}">
 <script type="application/ld+json">{structured}</script>
 <link rel="icon" href="{root}favicon.ico" sizes="any">
-<link rel="stylesheet" href="{root}assets/style.css?v={CSS_VERSION}"><script defer src="{root}assets/site.js"></script></head><body><a class="skip" href="#main">{t(l,"Zum Inhalt","Skip to content")}</a>{nav(l,root,root+otherpath)}<main id="main">{body}{support(l)}</main>{footer(l,root)}</body></html>'''
+<link rel="stylesheet" href="{root}assets/style.css?v={CSS_VERSION}"><script defer src="{root}assets/site.js?v={JS_VERSION}"></script></head><body><a class="skip" href="#main">{t(l,"Zum Inhalt","Skip to content")}</a>{nav(l,root,root+otherpath)}<main id="main">{body}{support(l)}</main>{footer(l,root)}</body></html>'''
 def card(p,l,root,featured=False):
     detail=f"projects/{p['id']}.html"
     src=image(p,l) if featured else None
     cover=f'<div class="card-image"><img src="{root}assets/{src}" alt="{esc(name(p,l))} – {t(l,"echter Screenshot","actual screenshot")}" loading="lazy"></div>' if src else ''
     mark=f'<div class="project-mark" style="--accent:{p["color"]}">{esc("".join(w[0] for w in name(p,l).split()[:2]).upper())}</div>' if not featured else ''
-    return f'''<article class="card" {'data-project="" data-category="'+p["category"]+'"' if not featured else ''}>{cover}<div class="card-body">{mark}<div class="kicker">{esc(kind(p,l))}</div><h3><a href="{detail}">{esc(name(p,l))}</a></h3><p>{esc(p[l]['description'])}</p><div class="card-footer"><span class="meta">{esc(meta(p,l))}</span><a href="{detail}">{t(l,"Projekt ansehen","View project")} →</a></div></div></article>'''
+    matches = ''
+    if not featured:
+        entries = p[l].get('search', []) + [{'text': feature} for feature in p[l]['features']]
+        matches = ''.join(
+            f'<p class="search-match" data-keywords="{esc(entry.get("keywords", ""))}" hidden>{esc(entry["text"])}</p>'
+            for entry in entries
+        )
+    return f'''<article class="card" {'data-project="" data-category="'+p["category"]+'"' if not featured else ''}>{cover}<div class="card-body">{mark}<div class="kicker">{esc(kind(p,l))}</div><h3><a href="{detail}">{esc(name(p,l))}</a></h3><p>{esc(p[l]['description'])}</p>{matches}<div class="card-footer"><span class="meta">{esc(meta(p,l))}</span><a href="{detail}">{t(l,"Projekt ansehen","View project")} →</a></div></div></article>'''
 def media(p,l,root):
     cards = []
     for item in p.get('media', []):
@@ -101,7 +109,7 @@ def home(l):
     press = ''.join(media(p,l,root) for p in media_projects)
     body=f'''<section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">{t(l,"Home Assistant · Open Source","Home Assistant · open source")}</div><h1>{title}.</h1><p>{t(l,"Lokale Lösungen für Wartung, Energie, Daten, Netzwerk und Gebäudetechnik. Entwickelt für den Alltag mit Home Assistant.","Local tools for maintenance, energy, data, networking and building automation. Built for everyday use with Home Assistant.")}</p><a class="btn btn-light" href="#projects">{t(l,"Projekte entdecken","Explore projects")} ↓</a></div><aside class="hero-side"><h2>{t(l,"Auf GitHub","On GitHub")}</h2><p>{t(l,"Öffentliche Repositories von bertel2020","Public repositories by bertel2020")}</p><div class="hero-metrics"><div><strong>{len(PROJECTS)}</strong><span>{t(l,"Projekte","Projects")}</span></div><div><strong>{stars}</strong><span>{t(l,"GitHub-Stars gesamt","Combined GitHub stars")}</span></div></div><p class="updated">{t(l,"GitHub-Datenstand","GitHub data as of")}: {date(SNAP["updated_at"],l)} · <a href="insights.html" style="color:#e2f5ee;text-decoration:underline">Project Insights →</a></p></aside></div></section>
 <section class="section wrap"><div class="section-title"><h2>{t(l,"Im Fokus","Featured projects")}</h2></div><div class="featured">{featured}</div></section>
-<section class="section wrap" id="projects"><div class="section-title"><h2>{t(l,"Alle Projekte","All projects")}</h2><p>{t(l,"Finde die passende Lösung für dein Zuhause.","Find the right tool for your home.")}</p></div><div class="filters" aria-label="{t(l,"Projekte filtern","Filter projects")}">{buttons}<input id="project-search" type="search" class="search" placeholder="{t(l,"Projekt suchen…","Search projects…")}" aria-label="{t(l,"Projekt suchen","Search projects")}"></div><div class="catalog">{catalog}</div><p id="empty-state" class="empty" hidden>{t(l,"Keine passenden Projekte gefunden.","No matching projects.")}</p></section>
+<section class="section wrap" id="projects"><div class="section-title"><h2>{t(l,"Alle Projekte","All projects")}</h2><p>{t(l,"Finde die passende Lösung für dein Zuhause.","Find the right tool for your home.")}</p></div><div class="filters" aria-label="{t(l,"Projekte filtern","Filter projects")}">{buttons}<input id="project-search" type="search" class="search" placeholder="{t(l,"Projekt oder Funktion suchen…","Search projects or features…")}" aria-label="{t(l,"Projekt oder Funktion suchen","Search projects or features")}"></div><div class="catalog">{catalog}</div><p id="empty-state" class="empty" role="status" hidden>{t(l,"Keine passenden Projekte gefunden.","No matching projects.")}</p></section>
 <section class="section wrap" id="releases"><div class="section-title"><h2>{t(l,"Aktuelle Releases","Latest releases")}</h2><p>{t(l,"Stabile Veröffentlichungen aus GitHub","Stable releases from GitHub")}</p></div><div class="release-list">{rels}</div><a class="back" href="news.html">{t(l,"Alle Meldungen und Releases","All news and releases")} →</a></section>
 <section class="section wrap" id="media"><div class="section-title"><h2>{t(l,"Videos & Berichte","Videos & coverage")}</h2></div><div class="media-grid">{press}</div></section>'''
     return page(l,f'{title} | Roberto Martins',t(l,'Open-Source-Integrationen und Apps für Home Assistant von Roberto Martins.','Open-source integrations and apps for Home Assistant by Roberto Martins.'),folder(l)+'index.html',other,root,body)
