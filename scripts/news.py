@@ -11,9 +11,11 @@ DATA = Path(__file__).resolve().parents[1] / 'data'
 
 def entries(lang, projects, repos):
     items = []
+    notes_file = DATA / 'release-notes.json'
+    notes = json.loads(notes_file.read_text()) if notes_file.exists() else {}
     for story in json.loads((DATA / 'news.json').read_text()):
         title, summary = story[lang]
-        items.append((story['published'], story['id'], title, summary, story['path']))
+        items.append((story['published'], story['id'], title, summary, story['path'], ''))
     archive = DATA / 'releases.json'
     releases = json.loads(archive.read_text()) if archive.exists() else {}
     by_repo = {r: p for p in projects for r in p['repos']}
@@ -30,7 +32,10 @@ def entries(lang, projects, repos):
         if len(p['repos']) > 1:
             name += ' App' if repo == 'HA-Apps' else ' Integration'
         title = f"{name} {rel['tag']}"
-        items.append((rel['published'], url, title, p[lang]['description'], 'projects/' + p['id'] + '.html'))
+        note = notes.get(repo, {}).get(rel['tag'], {})
+        summary = note.get(lang, '')
+        update = note.get('update', {}).get(lang, '')
+        items.append((rel['published'], url, title, summary, 'projects/' + p['id'] + '.html', update))
     return sorted(items, reverse=True)
 
 
@@ -44,21 +49,29 @@ def render(out, base, lang, projects, repos):
                            description=description, language=lang).items():
         ET.SubElement(channel, key).text = value
     rows = []
-    for index, (stamp, uid, headline, summary, path) in enumerate(entries(lang, projects, repos)):
+    update_label = 'Beim Update' if de else 'When updating'
+    release_label = 'Versionshinweise' if de else 'Release notes'
+    for index, (stamp, uid, headline, summary, path, update) in enumerate(entries(lang, projects, repos)):
         published = dt.datetime.fromisoformat(stamp.replace('Z', '+00:00'))
         release = uid.startswith('https://github.com/')
         link = uid if release else base + path
+        description_text = summary or release_label
+        if update:
+            description_text += f' {update_label}: {update}'
         if index < 50:
             item = ET.SubElement(channel, 'item')
-            for key, value in dict(title=headline, description=summary, link=link,
+            for key, value in dict(title=headline, description=description_text, link=link,
                                    pubDate=format_datetime(published, usegmt=True)).items():
                 ET.SubElement(item, key).text = value
             ET.SubElement(item, 'guid', isPermaLink='false').text = uid if release else base+'news.html#'+uid
         day = published.strftime('%d.%m.%Y' if de else '%Y-%m-%d')
-        action = f'<a href="{escape(uid)}">Release ↗</a>' if release else ''
+        action = f'<a href="{escape(uid)}">{release_label} ↗</a>' if release else ''
         anchor = '' if release else f' id="{escape(uid)}"'
+        text = f'<p>{escape(summary)}</p>' if summary else ''
+        if update:
+            text += f'<p class="release-update"><strong>{update_label}</strong> {escape(update)}</p>'
         rows.append(f'''<article class="story"{anchor}><time datetime="{escape(stamp)}">{day}</time>
-<div><h2><a href="{escape(path)}">{escape(headline)}</a></h2><p>{escape(summary)}</p></div>{action}</article>''')
+<div><h2><a href="{escape(path)}">{escape(headline)}</a></h2>{text}</div>{action}</article>''')
     ET.ElementTree(rss).write(out/'rss.xml', encoding='utf-8', xml_declaration=True)
     label = 'RSS abonnieren' if de else 'Subscribe via RSS'
     return title, description, f'''<section class="wrap insight-top"><div class="insight-heading">
