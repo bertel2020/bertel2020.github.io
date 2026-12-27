@@ -1,5 +1,6 @@
 """Public data only. Daily observations; never invent or backfill unavailable measurements."""
 import concurrent.futures, datetime, json, os, pathlib, urllib.request, urllib.error, urllib.parse
+import re
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 CONF=json.loads((ROOT/'data/insights-config.json').read_text())
 PROJECTS=json.loads((ROOT/'data/projects.json').read_text())
@@ -38,6 +39,43 @@ def releases(repo):
         rows.extend(r for r in batch if not r.get('draft'))
         if len(batch)<100:return rows
     raise ValueError('release pagination limit exceeded; result incomplete')
+def package_downloads(repo, package):
+    """Read the exact total from the public package page, never the rounded label."""
+    url = f'https://github.com/{OWNER}/{repo}/pkgs/container/{package}'
+    request = urllib.request.Request(url, headers={
+        'User-Agent': 'bertel2020-ProjectInsights/1.0',
+        'Accept': 'text/html',
+        'Accept-Language': 'en-US',
+    })
+    try:
+        with urllib.request.urlopen(request, timeout=20) as response:
+            page = response.read().decode('utf-8')
+        totals = re.findall(r'Total downloads\s*</span>\s*<h3\b[^>]*\btitle="([0-9]+)"', page)
+        if len(totals) != 1:
+            raise ValueError('missing or ambiguous total')
+        count = int(totals[0])
+        print(f'GHCR {package}: {count}')
+        return count
+    except (OSError, ValueError) as error:
+        print(f'GHCR {package}: unavailable ({type(error).__name__})')
+        return None
+
+
+def collect_containers(repos, previous):
+    for repo, packages in CONF['containers'].items():
+        if repo not in repos:
+            continue
+        counts = {arch: package_downloads(repo, name) for arch, name in packages.items()}
+        earlier = previous.get('repos', {}).get(repo, {})
+        if any(value is None for value in counts.values()) and earlier.get('container_downloads') is not None:
+            # Keep the complete same-day observation instead of mixing two runs.
+            counts = {arch: earlier.get('container_' + arch) for arch in packages}
+        row = repos[repo]
+        for arch, count in counts.items():
+            row['container_' + arch] = count
+        row['container_downloads'] = sum(counts.values()) if all(v is not None for v in counts.values()) else None
+
+
 def collect_repo(repo,meta,analytics_datasets):
     stable=[]
     row={'stars':None,'forks':None,'release_count':None,'asset_downloads':None,'asset_ids':None,'latest_version':None,'latest_downloads':None,'analytics_reports':None}
@@ -117,9 +155,12 @@ def main():
     # Multiple runs on one UTC day replace that day's sample. Keep valid values from
     # a previous same-day run if a source failed; never reuse yesterday as today's data.
     previous=next((d for d in old['days'] if d['date']==DAY),{})
+    collect_containers(repos, previous)
     for repo,row in repos.items():
         earlier=previous.get('repos',{}).get(repo,{})
         for k,v in earlier.items():
+            if k.startswith('container_'):
+                continue
             if k in ('stars','forks','analytics_reports') or row['release_count'] is None:
                 if row.get(k) is None and v is not None:row[k]=v
     for vid,row in previous.get('youtube',{}).items():

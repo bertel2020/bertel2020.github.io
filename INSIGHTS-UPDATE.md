@@ -6,7 +6,7 @@ Der Pages-Workflow sammelt Messwerte vor dem Build. Der Build-Job benötigt Schr
 - Tägliche Messung aller aktuell 12 Repositories (11 Projekte). Ein Snapshot pro UTC-Kalendertag; erneuter Run desselben Tages aktualisiert nur diesen Tag.
 - GitHub-Stars und Forks; kumulierte Downloads aller noch verfügbaren öffentlichen Release-Dateien einschließlich Pre-Releases sowie Downloads des zuletzt publizierten stabilen Releases.
 - Offizielle Home Assistant Analytics über die öffentlich zugänglichen Datensätze custom_integrations.json und addons.json. Integrationseinträge beziehen sich auf Domain-Totals; bei gleichen Domains können andere Projekte enthalten sein (besonders Kostal und EDL21). App-ID-Mapping für die kanonische Repository-URL; alternative URL-Varianten werden nicht addiert.
-- Zeitarchiv: App und Integration getrennt. GitHub-Container-Downloads sind nicht Teil der Release-Dateizähler.
+- Zeitarchiv: App und Integration getrennt. Container-Downloads für Zeitarchiv und Device Proxy werden täglich aus den öffentlichen GitHub-Paketseiten erfasst. Der exakte Zähler steht im HTML-Attribut des Gesamtwerts. Die Summe umfasst amd64 und aarch64 und bleibt bei unvollständiger Messung offen. Release-Downloads werden separat gezählt.
 - Zeitraum- und Projektfilter, Diagramm, sichtbare Datentabelle, Ranking, CSV/JSON-Export.
 - 1-/7-/30-Tage-Downloaddifferenzen und 7-/30-Tage-Stardifferenzen nur bei vorhandener Messung am Vergleichstag. Bei entfernten oder ersetzten Assets wird kein Downloadzuwachs berechnet.
 - Optionale YouTube Views & Likes für T-Flow und Alles Automatisch. Keine geschätzten Werte. Automatische Suche nach neuen Medienberichten ist nicht Bestandteil dieses Updates.

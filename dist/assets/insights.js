@@ -14,6 +14,7 @@
     if(previousMetric===m)return;
     project.replaceChildren();
     const options=youtube?[{value:'all',text:tr('Alle erfassten Videos','All tracked videos')},...data.youtube.map(v=>({value:'video:'+v.id,text:v.name}))]:
+      m==='container_downloads' ? repos.filter(o=>data.containers.includes(o.value)) :
       repos.filter(o=>!(['analytics_reports','latest_downloads'].includes(m)&&o.value==='all'));
     for(const o of options){const item=document.createElement('option');item.value=o.value;item.textContent=o.text;project.append(item);}
     if(options.some(o=>o.value===old)) project.value=old;

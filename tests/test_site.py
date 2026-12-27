@@ -1,4 +1,5 @@
 import json
+import io
 import sys
 import tempfile
 import unittest
@@ -73,6 +74,24 @@ class Website(unittest.TestCase):
         self.assertEqual(insights.change(days,'repo','asset_downloads',7),6)
         days[-1]['repos']['repo']['asset_ids'] = ['b']
         self.assertIsNone(insights.change(days,'repo','asset_downloads',7))
+
+    def test_container_counts(self):
+        def package_page(count):
+            return io.BytesIO(f'<span>Total downloads</span> <h3 title="{count}">87.2K</h3>'.encode())
+
+        repos = {'HA-Apps': {}}
+        with patch.object(collector.urllib.request, 'urlopen', side_effect=[package_page(87201), package_page(0)]):
+            collector.collect_containers(repos, {})
+        self.assertEqual(repos['HA-Apps']['container_downloads'], 87201)
+        previous = {'repos': repos}
+        partial = {'HA-Apps': {}}
+        with patch.object(collector.urllib.request, 'urlopen', side_effect=[package_page(90000), io.BytesIO(b'87.2K')]):
+            collector.collect_containers(partial, {})
+        self.assertIsNone(partial['HA-Apps']['container_downloads'])
+        self.assertEqual(partial['HA-Apps']['container_amd64'], 90000)
+        with patch.object(collector, 'package_downloads', return_value=None):
+            collector.collect_containers(partial, previous)
+        self.assertEqual(partial, repos)
 
     def test_video_counts(self):
         with patch.dict(collector.os.environ, YOUTUBE_API_KEY='fixture'), patch.object(

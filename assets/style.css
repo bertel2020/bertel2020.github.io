@@ -156,3 +156,10 @@ main{overflow-wrap:break-word}
 @media (max-width: 650px) {
   .media-grid { grid-template-columns: 1fr; }
 }
+
+.insight-table .container-count a {
+  display: block;
+  color: var(--teal);
+  font-size: 12px;
+  line-height: 1.65;
+}

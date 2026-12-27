@@ -1,8 +1,9 @@
 """Generate bilingual static HTML. No external runtime dependencies."""
-import datetime, html, json, os, pathlib, shutil
+import hashlib, datetime, html, json, os, pathlib, shutil
 import insights, news
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 OUT=ROOT/'dist'
+CSS_VERSION = hashlib.sha256((ROOT/'assets/style.css').read_bytes()).hexdigest()[:12]
 PROJECTS=json.loads((ROOT/'data/projects.json').read_text())
 SNAP=json.loads((ROOT/'data/snapshot.json').read_text())
 REPOS=SNAP['repos']
@@ -61,7 +62,7 @@ def page(l,title,desc,path,otherpath,root,body,og_image=None):
 <meta property="og:locale" content="{t(l,'de_DE','en_GB')}"><meta property="og:site_name" content="Roberto Martins · Home Assistant"><meta name="twitter:card" content="{'summary_large_image' if og_image else 'summary'}">
 <script type="application/ld+json">{structured}</script>
 <link rel="icon" href="{root}favicon.ico" sizes="any">
-<link rel="stylesheet" href="{root}assets/style.css"><script defer src="{root}assets/site.js"></script></head><body><a class="skip" href="#main">{t(l,"Zum Inhalt","Skip to content")}</a>{nav(l,root,root+otherpath)}<main id="main">{body}{support(l)}</main>{footer(l,root)}</body></html>'''
+<link rel="stylesheet" href="{root}assets/style.css?v={CSS_VERSION}"><script defer src="{root}assets/site.js"></script></head><body><a class="skip" href="#main">{t(l,"Zum Inhalt","Skip to content")}</a>{nav(l,root,root+otherpath)}<main id="main">{body}{support(l)}</main>{footer(l,root)}</body></html>'''
 def card(p,l,root,featured=False):
     detail=f"projects/{p['id']}.html"
     src=image(p,l) if featured else None
