@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T21:14:26.029781+00:00",
+  "updated_at": "2026-12-27T21:25:30.329329+00:00",
   "repos": {
     "HA-Apps": {
       "stars": 64,
@@ -50,7 +50,7 @@
         "name": "v1.20.0",
         "html_url": "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v1.20.0",
         "published_at": "2026-12-23T17:44:25Z",
-        "downloads": 35,
+        "downloads": 36,
         "asset_count": 1
       }
     },
@@ -110,7 +110,7 @@
         "name": "Zeitarchiv Integration 1.14.0",
         "html_url": "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.14.0",
         "published_at": "2026-12-26T18:58:46Z",
-        "downloads": 960,
+        "downloads": 961,
         "asset_count": 1
       }
     },
@@ -140,7 +140,7 @@
         "name": "Release 1.31.0",
         "html_url": "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.31.0",
         "published_at": "2026-12-23T16:38:14Z",
-        "downloads": 128,
+        "downloads": 130,
         "asset_count": 1
       }
     },
@@ -155,7 +155,7 @@
         "name": "Release 2.9.1",
         "html_url": "https://github.com/bertel2020/HA-fritzbox_phone/releases/tag/v2.9.1",
         "published_at": "2026-12-16T13:37:53Z",
-        "downloads": 439,
+        "downloads": 440,
         "asset_count": 1
       }
     },
