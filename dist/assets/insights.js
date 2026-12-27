@@ -32,7 +32,8 @@
       for (const entry of entries) {
         const cell = entry.row.querySelector(selector);
         entry.value = cell.dataset.value === '' ? -Infinity : Number(cell.dataset.value);
-        entry.details.querySelector('summary strong').textContent = cell.textContent;
+        const summary = entry.details.querySelector('summary strong');
+        summary.replaceChildren(...Array.from(cell.childNodes, node => node.cloneNode(true)));
       }
       entries.sort((a, b) => b.value - a.value);
       for (const entry of entries) {

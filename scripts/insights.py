@@ -160,12 +160,26 @@ def repository_ranking(days, names, repos, lang):
             values[f'download_change_{period}'] = change(days, repo, 'asset_downloads', period)
         ranking.append((repo, name, row, values))
 
-    default = 'download_change' if any(r[3]['download_change_30'] is not None for r in ranking) else 'stars'
-    selected = 'download_change_30' if default == 'download_change' else 'stars'
+    default = 'stars'
+    for metric in ('download_change', 'star_change'):
+        if any(entry[3][f'{metric}_7'] is not None for entry in ranking):
+            default = metric
+            break
+    selected = 'stars' if default == 'stars' else f'{default}_7'
+    hint = ''
+    if days and default == 'stars':
+        first = datetime.date.fromisoformat(days[0]['date']) + datetime.timedelta(days=7)
+        if first.isoformat() > days[-1]['date']:
+            start = date(first.isoformat(), lang)
+            hint = t(lang, f'Bei täglicher Messung ist der erste 7-Tage-Vergleich am {start} möglich.',
+                     f'With daily observations, the first 7-day comparison will be available on {start}.')
+        else:
+            hint = t(lang, 'Für den 7-Tage-Vergleich fehlen vergleichbare Messwerte.',
+                     'Comparable observations are missing for the 7-day comparison.')
     ranking.sort(key=lambda r: (r[3][selected] is None, -(r[3][selected] or 0)))
     options = ''.join(f'<option value="{key}" {"selected" if key == default else ""}>{e(label)}</option>'
                       for key, label in metrics.items())
-    period_options = ''.join(f'<option value="{n}" {"selected" if n == 30 else ""}>{t(lang, "1 Tag", "1 day") if n == 1 else t(lang, f"{n} Tage", f"{n} days")}</option>'
+    period_options = ''.join(f'<option value="{n}" {"selected" if n == 7 else ""}>{t(lang, "1 Tag", "1 day") if n == 1 else t(lang, f"{n} Tage", f"{n} days")}</option>'
                              for n in periods)
     headings = ''.join(f'<th scope="col" data-column="{key}">{e(label)}</th>' for key, label in labels.items())
     rows, mobile = [], []
@@ -182,7 +196,8 @@ def repository_ranking(days, names, repos, lang):
             else:
                 display = number(value, lang)
             if key == 'reports' and value is not None and CONFIG['analytics'].get(repo, {}).get('shared_domain'):
-                display += '*'
+                shared = t(lang, 'Geteilte Domain', 'Shared domain')
+                display += f'<br><small>{shared}</small>'
             if key == 'containers':
                 display = container_value(repo, row, lang)
             if key == selected:
@@ -194,7 +209,7 @@ def repository_ranking(days, names, repos, lang):
         mobile.append(f'<details><summary><span>{e(name)}</span><strong>{summary}</strong></summary><p>{link} · {version}</p><dl>{"".join(details)}</dl></details>')
     title = t(lang, 'Repository-Ranking', 'Repository ranking')
     return f"""<section class="wrap insight-section"><div class="insight-panel" id="repository-ranking">
-<div class="insight-section-head"><h2>{title}</h2></div>
+<div class="insight-section-head"><div><h2>{title}</h2>{f'<p>{hint}</p>' if hint else ''}</div></div>
 <div class="insight-controls" hidden>
 <label>{t(lang, 'Sortieren nach', 'Sort by')}<select id="ranking-metric">{options}</select></label>
 <label>{t(lang, 'Zeitraum', 'Period')}<select id="ranking-period">{period_options}</select></label>
@@ -203,7 +218,7 @@ def repository_ranking(days, names, repos, lang):
 <table class="insight-table"><thead><tr><th scope="col">{t(lang, 'Repository', 'Repository')}</th>{headings}</tr></thead><tbody>{"".join(rows)}</tbody></table>
 </div>
 <div class="ranking-mobile" hidden>{"".join(mobile)}</div>
-<p class="note">{t(lang, 'Für Veränderungen braucht es zwei vergleichbare Messungen im gewählten Abstand. Fehlende Werte stehen am Ende. — = keine Daten. * = Die Domain kann weitere Integrationen umfassen. Downloads zählen Dateien, keine eindeutigen Installationen.', 'Changes require two comparable readings at the selected interval. Missing values appear last. — = no data. * = The domain may include other integrations. Downloads count files, not unique installations.')}</p>
+<p class="note">{t(lang, 'Für Veränderungen braucht es zwei vergleichbare Messungen im gewählten Abstand. Fehlende Werte stehen am Ende. — = keine Daten. Bei geteilter Domain können weitere Integrationen enthalten sein. Downloads zählen Dateien, keine eindeutigen Installationen.', 'Changes require two comparable readings at the selected interval. Missing values appear last. — = no data. Shared domains may include other integrations. Downloads count files, not unique installations.')}</p>
 </div></section>"""
 
 
@@ -218,14 +233,17 @@ def content(l,root):
     report_count=sum(1 for n in names if value(repos.get(n,{}),'analytics_reports') is not None)
     title=t(l,'Project Insights','Project Insights')
     asof=date(last['date'],l) if days else '—'
+    if last.get('captured_at'):
+        captured = datetime.datetime.fromisoformat(last['captured_at'].replace('Z', '+00:00'))
+        asof += captured.astimezone(datetime.timezone.utc).strftime(' %H:%M')
     opts=''.join(f'<option value="{e(r)}">{e(n)}</option>' for r,n in names.items())
     def metric_card(label,v,note):
         return f'<div class="insight-kpi"><small>{e(label)}</small><strong>{e(v)}</strong><span>{e(note)}</span></div>'
     cards=''.join([
       metric_card(t(l,'GitHub-Stars','GitHub stars'),number(stars,l),f'{star_count}/{len(names)} '+t(l,'Repositories erfasst','repositories covered')),
       metric_card(t(l,'Release-Downloads','Release downloads'),number(downloads,l),f'{dc}/{len(names)} '+t(l,'Repositories mit Release-Dateien','repositories with release assets')),
-      metric_card(t(l,'HA-Analysedaten','HA analytics'),f'{report_count}/{len(names)}',t(l,'Repositories mit gemeldeter Nutzung','repositories with reported usage')),
-      metric_card(t(l,'Verlauf','History'),str(len(days)),t(l,'Tagesmessungen','daily observations'))])
+      metric_card(t(l,'HA-Meldungen','HA reports'),t(l,f'{report_count} von {len(names)}',f'{report_count} of {len(names)}'),t(l,'Repositories mit Meldungen','repositories with reports')),
+      metric_card(t(l,'Verlauf','History'),str(len(days)),t(l,'Tagesmessung','daily observation') if len(days)==1 else t(l,'Tagesmessungen','daily observations'))])
     def za(repo):
         return number(value(repos.get(repo,{}),'analytics_reports'),l)
     zaapp,zaint=za('HA-Apps'),za('HA-Zeitarchiv')
@@ -243,6 +261,7 @@ def content(l,root):
             row['release_daily'] = release_growth(previous['repos'].get(repo), days[index]['repos'][repo])
     payload=json.dumps({'days':public_days,'labels':names,'lang':l,'youtube':CONFIG['youtube'],'containers':list(CONFIG['containers'])},ensure_ascii=False).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
     return f'''<section class="wrap insight-top"><p class="breadcrumbs"><a href="index.html">{t(l,"Projekte","Projects")}</a> / Insights</p><div class="insight-heading"><div><h1>{title}</h1><p>{t(l,"Öffentliche GitHub- und Home-Assistant-Kennzahlen im Zeitverlauf.","Public GitHub and Home Assistant metrics over time.")}</p></div><div class="insight-date">{t(l,"Letzte Messung","Last observation")}<strong>{asof} UTC</strong><a href="{root}insights-history.csv" download>{t(l,"CSV exportieren","Export CSV")} ↓</a> · <a href="{root}insights-history.json" download>JSON ↓</a></div></div><div class="insight-kpis">{cards}</div></section>
+{repository_ranking(days, names, repos, l)}
 <section class="wrap insight-section"><div class="insight-panel"><div class="insight-section-head"><div><h2>{t(l,"Entwicklung","Trends")}</h2><p>{t(l,"Wähle Repository, Kennzahl und Zeitraum.","Choose repository, metric and period.")}</p></div></div><div class="insight-controls">
 <label>{t(l,"Repository","Repository")}<select id="insight-project"><option value="all">{t(l,"Alle (Stars & Downloads)","All (stars & downloads)")}</option>{opts}</select></label>
 <label>{t(l,"Kennzahl","Metric")}<select id="insight-metric"><option value="stars">{t(l,"GitHub-Stars","GitHub stars")}</option><option value="container_downloads">{t(l,"Container-Downloads","Container downloads")}</option><option value="asset_downloads">{t(l,"Release-Downloads kumuliert","Cumulative release downloads")}</option><option value="release_daily">{t(l,"Release-Downloads pro Tag","Daily release downloads")}</option><option value="latest_downloads">{t(l,"Downloads neuestes Release","Latest release downloads")}</option><option value="analytics_reports">{t(l,"HA-Installationen (Opt-in)","HA installs (opt-in)")}</option><option value="youtube_views">YouTube ({t(l,"Aufrufe","views")})</option><option value="youtube_likes">YouTube Likes</option></select></label>
@@ -251,7 +270,6 @@ def content(l,root):
 <details class="insight-data"><summary>{t(l,"Messwerte als Tabelle","View values as table")}</summary><div id="insight-raw"></div></details></div></section>
 <section class="wrap insight-section"><div class="insight-panel"><div class="insight-section-head"><div><h2>{t(l,"Zeitarchiv: App und Integration","Zeitarchiv: app and integration")}</h2><p>{t(l,"Gemeldete Installationen aus den offiziellen Home-Assistant-Analysedaten.","Reported installs from the official Home Assistant analytics datasets.")}</p></div></div><div class="insight-compare"><a href="{("projects/zeitarchiv.html")}"><small>Zeitarchiv {t(l,"App","app")}</small><strong>{zaapp}</strong><span>{t(l,"Add-on / App-Analytics","Add-on / app analytics")}</span></a><a href="projects/zeitarchiv.html"><small>Zeitarchiv {t(l,"Integration","integration")}</small><strong>{zaint}</strong><span>{t(l,"Custom-Integration-Analytics","Custom integration analytics")}</span></a></div><p class="note">{t(l,"Keine eindeutigen Nutzerzahlen. Eine Installation kann beide Komponenten melden; die Werte werden nicht addiert. Varianten mit anderer Repository-URL sind nicht enthalten.","Not unique users. One installation can report both components, so the values are not added. Variants with another repository URL are excluded.")}</p></div></section>
 {container_summary(repos,names,l)}
-{repository_ranking(days, names, repos, l)}
 <section class="wrap insight-section"><div class="insight-panel"><h2>YouTube · Zeitarchiv</h2><p>{t(l,"Automatische Aufrufe und Likes über die optionale YouTube Data API. Ohne konfigurierten Schlüssel bleiben die Werte offen.","Automatic views and likes via the optional YouTube Data API. Without a configured key, values remain unavailable.")}</p><div class="insight-videos">{video_rows}</div></div></section>
 <section class="wrap insight-section"><div class="insight-panel"><h2>{t(l,"Datenquellen & Methodik","Sources & methodology")}</h2><ul><li><a href="https://docs.github.com/en/rest/releases/releases">GitHub REST API ↗</a>: {t(l,"alle öffentlichen Releases inklusive Pre-Releases, Downloadzähler der vorhandenen Dateien. Eine entfernte Datei kann den Gesamtzähler senken; in diesem Fall wird keine irreführende Differenz berechnet.","all public releases including pre-releases, download counts of existing assets. Removed assets may lower totals; in that case, no misleading delta is calculated.")}</li><li><a href="https://analytics.home-assistant.io/">Home Assistant Analytics ↗</a>: {t(l,"freiwillig gemeldete Installationen nach Integrations-Domain bzw. App-ID. Keine vollständige Nutzerzählung.","opt-in installations by integration domain or app ID. Not a complete user count.")}</li><li><a href="https://developers.google.com/youtube/v3/docs/videos/list">YouTube Data API ↗</a>: {t(l,"optionale Daten für veröffentlichte Videos, nur bei konfiguriertem Schlüssel.","optional data for published videos, only with a configured API key.")}</li></ul><p>{t(l,"Ein Snapshot pro UTC-Kalendertag, am selben Tag aktualisierbar. Fehlende Werte werden nicht geschätzt. Vergleiche nach 1, 7 oder 30 Tagen benötigen eine Messung am jeweiligen Vergleichstag.","One snapshot per UTC calendar day, replaceable on the same day. Missing values are not estimated. 1-, 7- and 30-day comparisons require a measurement on the respective comparison date.")}</p><a class="button-link" href="{root}insights-history.json">{t(l,"Öffentliche Rohdaten als JSON","Public raw data as JSON")} ↗</a></div></section>
 <script id="insights-data" type="application/json">{payload}</script><script defer src="{root}assets/insights.js?v={script_version}"></script>'''
