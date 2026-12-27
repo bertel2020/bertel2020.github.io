@@ -2,36 +2,31 @@
 
 Zweisprachige, statische Projektwebsite für GitHub Pages, mit einer Übersicht von elf kuratierten Home-Assistant-Projekten. Quelle der Inhalte: die öffentlichen GitHub-Repositories unter bertel2020. Die Abbildungen sind die bereits veröffentlichten Original-Screenshots der Projekte (keine nachgebildeten Bedienoberflächen).
 
-## Lokal ansehen
-Entpacke das ZIP. Öffne `dist/index.html` im Browser. Keine Node-Module, keine API-Schlüssel erforderlich. Alternativ:
+[Website](https://bertel2020.github.io/) · [Insights](https://bertel2020.github.io/insights.html) · [News](https://bertel2020.github.io/news.html) · [RSS DE](https://bertel2020.github.io/rss.xml) · [RSS EN](https://bertel2020.github.io/en/rss.xml)
+
+## Lokal prüfen
+
+Python 3.12 genügt. Die folgenden Schritte verwenden die mitgelieferten Daten.
+
 ```bash
+python3 scripts/build.py
+python3 -m unittest discover -s tests
+python3 scripts/promotion.py
 python3 -m http.server 8000 --directory dist
 ```
-Browser: http://localhost:8000
 
-## Veröffentlichen
-1. Auf GitHub als bertel2020 ein neues **öffentliches** Repository `bertel2020.github.io` anlegen (falls bereits eines existiert, nicht überschreiben: Inhalte zuerst vergleichen oder ein anderes Repository für eine Projektseite verwenden).
-2. Den Inhalt dieses Ordners einschließlich `.github` in den Branch `main` übernehmen. Keine Zugangsdaten speichern.
-3. In **Settings → Pages → Build and deployment → Source** die Option **GitHub Actions** wählen. Eventuell erscheint eine Bestätigung für die Umgebung github-pages.
-4. Unter **Actions → Build and publish project website** den Workflow manuell starten, wenn er nicht bereits durch den Push ausgelöst wurde.
-5. Die von GitHub im Workflow angezeigte Website-URL öffnen. Für das User-Site-Repository lautet die erwartete Adresse https://bertel2020.github.io/.
+[Lokale Vorschau](http://localhost:8000/). Für neue Messungen zuerst `python3 scripts/refresh.py` und `python3 scripts/collect_insights.py` ausführen. Beide verändern lokale Daten.
 
-Der Workflow läuft außerdem täglich um 06:17 UTC (GitHub kann geplante Runs verzögern). Er holt aktuelle GitHub-Metadaten, stabile Releases und die kuratierten Screenshots, baut statische HTML-Seiten und veröffentlicht das Ergebnis. Die Daten werden beim Deployment erzeugt, nicht als zusätzliche Commits in das Repository geschrieben. Ein eingebauter GitHub-Token reicht für die öffentlichen Repository-Daten. Kein Token wird an den Browser ausgeliefert. Ist GitHub nicht erreichbar, wird der mitgelieferte Snapshot verwendet. Bei einzelnen Release-Fehlern wird ein vorhandener Snapshot-Wert beibehalten; Screenshots behalten bei Fehlern ihren vorhandenen Stand. GitHub-Release-Downloads sind **keine** Installationszahlen.
+## Betrieb und Redaktion
 
-## Inhalte ändern
-- `data/projects.json`: Projekte, Texte in DE/EN, Merkmale, Repository-Namen, ausgewählte Original-Screenshots und Medienberichte. Neue Projekte hier ergänzen. Einträge sind bewusst kuratiert: keine automatischen Forks und Experimente.
-- `data/snapshot.json`: mitgelieferter öffentlicher GitHub-Datenstand (27.12.2026), wird im Workflow erneuert.
-- `assets/style.css`: Design, Layout, mobile Anpassung.
-- `scripts/refresh.py`: GitHub-Daten und Screenshots aktualisieren.
-- `scripts/build.py`: 24 statische HTML-Seiten, Sitemap, robots.txt und Sprachlinks generieren.
-- `dist/`: direkt nutzbares lokales Build-Ergebnis.
+Der Workflow in `.github/workflows/pages.yml` läuft bei Push auf main, manuell und täglich um 06:17 UTC. GitHub Pages verwendet GitHub Actions als Quelle. Der Build lädt die Daten aus dem Branch `insights-data`, aktualisiert sie, testet die Seiten und speichert den neuen Stand dort. Bei Fehlern einzelner Quellen können die Projektseiten den letzten bekannten Stand zeigen. Im Dashboard bleiben fehlende Tageswerte offen. Für die zwei erfassten Videos ist das Actions-Secret `YOUTUBE_API_KEY` optional. [Messverfahren und Einrichtung](INSIGHTS-UPDATE.md).
 
-```bash
-python3 scripts/refresh.py   # optional, braucht Internet
-python3 scripts/build.py
-```
-
-Wenn eine benutzerdefinierte Domain oder ein Repository-Unterordner genutzt wird, setze die Umgebungsvariable `SITE_URL` beim Build entsprechend; der mitgelieferte Pages-Workflow übernimmt die tatsächliche Pages-Basis-URL. Die Links auf der Website sind relativ, damit auch die lokale Vorschau funktioniert.
+- `data/projects.json` enthält den zweisprachigen Katalog, die freigegebenen Screenshots und Medienlinks.
+- `data/insights-config.json` ordnet Repositories den HA-Datenquellen und Videos zu.
+- `data/news.json` enthält redaktionelle Meldungen. Pro Meldung eine dauerhafte eindeutige ID, einen UTC-Zeitpunkt mit Z, einen sprachrelativen Zielpfad und je ein Paar aus Titel und Text für de und en eintragen. Der Build veröffentlicht alle Einträge sofort.
+- `scripts/news.py` kombiniert Meldungen mit stabilen GitHub-Releases. Pro Sprache erscheinen die neuesten 50 Einträge im RSS-Feed. Die News-Seite zeigt das Archiv. Ohne Archiv verwendet der lokale Build den Snapshot.
+- `scripts/promotion.py` erzeugt pro Sprache zehn Textentwürfe und README-Links für jedes Repository. Das Actions-Artefakt **promotion** steht 14 Tage zum Prüfen und Kopieren bereit. Der Ordner liegt außerhalb von `dist`. Es erfolgt kein automatischer Versand und keine Änderung anderer Repositories.
+- `dist/` enthält das lokale Build-Ergebnis. `SITE_URL` steuert kanonische URLs, Sitemap und Feed-Links. Im Workflow liefert GitHub Pages die Basis-URL.
 
 ## Vor öffentlicher Veröffentlichung
 - Prüfen, ob die öffentlich vorgesehenen Screenshots keine persönlichen Daten zeigen.

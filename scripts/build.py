@@ -1,6 +1,6 @@
 """Generate bilingual static HTML. No external runtime dependencies."""
 import datetime, html, json, os, pathlib, shutil
-import insights
+import insights, news
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 OUT=ROOT/'dist'
 PROJECTS=json.loads((ROOT/'data/projects.json').read_text())
@@ -25,18 +25,30 @@ def image(p,l):
     return f if (ROOT/'assets'/f).exists() else None
 def nav(l,root,other):
     home=root+folder(l)+'index.html'
-    return f'<header class="site-header"><div class="wrap nav"><a class="brand" href="{home}"><span class="brand-mark">rm</span><span>Roberto Martins<small>Home Assistant Projects</small></span></a><nav class="navlinks" aria-label="{t(l,"Navigation","Navigation")}"><a class="desktop" href="{home}#projects">{t(l,"Projekte","Projects")}</a><a class="desktop" href="{home}#releases">Releases</a><a class="insight-nav" href="{root+folder(l)}insights.html">Insights</a><a href="{GH}" target="_blank" rel="noopener">GitHub ↗</a><a class="lang" href="{other}" hreflang="{t(l,"en","de")}" aria-label="{t(l,"English","Deutsch")}">{t(l,"EN","DE")}</a></nav></div></header>'
+    return f'<header class="site-header"><div class="wrap nav"><a class="brand" href="{home}"><span class="brand-mark">rm</span><span>Roberto Martins<small>Home Assistant Projects</small></span></a><nav class="navlinks" aria-label="{t(l,"Navigation","Navigation")}"><a class="desktop" href="{home}#projects">{t(l,"Projekte","Projects")}</a><a class="desktop" href="{home}#releases">Releases</a><a href="{root+folder(l)}news.html">News</a><a class="insight-nav" href="{root+folder(l)}insights.html">Insights</a><a class="desktop" href="{GH}" target="_blank" rel="noopener">GitHub ↗</a><a class="lang" href="{other}" hreflang="{t(l,"en","de")}" aria-label="{t(l,"English","Deutsch")}">{t(l,"EN","DE")}</a></nav></div></header>'
 def footer(l,root):
-    return f'<footer class="site-footer"><div class="wrap footer-in"><span>© Roberto Martins · {t(l,"Unabhängige Open-Source-Projekte für Home Assistant","Independent open-source projects for Home Assistant")}</span><a href="{GH}">GitHub · bertel2020 ↗</a><span>{t(l,"Keine offizielle Home-Assistant-Website.","Not an official Home Assistant website.")}</span></div></footer>'
+    return f'<footer class="site-footer"><div class="wrap footer-in"><span>© Roberto Martins · {t(l,"Unabhängige Open-Source-Projekte für Home Assistant","Independent open-source projects for Home Assistant")}</span><a href="{root+folder(l)}rss.xml">RSS</a><a href="{GH}">GitHub · bertel2020 ↗</a><span>{t(l,"Keine offizielle Home-Assistant-Website.","Not an official Home Assistant website.")}</span></div></footer>'
+def url(path):
+    return BASE+'/'+path.removesuffix('index.html')
 def page(l,title,desc,path,otherpath,root,body,og_image=None):
-    canonical=BASE+'/'+path
-    otherurl=BASE+'/'+otherpath
+    canonical=url(path)
+    otherurl=url(otherpath)
+    schema={'@context':'https://schema.org','@type':'CollectionPage' if 'projects/' not in path else 'WebPage',
+            'name':title,'description':desc,'url':canonical,'inLanguage':l,
+            'author':{'@type':'Person','name':'Roberto Martins','url':GH}}
+    if 'projects/' in path:
+        schema['mainEntity']={'@type':'SoftwareSourceCode','name':title.split(' |')[0],
+            'codeRepository':[GH+'/'+r for p in PROJECTS if path.endswith('/'+p['id']+'.html') for r in p['repos']]}
+    structured=json.dumps(schema,ensure_ascii=False).replace('<',r'\u003c')
     image_meta=f'<meta property="og:image" content="{esc(BASE+"/assets/"+og_image)}">' if og_image else ''
     return f'''<!doctype html>
 <html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="{esc(desc)}"><meta name="theme-color" content="#10343a"><title>{esc(title)}</title>
-<link rel="canonical" href="{esc(canonical)}"><link rel="alternate" hreflang="{l}" href="{esc(canonical)}"><link rel="alternate" hreflang="{t(l,"en","de")}" href="{esc(otherurl)}"><link rel="alternate" hreflang="x-default" href="{esc(BASE+"/index.html" if path.endswith("index.html") and "/projects/" not in "/"+path else BASE+"/"+(path if l=="de" else otherpath))}">
+<link rel="canonical" href="{esc(canonical)}"><link rel="alternate" hreflang="{l}" href="{esc(canonical)}"><link rel="alternate" hreflang="{t(l,"en","de")}" href="{esc(otherurl)}"><link rel="alternate" hreflang="x-default" href="{esc(canonical if l=="de" else otherurl)}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{esc(canonical)}"><meta property="og:type" content="website">{image_meta}
-<link rel="stylesheet" href="{root}assets/style.css"><script defer src="{root}assets/site.js"></script></head><body>{nav(l,root,root+otherpath)}<main>{body}</main>{footer(l,root)}</body></html>'''
+<link rel="alternate" type="application/rss+xml" title="Home Assistant · Roberto Martins" href="{esc(BASE+'/'+folder(l))}rss.xml">
+<meta property="og:locale" content="{t(l,'de_DE','en_GB')}"><meta property="og:site_name" content="Roberto Martins · Home Assistant"><meta name="twitter:card" content="{'summary_large_image' if og_image else 'summary'}">
+<script type="application/ld+json">{structured}</script>
+<link rel="stylesheet" href="{root}assets/style.css"><script defer src="{root}assets/site.js"></script></head><body><a class="skip" href="#main">{t(l,"Zum Inhalt","Skip to content")}</a>{nav(l,root,root+otherpath)}<main id="main">{body}</main>{footer(l,root)}</body></html>'''
 def card(p,l,root,featured=False):
     detail=f"projects/{p['id']}.html"
     src=image(p,l) if featured else None
@@ -58,10 +70,10 @@ def home(l):
     featured=''.join(card(p,l,root,True) for p in PROJECTS if p.get('featured'))
     catalog=''.join(card(p,l,root) for p in PROJECTS)
     press=''.join(media(p,l) for p in PROJECTS)
-    body=f'''<section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">{t(l,"Home Assistant · Open Source","Home Assistant · open source")}</div><h1>{title}.</h1><p>{t(l,"Lokale Lösungen für Wartung, Energie, Daten, Netzwerk und Gebäudetechnik. Entwickelt für den Alltag mit Home Assistant.","Local tools for maintenance, energy, data, networking and building automation. Built for everyday use with Home Assistant.")}</p><a class="btn btn-light" href="#projects">{t(l,"Projekte entdecken","Explore projects")} ↓</a></div><aside class="hero-side"><h2>{t(l,"Ein Portfolio. Viele Anwendungen.","One portfolio. Many uses.")}</h2><p>{t(l,"Öffentliche GitHub-Projekte von bertel2020","Public GitHub projects by bertel2020")}</p><div class="hero-metrics"><div><strong>{len(PROJECTS)}</strong><span>{t(l,"Projekte","Projects")}</span></div><div><strong>{stars}</strong><span>{t(l,"GitHub-Stars gesamt","Combined GitHub stars")}</span></div></div><p class="updated">{t(l,"GitHub-Datenstand","GitHub data as of")}: {date(SNAP["updated_at"],l)} · <a href="insights.html" style="color:#e2f5ee;text-decoration:underline">Project Insights →</a></p></aside></div></section>
+    body=f'''<section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">{t(l,"Home Assistant · Open Source","Home Assistant · open source")}</div><h1>{title}.</h1><p>{t(l,"Lokale Lösungen für Wartung, Energie, Daten, Netzwerk und Gebäudetechnik. Entwickelt für den Alltag mit Home Assistant.","Local tools for maintenance, energy, data, networking and building automation. Built for everyday use with Home Assistant.")}</p><a class="btn btn-light" href="#projects">{t(l,"Projekte entdecken","Explore projects")} ↓</a></div><aside class="hero-side"><h2>{t(l,"Auf GitHub","On GitHub")}</h2><p>{t(l,"Öffentliche Repositories von bertel2020","Public repositories by bertel2020")}</p><div class="hero-metrics"><div><strong>{len(PROJECTS)}</strong><span>{t(l,"Projekte","Projects")}</span></div><div><strong>{stars}</strong><span>{t(l,"GitHub-Stars gesamt","Combined GitHub stars")}</span></div></div><p class="updated">{t(l,"GitHub-Datenstand","GitHub data as of")}: {date(SNAP["updated_at"],l)} · <a href="insights.html" style="color:#e2f5ee;text-decoration:underline">Project Insights →</a></p></aside></div></section>
 <section class="section wrap"><div class="section-title"><h2>{t(l,"Im Fokus","Featured projects")}</h2></div><div class="featured">{featured}</div></section>
 <section class="section wrap" id="projects"><div class="section-title"><h2>{t(l,"Alle Projekte","All projects")}</h2><p>{t(l,"Finde die passende Lösung für dein Zuhause.","Find the right tool for your home.")}</p></div><div class="filters" aria-label="{t(l,"Projekte filtern","Filter projects")}">{buttons}<input id="project-search" type="search" class="search" placeholder="{t(l,"Projekt suchen…","Search projects…")}" aria-label="{t(l,"Projekt suchen","Search projects")}"></div><div class="catalog">{catalog}</div><p id="empty-state" class="empty" hidden>{t(l,"Keine passenden Projekte gefunden.","No matching projects.")}</p></section>
-<section class="section wrap" id="releases"><div class="section-title"><h2>{t(l,"Aktuelle Releases","Latest releases")}</h2><p>{t(l,"Stabile Veröffentlichungen aus GitHub","Stable releases from GitHub")}</p></div><div class="release-list">{rels}</div></section>
+<section class="section wrap" id="releases"><div class="section-title"><h2>{t(l,"Aktuelle Releases","Latest releases")}</h2><p>{t(l,"Stabile Veröffentlichungen aus GitHub","Stable releases from GitHub")}</p></div><div class="release-list">{rels}</div><a class="back" href="news.html">{t(l,"Alle Meldungen und Releases","All news and releases")} →</a></section>
 <section class="section wrap" id="media"><div class="section-title"><h2>{t(l,"Videos & Berichte","Videos & coverage")}</h2></div><div class="media-grid">{press}</div></section>'''
     return page(l,f'{title} | Roberto Martins',t(l,'Open-Source-Integrationen und Apps für Home Assistant von Roberto Martins.','Open-source integrations and apps for Home Assistant by Roberto Martins.'),folder(l)+'index.html',other,root,body)
 def details(p,l):
@@ -90,7 +102,7 @@ def details(p,l):
         if release.get('asset_count'):
             stats+=f'<span>{release["downloads"]:,} {t(l,"Release-Downloads","release downloads")}</span>'
         link=f'<a href="{esc(release["html_url"])}">{t(l,"Release ansehen","View release")} ↗</a>' if release.get('html_url') else ''
-        rows+=f'<div class="repo-row"><a href="{GH}/{r}">{r} ↗</a><div class="info">{stats}{link}</div></div>'
+        rows+=f'<div class="repo-row"><a href="{GH}/{r}">{r} ↗</a><div class="info"><a href="{GH}/{r}{'/tree/main/zeitarchiv' if r=='HA-Apps' else ''}#readme">README ↗</a>{stats}{link}</div></div>'
     how=t(l,'Lies die aktuelle Anleitung im jeweiligen Repository. Prüfe dort die Voraussetzungen für deine Home-Assistant-Version und Hardware.','Read the current guide in the repository. Check requirements for your Home Assistant version and hardware there.')
     if p['kind']=='bundle':how+=t(l,' Zeitarchiv benötigt die App und die separate Integration. Installiere beide gemäß Anleitung.',' Zeitarchiv requires both the app and separate integration. Follow the guide to install both.')
     med=media(p,l)
@@ -106,6 +118,12 @@ paths=[]
 for l in ['de','en']:
     f=folder(l)+'index.html'
     dest=OUT/f;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(home(l),encoding='utf-8');paths.append(f)
+    root="../" if l=="en" else ""
+    title,description,body=news.render(dest.parent,BASE+'/'+folder(l),l,PROJECTS,REPOS)
+    path=folder(l)+'news.html'
+    other=folder(t(l,'en','de'))+'news.html'
+    (OUT/path).write_text(page(l,title+' | Roberto Martins',description,path,other,root,body))
+    paths.append(path)
     path=folder(l)+'insights.html'
     other=folder(t(l,'en','de'))+'insights.html'
     root='../' if l=='en' else ''
@@ -115,7 +133,7 @@ for l in ['de','en']:
     for p in PROJECTS:
         f,content=details(p,l);dest=OUT/f;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(content,encoding='utf-8');paths.append(f)
 insights.export(OUT)
-(OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{esc(BASE+"/"+f)}</loc></url>' for f in paths)+'</urlset>')
+(OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{esc(url(f))}</loc></url>' for f in paths)+'</urlset>')
 (OUT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+BASE+'/sitemap.xml\n')
 (OUT/'.nojekyll').touch()
 print(f'Built {len(paths)} pages in {OUT}')

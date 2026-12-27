@@ -14,6 +14,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
+    permissions:
+      contents: write
+      pages: read
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,14 +25,31 @@ jobs:
           python-version: '3.12'
       - uses: actions/configure-pages@v5
         id: pages
+      - run: bash scripts/history.sh load
       - name: Refresh GitHub data and approved screenshots
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/refresh.py
+      - name: Collect daily measurements and stable releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python3 scripts/collect_insights.py
       - name: Build static pages
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
         run: python3 scripts/build.py
+      - run: python3 -m unittest discover -s tests
+      - run: bash scripts/history.sh save
+      - name: Prepare bilingual promotion drafts
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+        run: python3 scripts/promotion.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: promotion
+          path: promotion/
+          retention-days: 14
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

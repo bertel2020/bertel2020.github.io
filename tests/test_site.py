@@ -1,0 +1,97 @@
+import json
+import sys
+import tempfile
+import unittest
+from html.parser import HTMLParser
+from pathlib import Path
+from unittest.mock import patch
+from urllib.parse import urlsplit
+from xml.etree import ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / 'dist'
+sys.path.insert(0, str(ROOT/'scripts'))
+import collect_insights as collector
+import insights
+import news
+
+
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.targets = []
+        self.ids = set()
+        self.canonical = None
+        self.feed(path.read_text())
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if 'id' in attrs:
+            self.ids.add(attrs['id'])
+        if attrs.get('rel') == 'canonical':
+            self.canonical = attrs['href']
+        for attr in ('src', 'href'):
+            if attr in attrs and not urlsplit(attrs[attr]).scheme:
+                self.targets.append(urlsplit(attrs[attr]))
+
+
+class Website(unittest.TestCase):
+    def test_links_and_sitemap(self):
+        pages = {path: Page(path) for path in OUT.rglob('*.html')}
+        self.assertEqual(len(pages), 2*(len(insights.PROJECTS)+3))
+        urls = [loc.text for loc in ET.parse(OUT/'sitemap.xml').iterfind('.//{*}loc')]
+        self.assertCountEqual(urls, [page.canonical for page in pages.values()])
+        for path, page in pages.items():
+            for link in page.targets:
+                target = (path.parent/link.path).resolve() if link.path else path
+                self.assertTrue(target.is_file(), (path, target))
+                if link.fragment:
+                    self.assertIn(link.fragment, pages[target].ids)
+
+    def test_rss(self):
+        for folder, lang in [('', 'de'), ('en', 'en')]:
+            channel = ET.parse(OUT/folder/'rss.xml').find('channel')
+            self.assertEqual(channel.findtext('language'), lang)
+            items = channel.findall('item')
+            self.assertTrue(items)
+            self.assertEqual(len(items), len({i.findtext('guid') for i in items}))
+            for item in items:
+                self.assertTrue(item.findtext('link').startswith(('https://','http://')))
+                self.assertTrue(item.findtext('pubDate').endswith('GMT'))
+
+    def test_public_export(self):
+        self.assertNotIn('"asset_ids"', (OUT/'insights-history.json').read_text())
+        self.assertNotIn('YOUTUBE_API_KEY', (OUT/'insights.html').read_text())
+
+    def test_exact_comparison_and_replaced_assets(self):
+        days = [dict(date=date, repos={'repo':dict(asset_ids=ids, asset_downloads=count)})
+                for date, ids, count in [('2026-01-01',['a'],3), ('2026-01-08',['a','b'],9)]]
+        self.assertIsNone(insights.change(days,'repo','asset_downloads',1))
+        self.assertEqual(insights.change(days,'repo','asset_downloads',7),6)
+        days[-1]['repos']['repo']['asset_ids'] = ['b']
+        self.assertIsNone(insights.change(days,'repo','asset_downloads',7))
+
+    def test_video_counts(self):
+        with patch.dict(collector.os.environ, YOUTUBE_API_KEY='fixture'), patch.object(
+            collector,'get',return_value={'items':[{'id':'abc','statistics':{'viewCount':'0'}}]}):
+            self.assertEqual(collector.videos(), {'abc':{'views':0,'likes':None}})
+
+    def test_repeat_and_missing_days(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root/'data').mkdir()
+            history = root/'data/insights-history.json'
+            with patch.multiple(collector, ROOT=root, HISTORY=history, PROJECTS=[{'repos':['demo']}]), \
+                 patch.object(collector,'analytics',return_value={}), patch.object(collector,'videos',return_value={}), \
+                 patch.object(collector,'api',side_effect=[[{'name':'demo','stargazers_count':9}],[],[]]), \
+                 patch.object(collector,'releases',return_value=[dict(tag_name='v1', published_at='2026-01-01T00:00:00Z',
+                    html_url='https://github.com/example/demo/releases/tag/v1')]):
+                for day in ['2026-01-01','2026-01-01','2026-01-03']:
+                    with patch.object(collector,'DAY',day):
+                        collector.main()
+            days = json.loads(history.read_text())['days']
+            self.assertEqual([d['repos']['demo']['stars'] for d in days], [9,None])
+            with patch.object(news,'DATA',root/'data'):
+                (root/'data/news.json').write_text('[]')
+                project = dict(id='demo',name='Demo',repos=['demo'],en=dict(description='Text'))
+                self.assertEqual(news.entries('en',[project],{})[0][2], 'Demo v1')

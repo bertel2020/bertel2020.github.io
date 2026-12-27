@@ -39,6 +39,7 @@ def releases(repo):
         if len(batch)<100:return rows
     raise ValueError('release pagination limit exceeded; result incomplete')
 def collect_repo(repo,meta,analytics_datasets):
+    stable=[]
     row={'stars':None,'forks':None,'release_count':None,'asset_downloads':None,'asset_ids':None,'latest_version':None,'latest_downloads':None,'analytics_reports':None}
     m=meta.get(repo)
     if m:
@@ -70,7 +71,7 @@ def collect_repo(repo,meta,analytics_datasets):
         if isinstance(entry,dict) and isinstance(entry.get('total'),int):
             row['analytics_reports']=entry['total']
     print(repo, 'stars=',row['stars'],'release downloads=',row['asset_downloads'],'reports=',row['analytics_reports'])
-    return repo,row
+    return repo,row,stable
 def videos():
     key=os.getenv('YOUTUBE_API_KEY','')
     if not key:return {}
@@ -95,7 +96,14 @@ def main():
         datasets=dict(zip(('custom_integrations','addons'),pool.map(analytics,('custom_integrations','addons'))))
     names=sorted({n for p in PROJECTS for n in p['repos']})
     with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
-        repos=dict(pool.map(lambda n:collect_repo(n,meta,datasets),names))
+        results=list(pool.map(lambda n:collect_repo(n,meta,datasets),names))
+    repos={repo:row for repo,row,_ in results}
+    archive=ROOT/'data/releases.json'
+    entries=json.loads(archive.read_text()) if archive.exists() else {}
+    for repo,_,stable in results:
+        for release in stable:
+            entries[release['html_url']]={'repo':repo,'tag':release['tag_name'],'published':release['published_at']}
+    archive.write_text(json.dumps(entries,ensure_ascii=False,sort_keys=True,indent=2)+'\n')
     yt=videos()
     # Multiple runs on one UTC day replace that day's sample. Keep valid values from
     # a previous same-day run if a source failed; never reuse yesterday as today's data.
@@ -103,7 +111,8 @@ def main():
     for repo,row in repos.items():
         earlier=previous.get('repos',{}).get(repo,{})
         for k,v in earlier.items():
-            if row.get(k) is None and v is not None:row[k]=v
+            if k in ('stars','forks','analytics_reports') or row['release_count'] is None:
+                if row.get(k) is None and v is not None:row[k]=v
     for vid,row in previous.get('youtube',{}).items():
         if vid not in yt:yt[vid]=row
         else:

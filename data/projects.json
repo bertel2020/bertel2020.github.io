@@ -1,0 +1,427 @@
+[
+  {
+    "id": "housekeeper",
+    "name": "HA Housekeeper",
+    "category": "system",
+    "kind": "integration",
+    "repos": [
+      "HA-Housekeeper"
+    ],
+    "featured": true,
+    "color": "#007c86",
+    "de": {
+      "headline": "Wartung ohne Blindflug.",
+      "description": "Home Assistant verstehen, Fehler aufspüren und kontrolliert aufräumen. Mit Abhängigkeitsanalyse, Vorschau und Rückgängig-Funktionen.",
+      "features": [
+        "Kaputte Verweise, verwaiste Entitäten und fehlerhafte Automationen finden",
+        "Abhängigkeiten vor Änderungen nachvollziehen",
+        "Geführtes Aufräumen mit Bestätigung und Backup, soweit erforderlich",
+        "Batterien, Recorder und Integrationszustand überwachen"
+      ]
+    },
+    "en": {
+      "headline": "Maintain your home with confidence.",
+      "description": "Understand your Home Assistant installation, find broken references and clean up with controlled plans, dependency analysis and undo.",
+      "features": [
+        "Find broken references, orphaned entities and failing automations",
+        "Inspect dependencies before changing anything",
+        "Guided cleanup with confirmation and backups where required",
+        "Monitor batteries, recorder and integration health"
+      ]
+    },
+    "images": {
+      "de": [
+        "HA-Housekeeper",
+        "screenshots/showcase/overview-desktop-light.png"
+      ],
+      "en": [
+        "HA-Housekeeper",
+        "screenshots/showcase-en/overview-desktop-light.png"
+      ]
+    },
+    "media": [
+      {
+        "name": "Simon42",
+        "de": "Home Assistant aufräumen, ohne etwas kaputtzumachen",
+        "en": "Housekeeper review (German)",
+        "url": "https://www.simon42.com/ha-housekeeper-home-assistant-aufraeumen/"
+      },
+      {
+        "name": "Spook",
+        "de": "Spook und Housekeeper im Vergleich",
+        "en": "Spook vs HA Housekeeper",
+        "url_de": "https://spook.boo/de/spook-vs-housekeeper",
+        "url_en": "https://spook.boo/spook-vs-housekeeper"
+      }
+    ]
+  },
+  {
+    "id": "zeitarchiv",
+    "name": "Zeitarchiv",
+    "category": "energy",
+    "kind": "bundle",
+    "repos": [
+      "HA-Apps",
+      "HA-Zeitarchiv"
+    ],
+    "featured": true,
+    "color": "#27836b",
+    "de": {
+      "headline": "Deine Daten. Über Jahre.",
+      "description": "Langzeitarchiv, Energie- und Wetterauswertungen sowie individuelle Zeitvergleiche – direkt in Home Assistant, ohne separaten InfluxDB/Grafana-Stack.",
+      "features": [
+        "Kompaktes Zeitreihenarchiv mit Parquet",
+        "Energie- und Wetterberichte, Charts, Tabellen und Dashboards",
+        "CSV-Export und Datenpflege",
+        "Integration erfasst ausgewählte Entitäten und liefert die Daten an die App"
+      ]
+    },
+    "en": {
+      "headline": "Your data, for years.",
+      "description": "Long-term archive, energy and weather reports, plus time comparisons directly in Home Assistant, without a separate InfluxDB/Grafana stack.",
+      "features": [
+        "Compact Parquet time-series archive",
+        "Energy and weather reports, charts, tables and dashboards",
+        "CSV export and data maintenance",
+        "The integration streams selected entity states to the app"
+      ]
+    },
+    "images": {
+      "de": [
+        "HA-Apps",
+        "zeitarchiv/docs/img/energiedashboard-light.png"
+      ],
+      "en": [
+        "HA-Apps",
+        "zeitarchiv/docs/img/en/energy-dashboard.png"
+      ]
+    },
+    "media": [
+      {
+        "name": "Alles Automatisch",
+        "de": "Langzeitdaten ohne InfluxDB – Video und Anleitung",
+        "en": "Long-term data without InfluxDB (German video and guide)",
+        "url": "https://alles-automatisch.de/videos/langzeitdaten-home-assistant-zeitarchiv"
+      },
+      {
+        "name": "T-Flow Smart Home",
+        "de": "Zeitarchiv ausprobiert – Video",
+        "en": "Trying out Zeitarchiv (German video)",
+        "url": "https://www.youtube.com/watch?v=_zp80wayg1Q"
+      },
+      {
+        "name": "Alles Automatisch",
+        "de": "Langzeitdaten ohne Grafana – Video",
+        "en": "Long-term data without Grafana (German video)",
+        "url": "https://www.youtube.com/watch?v=BHqTi_HnoaA"
+      }
+    ]
+  },
+  {
+    "id": "device-proxy",
+    "name": "Device Proxy",
+    "category": "connect",
+    "kind": "app",
+    "repos": [
+      "HA-Device-Proxy"
+    ],
+    "featured": true,
+    "color": "#5466a6",
+    "de": {
+      "headline": "Ein Gerät, mehrere Anwendungen.",
+      "description": "Serielle Geräte, Modbus, EnOcean und 1-Wire zentral bereitstellen, Verbindungen überwachen und Telegramme analysieren.",
+      "features": [
+        "USB und serielle Schnittstellen über ser2net teilen",
+        "Modbus TCP/RTU für mehrere Clients bereitstellen",
+        "EnOcean-Gateways mit Replay und optionalem Ersatzgateway",
+        "Verbindungen, Mitschnitte und Protokollanalyse in der Weboberfläche"
+      ]
+    },
+    "en": {
+      "headline": "One device, many applications.",
+      "description": "Share serial devices, Modbus, EnOcean and 1-Wire, monitor connections and analyze protocol traffic.",
+      "features": [
+        "Share USB and serial ports with ser2net",
+        "Multiplex Modbus TCP/RTU for several clients",
+        "EnOcean gateways with replay and optional failover gateway",
+        "Connections, recordings and traces in a web UI"
+      ]
+    },
+    "images": {
+      "de": [
+        "HA-Device-Proxy",
+        "screenshots/de/overview.png"
+      ],
+      "en": [
+        "HA-Device-Proxy",
+        "screenshots/en/overview.png"
+      ]
+    }
+  },
+  {
+    "id": "enocean-eltako",
+    "name": "EnOcean Eltako",
+    "category": "connect",
+    "kind": "integration",
+    "repos": [
+      "HA-Enocean-Eltako"
+    ],
+    "color": "#566ca0",
+    "de": {
+      "headline": "Bus und Funk zusammenbringen.",
+      "description": "Lokale Integration für Eltako Baureihe 14 und EnOcean-Geräte. Inklusive Gateway-Verwaltung und Live-Telegrammmonitor.",
+      "features": [
+        "FGW14-USB, FAM14, FAM-USB und weitere ESP2/ESP3-Gateways",
+        "Aktoren, Rollläden und Sensoren in der Oberfläche einrichten",
+        "Telegramme beobachten und Installationen dokumentieren"
+      ]
+    },
+    "en": {
+      "headline": "Bring bus and radio together.",
+      "description": "Local integration for Eltako Series 14 and EnOcean devices, including gateway management and a live telegram monitor.",
+      "features": [
+        "FGW14-USB, FAM14, FAM-USB and additional ESP2/ESP3 gateways",
+        "Configure actuators, covers and sensors in the UI",
+        "Inspect telegrams and document installations"
+      ]
+    },
+    "images": {
+      "de": [
+        "HA-Enocean-Eltako",
+        "screenshots/showcase/devices-desktop-light.png"
+      ],
+      "en": [
+        "HA-Enocean-Eltako",
+        "screenshots/showcase-en/devices-desktop-light.png"
+      ]
+    }
+  },
+  {
+    "id": "fritzbox-network",
+    "name": "FRITZ!Box Netzwerk",
+    "name_en": "FRITZ!Box Network",
+    "category": "connect",
+    "kind": "integration",
+    "repos": [
+      "HA-fritzbox_network"
+    ],
+    "color": "#536ba9",
+    "de": {
+      "headline": "Das Heimnetz im Blick.",
+      "description": "FRITZ!Box-Netzwerkdashboard und Device Tracker für Internet, WLAN, Mesh, VPN und Geräteverwaltung.",
+      "features": [
+        "Geräte anhand ihrer MAC-Adresse verfolgen",
+        "Internet, WLAN, Mesh, VPN und Routen einsehen",
+        "Dashboard und Lovelace-Karten über lokale TR-064-Kommunikation"
+      ]
+    },
+    "en": {
+      "headline": "Your network at a glance.",
+      "description": "FRITZ!Box network dashboard and device tracker for internet, Wi-Fi, mesh, VPN and connected devices.",
+      "features": [
+        "Track devices by MAC address",
+        "Inspect internet, Wi-Fi, mesh, VPN and routes",
+        "Dashboard and Lovelace cards using local TR-064"
+      ]
+    },
+    "images": {
+      "de": [
+        "HA-fritzbox_network",
+        "screenshots/overview-light.png"
+      ],
+      "en": [
+        "HA-fritzbox_network",
+        "screenshots-en/overview-light.png"
+      ]
+    }
+  },
+  {
+    "id": "fritzbox-phone",
+    "name": "FRITZ!Box Telefon",
+    "name_en": "FRITZ!Box Phone",
+    "category": "connect",
+    "kind": "integration",
+    "repos": [
+      "HA-fritzbox_phone"
+    ],
+    "color": "#536ba9",
+    "de": {
+      "headline": "Telefonie in Home Assistant.",
+      "description": "Telefonbuch, Anrufliste, Anrufbeantworter und Echtzeit-Anrufmonitor. Mit Dashboard-Karte und Rückwärtssuche.",
+      "features": [
+        "Anrufe und Nachrichten im Dashboard sehen",
+        "Telefonbuch verwalten",
+        "Anrufereignisse für Automationen verwenden"
+      ]
+    },
+    "en": {
+      "headline": "Telephony in Home Assistant.",
+      "description": "Phonebook, call list, answering machine and real-time call monitoring, with dashboard card and reverse lookup.",
+      "features": [
+        "View calls and messages on a dashboard",
+        "Manage phonebook entries",
+        "Use call events in automations"
+      ]
+    },
+    "images": {
+      "de": [
+        "HA-fritzbox_phone",
+        "screenshots/calls-light.png"
+      ],
+      "en": [
+        "HA-fritzbox_phone",
+        "screenshots-en/calls-light.png"
+      ]
+    }
+  },
+  {
+    "id": "proxon-fwt",
+    "name": "Proxon FWT",
+    "category": "climate",
+    "kind": "integration",
+    "repos": [
+      "HA-Proxon_FWT"
+    ],
+    "color": "#9d7841",
+    "de": {
+      "headline": "Lüftung und Wärme lokal steuern.",
+      "description": "Proxon FWT 1.0 mit Modbus Bridge in Home Assistant integrieren, Lüftung, Filter und Klimafunktionen verwalten.",
+      "features": [
+        "Modbus TCP oder RTU",
+        "Bedienung über Seitenpanel und Dashboard-Karten",
+        "Für FWT 1.0 mit Modbus-Anbindung"
+      ]
+    },
+    "en": {
+      "headline": "Local ventilation and climate control.",
+      "description": "Integrate Proxon FWT 1.0 with a Modbus bridge, managing ventilation, filters and climate functions in Home Assistant.",
+      "features": [
+        "Modbus TCP or RTU",
+        "Sidebar panel and dashboard cards",
+        "For FWT 1.0 with Modbus connectivity"
+      ]
+    },
+    "images": {
+      "de": [
+        "HA-Proxon_FWT",
+        "docs/images/panel-light.png"
+      ],
+      "en": [
+        "HA-Proxon_FWT",
+        "docs/images/panel-light.png"
+      ]
+    }
+  },
+  {
+    "id": "kostal-piko",
+    "name": "Kostal Piko",
+    "category": "energy",
+    "kind": "integration",
+    "repos": [
+      "HA-kostal_piko"
+    ],
+    "color": "#27836b",
+    "de": {
+      "headline": "Solarertrag lokal erfassen.",
+      "description": "Lokale Abfrage der Kostal-Piko-Wechselrichter-Weboberfläche mit Energie-Dashboard-Sensoren und Lovelace-Karte.",
+      "features": [
+        "Lokale Abfrage ohne Cloud",
+        "Einrichtung über die Oberfläche",
+        "Energie-Dashboard-Sensoren"
+      ]
+    },
+    "en": {
+      "headline": "Track solar production locally.",
+      "description": "Local polling of the Kostal Piko inverter web interface with energy dashboard sensors and a Lovelace card.",
+      "features": [
+        "Local polling without cloud",
+        "UI-based setup",
+        "Energy dashboard sensors"
+      ]
+    }
+  },
+  {
+    "id": "edl21",
+    "name": "EDL21 / SML",
+    "category": "energy",
+    "kind": "integration",
+    "repos": [
+      "HA-EDL21"
+    ],
+    "color": "#27836b",
+    "de": {
+      "headline": "Stromzähler direkt auslesen.",
+      "description": "EDL21/SML-Zähler über USB-Lesekopf oder ser2net in Home Assistant einbinden.",
+      "features": [
+        "Lokale SML-Datenerfassung",
+        "USB oder TCP über ser2net",
+        "Diagnose und konfigurierbare Aktualisierung"
+      ]
+    },
+    "en": {
+      "headline": "Read smart meters directly.",
+      "description": "Connect EDL21/SML electricity meters using a USB reading head or ser2net.",
+      "features": [
+        "Local SML data collection",
+        "USB or TCP via ser2net",
+        "Diagnostics and configurable update interval"
+      ]
+    }
+  },
+  {
+    "id": "bwt-aqa-perla",
+    "name": "BWT AQA Perla",
+    "category": "climate",
+    "kind": "integration",
+    "repos": [
+      "HA-bwt_aqa_perla"
+    ],
+    "color": "#9d7841",
+    "de": {
+      "headline": "Wasserenthärtung überwachen.",
+      "description": "BWT AQA Perla per USB-Serial oder serieller Schnittstelle über TCP in Home Assistant integrieren.",
+      "features": [
+        "Direkte serielle Anbindung",
+        "USB oder Serial-over-TCP",
+        "Einbindung in Home Assistant"
+      ]
+    },
+    "en": {
+      "headline": "Monitor water softening.",
+      "description": "Integrate BWT AQA Perla into Home Assistant over USB serial or serial over TCP.",
+      "features": [
+        "Direct serial connection",
+        "USB or serial over TCP",
+        "Home Assistant integration"
+      ]
+    }
+  },
+  {
+    "id": "tplink-switch",
+    "name": "TP-Link Switch",
+    "category": "connect",
+    "kind": "integration",
+    "repos": [
+      "HA-TPLink_Switch"
+    ],
+    "color": "#536ba9",
+    "de": {
+      "headline": "Switches lokal überwachen.",
+      "description": "TP-Link JetStream Switches über SNMP überwachen: Ports, Durchsatz, Fehler und gelernte Geräte.",
+      "features": [
+        "Lokale SNMP-Daten",
+        "Ports und Durchsatz im Überblick",
+        "Seitenpanel und Dashboard-Karte"
+      ]
+    },
+    "en": {
+      "headline": "Monitor switches locally.",
+      "description": "Monitor TP-Link JetStream switches via SNMP: ports, throughput, errors and learned devices.",
+      "features": [
+        "Local SNMP data",
+        "Port and throughput overview",
+        "Sidebar panel and dashboard card"
+      ]
+    }
+  }
+]
