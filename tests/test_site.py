@@ -87,11 +87,30 @@ class Website(unittest.TestCase):
         partial = {'HA-Apps': {}}
         with patch.object(collector.urllib.request, 'urlopen', side_effect=[package_page(90000), io.BytesIO(b'87.2K')]):
             collector.collect_containers(partial, {})
-        self.assertIsNone(partial['HA-Apps']['container_downloads'])
+        self.assertIsNone(partial['HA-Apps'].get('container_downloads'))
         self.assertEqual(partial['HA-Apps']['container_amd64'], 90000)
-        with patch.object(collector, 'package_downloads', return_value=None):
+        with patch.object(collector, 'package_downloads', return_value={}):
             collector.collect_containers(partial, previous)
         self.assertEqual(partial, repos)
+
+    def test_container_version_and_windows(self):
+        import datetime
+        days = [(datetime.date.fromisoformat(collector.DAY) - datetime.timedelta(days=i)).isoformat()
+                for i in range(30)]
+        page = '<span>Total downloads</span><h3 title="5000">5K</h3>'
+        page += ''.join(f'<rect data-date="{day}" data-merge-count="5"></rect>' for day in days)
+        page += 'Recent tagged image versions<a>latest</a><a>1.2.3</a></svg>1,234<span>Version downloads</span></li>'
+        sample = collector.parse_package(page)
+        samples = {'amd64':sample, 'aarch64':dict(sample)}
+        result = collector.container_metrics(samples)
+        self.assertEqual(result['container_version_downloads'], 2468)
+        self.assertEqual([result[f'container_{n}d'] for n in (1,7,30)], [10,70,300])
+        samples['aarch64']['version'] = '1.2.2'
+        sample['daily'].pop(days[9])
+        result = collector.container_metrics(samples)
+        self.assertNotIn('container_version_downloads', result)
+        self.assertNotIn('container_30d', result)
+        self.assertEqual(result['container_7d'], 70)
 
     def test_video_counts(self):
         with patch.dict(collector.os.environ, YOUTUBE_API_KEY='fixture'), patch.object(

@@ -50,6 +50,27 @@ def container_cell(repo, row, lang):
     return f'<td class="numeric container-count"><strong>{total}</strong>{"".join(links)}</td>'
 
 
+def container_summary(repos, names, lang):
+    title = t(lang, 'Container-Downloads', 'Container downloads')
+    version_label = t(lang, 'Aktuelle Version', 'Current version')
+    note = t(lang, 'Zuwachs über alle Versionen für amd64 und aarch64. Die Zeiträume schließen den laufenden UTC-Tag ein. Die Versionszahl gilt für das gemeinsame „latest“-Tag.',
+             'Growth across all versions for amd64 and aarch64. Each period includes the current UTC day. Version downloads refer to the shared “latest” tag.')
+    rows = []
+    for repo in CONFIG['containers']:
+        row = repos.get(repo, {})
+        version = row.get('container_version') or '—'
+        count = number(row.get('container_version_downloads'), lang)
+        changes = ''.join(f'<td>{delta(row.get(f"container_{n}d"),lang)}</td>' for n in (1,7,30))
+        rows.append(f'<tr><th scope="row">{e(names[repo])}</th><td>{count}<small>{e(version)}</small></td>{changes}</tr>')
+    headings = ''.join(f'<th scope="col">{n} {t(lang,"Tag" if n==1 else "Tage","day" if n==1 else "days")}</th>' for n in (1,7,30))
+    return f"""<section class="wrap insight-section"><div class="insight-panel">
+<div class="insight-section-head"><div><h2>{title}</h2><p>{note}</p></div></div>
+<div class="insight-table-wrap" tabindex="0" aria-label="{title}">
+<table class="insight-table container-summary"><thead><tr><th scope="col">App</th>
+<th scope="col">{version_label}</th>{headings}</tr></thead><tbody>{''.join(rows)}</tbody></table>
+</div></div></section>"""
+
+
 def content(l,root):
     script_version = hashlib.sha256((ROOT/'assets/insights.js').read_bytes()).hexdigest()[:12]
     days=load()
@@ -101,6 +122,7 @@ def content(l,root):
 <div class="insight-chart"><canvas id="insight-canvas" height="270" role="img" aria-label="{t(l,"Verlauf der gewählten Kennzahl","History of the selected metric")}"></canvas><p class="insight-chart-note" id="insight-status" role="status">{t(l,"Es werden ausschließlich tatsächlich gemessene Werte dargestellt.","Only measured values are shown.")}</p></div>
 <details class="insight-data"><summary>{t(l,"Messwerte als Tabelle","View values as table")}</summary><div id="insight-raw"></div></details></div></section>
 <section class="wrap insight-section"><div class="insight-panel"><div class="insight-section-head"><div><h2>{t(l,"Zeitarchiv: App und Integration","Zeitarchiv: app and integration")}</h2><p>{t(l,"Gemeldete Installationen aus den offiziellen Home-Assistant-Analysedaten.","Reported installs from the official Home Assistant analytics datasets.")}</p></div></div><div class="insight-compare"><a href="{("projects/zeitarchiv.html")}"><small>Zeitarchiv {t(l,"App","app")}</small><strong>{zaapp}</strong><span>{t(l,"Add-on / App-Analytics","Add-on / app analytics")}</span></a><a href="projects/zeitarchiv.html"><small>Zeitarchiv {t(l,"Integration","integration")}</small><strong>{zaint}</strong><span>{t(l,"Custom-Integration-Analytics","Custom integration analytics")}</span></a></div><p class="note">{t(l,"Keine eindeutigen Nutzerzahlen. Eine Installation kann beide Komponenten melden; die Werte werden nicht addiert. Varianten mit anderer Repository-URL sind nicht enthalten.","Not unique users. One installation can report both components, so the values are not added. Variants with another repository URL are excluded.")}</p></div></section>
+{container_summary(repos,names,l)}
 <section class="wrap insight-section"><div class="insight-panel"><div class="insight-section-head"><div><h2>{t(l,"Repository-Ranking","Repository ranking")}</h2><p>{t(l,"Absteigend nach Stars. Scrollen für weitere Kennzahlen.","Sorted by stars. Scroll for additional metrics.")}</p></div></div><div class="insight-table-wrap" tabindex="0" aria-label="{t(l,"Repository-Ranking, horizontal scrollbar","Repository ranking, horizontally scrollable")}"><table class="insight-table"><thead><tr><th scope="col">{t(l,"Repository","Repository")}</th><th scope="col">Stars</th><th scope="col">★ 7d</th><th scope="col">★ 30d</th><th scope="col">{t(l,"Container-Downloads","Container downloads")}</th><th scope="col">{t(l,"Release-Downloads","Release downloads")}</th><th scope="col">DL 1d</th><th scope="col">DL 7d</th><th scope="col">DL 30d</th><th scope="col">{t(l,"Neuestes Release","Latest release")}</th><th scope="col">{t(l,"HA-Meldungen","HA reports")}</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div><p class="note">{t(l,"— = nicht verfügbar oder noch keine Vergleichsmessung. * = Domain-Statistik kann andere Custom-Integrationen derselben Domain enthalten. Container-Downloads summieren die GitHub-Pakete für amd64 und aarch64 über alle Versionen. Die Summe setzt beide Werte voraus. Downloads zählen keine eindeutigen Installationen. DL = Nettodifferenz kumulierter Dateizähler bei vergleichbaren Beobachtungen.","— = unavailable or no comparable observation yet. * = domain statistics may include other custom integrations sharing that domain. Container downloads sum GitHub packages for amd64 and aarch64 across all versions. Both counts are required for the total. Downloads do not count unique installations. DL = net change of cumulative asset counters between comparable observations.")}</p></div></section>
 <section class="wrap insight-section"><div class="insight-panel"><h2>YouTube · Zeitarchiv</h2><p>{t(l,"Automatische Aufrufe und Likes über die optionale YouTube Data API. Ohne konfigurierten Schlüssel bleiben die Werte offen.","Automatic views and likes via the optional YouTube Data API. Without a configured key, values remain unavailable.")}</p><div class="insight-videos">{video_rows}</div></div></section>
 <section class="wrap insight-section"><div class="insight-panel"><h2>{t(l,"Datenquellen & Methodik","Sources & methodology")}</h2><ul><li><a href="https://docs.github.com/en/rest/releases/releases">GitHub REST API ↗</a>: {t(l,"alle öffentlichen Releases inklusive Pre-Releases, Downloadzähler der vorhandenen Dateien. Eine entfernte Datei kann den Gesamtzähler senken; in diesem Fall wird keine irreführende Differenz berechnet.","all public releases including pre-releases, download counts of existing assets. Removed assets may lower totals; in that case, no misleading delta is calculated.")}</li><li><a href="https://analytics.home-assistant.io/">Home Assistant Analytics ↗</a>: {t(l,"freiwillig gemeldete Installationen nach Integrations-Domain bzw. App-ID. Keine vollständige Nutzerzählung.","opt-in installations by integration domain or app ID. Not a complete user count.")}</li><li><a href="https://developers.google.com/youtube/v3/docs/videos/list">YouTube Data API ↗</a>: {t(l,"optionale Daten für veröffentlichte Videos, nur bei konfiguriertem Schlüssel.","optional data for published videos, only with a configured API key.")}</li></ul><p>{t(l,"Ein Snapshot pro UTC-Kalendertag, am selben Tag aktualisierbar. Fehlende Werte werden nicht geschätzt. Vergleiche nach 1, 7 oder 30 Tagen benötigen eine Messung am jeweiligen Vergleichstag.","One snapshot per UTC calendar day, replaceable on the same day. Missing values are not estimated. 1-, 7- and 30-day comparisons require a measurement on the respective comparison date.")}</p><a class="button-link" href="{root}insights-history.json">{t(l,"Öffentliche Rohdaten als JSON","Public raw data as JSON")} ↗</a></div></section>
@@ -110,9 +132,9 @@ def export(out):
     rows=[]
     for d in days:
         for repo,v in d['repos'].items():
-            rows.append({'date':d['date'],'repository':repo,**{k:v.get(k) for k in ('stars','forks','release_count','asset_downloads','container_downloads','container_amd64','container_aarch64','latest_version','latest_downloads','analytics_reports')}})
+            rows.append({'date':d['date'],'repository':repo,**{k:v.get(k) for k in ('stars','forks','release_count','asset_downloads','container_downloads','container_amd64','container_aarch64','container_version','container_version_downloads','container_1d','container_7d','container_30d','latest_version','latest_downloads','analytics_reports')}})
     with (out/'insights-history.csv').open('w',encoding='utf-8-sig',newline='') as f:
-        writer=csv.DictWriter(f,lineterminator='\n',fieldnames=['date','repository','stars','forks','release_count','asset_downloads','container_downloads','container_amd64','container_aarch64','latest_version','latest_downloads','analytics_reports'])
+        writer=csv.DictWriter(f,lineterminator='\n',fieldnames=['date','repository','stars','forks','release_count','asset_downloads','container_downloads','container_amd64','container_aarch64','container_version','container_version_downloads','container_1d','container_7d','container_30d','latest_version','latest_downloads','analytics_reports'])
         writer.writeheader();writer.writerows(rows)
     clean=[{**d,'repos':{r:{k:v for k,v in m.items() if k!='asset_ids'} for r,m in d['repos'].items()}} for d in days]
     (out/'insights-history.json').write_text(json.dumps({'schema':1,'days':clean},ensure_ascii=False,indent=2)+'\n')

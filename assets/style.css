@@ -163,3 +163,7 @@ main{overflow-wrap:break-word}
   font-size: 12px;
   line-height: 1.65;
 }
+
+.insight-table.container-summary { min-width: 520px; }
+.container-summary td small { display: block; color: var(--muted); font-size: 12px; }
+.container-summary td { font-weight: 600; }
