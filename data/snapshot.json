@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T12:59:20.200187+00:00",
+  "updated_at": "2026-12-27T13:04:16.893609+00:00",
   "repos": {
     "HA-Apps": {
       "stars": 64,
@@ -110,7 +110,7 @@
         "name": "Zeitarchiv Integration 1.14.0",
         "html_url": "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.14.0",
         "published_at": "2026-12-26T18:58:46Z",
-        "downloads": 775,
+        "downloads": 780,
         "asset_count": 1
       }
     },
