@@ -436,3 +436,53 @@ main{overflow-wrap:break-word}
   color: var(--muted);
 }
 .install-requirements dd div { margin-top: 6px; }
+
+#compatibility { margin-bottom: 24px; }
+#compatibility h3 { margin: 0 0 16px; font-size: 20px; letter-spacing: -.03em; }
+.compatibility-fields {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 1fr auto;
+  align-items: end;
+  gap: 14px;
+}
+.compatibility-fields label {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.compatibility-fields input, .compatibility-fields select {
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  padding: 9px 12px;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--bg);
+}
+.compatibility-fields input[aria-invalid="true"] { border-color: #a13d28; }
+#compatibility p { margin: 12px 0 0; }
+#compatibility-status { font-weight: 600; color: var(--ink); }
+.compatibility-result {
+  margin-bottom: 18px;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  color: #594115;
+  background: #fff3dc;
+}
+.compatibility-result strong { display: block; margin-bottom: 4px; }
+.compatibility-result[data-state="matched"] { color: #145841; background: #e5f5ec; }
+.compatibility-result[data-state="blocked"] { color: #823325; background: #fcece7; }
+@media (max-width: 940px) {
+  .compatibility-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 550px) {
+  .compatibility-fields { grid-template-columns: 1fr; }
+}
