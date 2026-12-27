@@ -74,12 +74,21 @@ def collect_repo(repo,meta,analytics_datasets):
     return repo,row,stable
 def videos():
     key=os.getenv('YOUTUBE_API_KEY','')
-    if not key:return {}
+    if not key:
+        print('YouTube: YOUTUBE_API_KEY is missing, skipping statistics.')
+        return {}
     query=urllib.parse.urlencode({'part':'statistics','id':','.join(v['id'] for v in CONF['youtube']),'key':key})
     try:
         result=get('https://www.googleapis.com/youtube/v3/videos?'+query)
         def number(s):return int(s) if (s is not None and str(s).isdigit()) else None
-        return {v['id']:{'views':number(v.get('statistics',{}).get('viewCount')),'likes':number(v.get('statistics',{}).get('likeCount'))} for v in result.get('items',[])}
+        stats = {v['id']:{'views':number(v.get('statistics',{}).get('viewCount')),'likes':number(v.get('statistics',{}).get('likeCount'))} for v in result.get('items',[])}
+        views = sum(row['views'] is not None for row in stats.values())
+        likes = sum(row['likes'] is not None for row in stats.values())
+        print(f"YouTube: {views}/{len(CONF['youtube'])} view counts, {likes}/{len(CONF['youtube'])} like counts.")
+        return stats
+    except urllib.error.HTTPError as error:
+        print(f'YouTube data unavailable: HTTP {error.code}')
+        return {}
     except Exception as e:
         # Never log the exception URL: it contains the API key.
         print('YouTube data unavailable:',type(e).__name__)
