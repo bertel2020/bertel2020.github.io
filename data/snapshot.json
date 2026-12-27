@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T22:11:52.406003+00:00",
+  "updated_at": "2026-12-27T22:17:55.039930+00:00",
   "repos": {
     "HA-Apps": {
       "stars": 64,
@@ -7,6 +7,13 @@
       "url": "https://github.com/bertel2020/HA-Apps",
       "branch": "main",
       "pushed_at": "2026-12-27T11:18:08Z",
+      "requirements": {
+        "architectures": [
+          "aarch64",
+          "amd64"
+        ],
+        "checked_at": "2026-12-27"
+      },
       "app_version": "1.71.0"
     },
     "HA-Device-Proxy": {
@@ -15,6 +22,13 @@
       "url": "https://github.com/bertel2020/HA-Device-Proxy",
       "branch": "main",
       "pushed_at": "2026-12-27T11:18:21Z",
+      "requirements": {
+        "architectures": [
+          "aarch64",
+          "amd64"
+        ],
+        "checked_at": "2026-12-27"
+      },
       "release": {
         "tag_name": "v1.22.0",
         "name": "1.22.0",
@@ -30,6 +44,10 @@
       "url": "https://github.com/bertel2020/HA-EDL21",
       "branch": "main",
       "pushed_at": "2026-12-27T11:18:43Z",
+      "requirements": {
+        "minimum_ha": "2026.12.0",
+        "checked_at": "2026-12-27"
+      },
       "release": {
         "tag_name": "v1.4.2",
         "name": "v1.4.2",
@@ -45,6 +63,10 @@
       "url": "https://github.com/bertel2020/HA-Enocean-Eltako",
       "branch": "main",
       "pushed_at": "2026-12-27T11:18:25Z",
+      "requirements": {
+        "minimum_ha": "2026.9.0",
+        "checked_at": "2026-12-27"
+      },
       "release": {
         "tag_name": "v1.20.0",
         "name": "v1.20.0",
@@ -60,6 +82,10 @@
       "url": "https://github.com/bertel2020/HA-Housekeeper",
       "branch": "main",
       "pushed_at": "2026-12-27T11:18:05Z",
+      "requirements": {
+        "minimum_ha": "2026.8.0",
+        "checked_at": "2026-12-27"
+      },
       "release": {
         "tag_name": "v2.6.0",
         "name": "v2.6.0",
@@ -75,6 +101,10 @@
       "url": "https://github.com/bertel2020/HA-Proxon_FWT",
       "branch": "main",
       "pushed_at": "2026-12-27T11:18:35Z",
+      "requirements": {
+        "minimum_ha": "2026.9.0",
+        "checked_at": "2026-12-27"
+      },
       "release": {
         "tag_name": "v2.7.0",
         "name": "v2.7.0",
@@ -90,6 +120,10 @@
       "url": "https://github.com/bertel2020/HA-TPLink_Switch",
       "branch": "main",
       "pushed_at": "2026-12-27T11:18:52Z",
+      "requirements": {
+        "minimum_ha": "2026.10.0",
+        "checked_at": "2026-12-27"
+      },
       "release": {
         "tag_name": "v0.11.1",
         "name": "Release 0.11.1",
@@ -120,6 +154,10 @@
       "url": "https://github.com/bertel2020/HA-bwt_aqa_perla",
       "branch": "main",
       "pushed_at": "2026-12-27T11:18:47Z",
+      "requirements": {
+        "minimum_ha": "2026.10.0",
+        "checked_at": "2026-12-27"
+      },
       "release": {
         "tag_name": "v1.5.0",
         "name": "v1.5.0",
@@ -135,6 +173,10 @@
       "url": "https://github.com/bertel2020/HA-fritzbox_network",
       "branch": "main",
       "pushed_at": "2026-12-27T11:18:28Z",
+      "requirements": {
+        "minimum_ha": "2026.8.0",
+        "checked_at": "2026-12-27"
+      },
       "release": {
         "tag_name": "v1.31.0",
         "name": "Release 1.31.0",
@@ -150,6 +192,10 @@
       "url": "https://github.com/bertel2020/HA-fritzbox_phone",
       "branch": "main",
       "pushed_at": "2026-12-27T11:18:32Z",
+      "requirements": {
+        "minimum_ha": "2025.10.0",
+        "checked_at": "2026-12-27"
+      },
       "release": {
         "tag_name": "v2.9.1",
         "name": "Release 2.9.1",
@@ -165,6 +211,10 @@
       "url": "https://github.com/bertel2020/HA-kostal_piko",
       "branch": "main",
       "pushed_at": "2026-12-27T11:18:38Z",
+      "requirements": {
+        "minimum_ha": "2025.8.0",
+        "checked_at": "2026-12-27"
+      },
       "release": {
         "tag_name": "v2.8.3",
         "name": "v2.8.3",
