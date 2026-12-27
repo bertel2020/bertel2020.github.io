@@ -12,6 +12,8 @@
     "de": {
       "demo": [
         {
+          "id": "screenshots",
+          "label": "Ansichten",
           "title": "Housekeeper im Überblick",
           "views": [
             {
@@ -57,6 +59,8 @@
           ]
         },
         {
+          "id": "repair",
+          "label": "Fehlerbehebung",
           "title": "Benachrichtigungen auf ein neues Handy umstellen",
           "views": [
             {
@@ -72,12 +76,12 @@
             {
               "image": "preview",
               "title": "Änderung prüfen",
-              "text": "Die Vorschau markiert den alten Aufruf rot und den neuen grün. Eine Stelle in Automation 1 wird geändert. Mit „Jetzt ausführen“ bestätigst du den Plan."
+              "text": "In Automation 1 ersetzt notify.mobile_app_new_phone (grün) den alten Aufruf notify.mobile_app_old_phone (rot). „Jetzt ausführen“ bestätigt die Änderung."
             },
             {
               "image": "done",
               "title": "Ergebnis kontrollieren",
-              "text": "Housekeeper meldet eine erfolgreiche Änderung und Prüfung. Mit „Rückgängig“ kannst du den alten Aufruf wiederherstellen, solange die Automation unverändert bleibt."
+              "text": "Automation 1 benachrichtigt jetzt das neue Handy. Die Prüfung war erfolgreich. Mit „Rückgängig“ kannst du den alten Aufruf wiederherstellen, solange die Automation unverändert bleibt."
             }
           ]
         }
@@ -94,6 +98,8 @@
     "en": {
       "demo": [
         {
+          "id": "screenshots",
+          "label": "Screenshots",
           "title": "Explore Housekeeper",
           "views": [
             {
@@ -139,6 +145,8 @@
           ]
         },
         {
+          "id": "repair",
+          "label": "Troubleshooting",
           "title": "Switch notifications to a new phone",
           "views": [
             {
@@ -154,12 +162,12 @@
             {
               "image": "preview",
               "title": "Review the change",
-              "text": "The preview highlights the old call in red and the new one in green. One reference in Automation 1 will change. Select “Run now” to confirm the plan."
+              "text": "In Automation 1, notify.mobile_app_new_phone (green) replaces notify.mobile_app_old_phone (red). Select “Run now” to confirm the change."
             },
             {
               "image": "done",
               "title": "Check the result",
-              "text": "Housekeeper reports one successful change and a passed check. You can use “Undo” to restore the original call while the automation remains unchanged."
+              "text": "Automation 1 now sends notifications to the new phone. The check passed. You can use “Undo” to restore the old call while the automation remains unchanged."
             }
           ]
         }
@@ -213,6 +221,8 @@
     "de": {
       "demo": [
         {
+          "id": "screenshots",
+          "label": "App-Ansichten",
           "title": "Zeitarchiv in der App",
           "views": [
             {
@@ -258,7 +268,7 @@
             {
               "image": "compare",
               "title": "Zeiträume vergleichen",
-              "text": "Vergleiche Messwerte aus verschiedenen Zeiträumen in einer gemeinsamen Ansicht."
+              "text": "Die Linien zeigen den Monatsverlauf einzelner Jahre. So erkennst du, in welchen Monaten die Werte vom Vorjahr abweichen."
             },
             {
               "image": "weather",
@@ -280,6 +290,8 @@
     "en": {
       "demo": [
         {
+          "id": "screenshots",
+          "label": "App views",
           "title": "Inside the Zeitarchiv app",
           "views": [
             {
@@ -325,7 +337,7 @@
             {
               "image": "compare",
               "title": "Compare periods",
-              "text": "Compare measurements from different periods in one view."
+              "text": "Each line shows monthly readings for a different year. Compare the same month across years to spot changes."
             },
             {
               "image": "weather",

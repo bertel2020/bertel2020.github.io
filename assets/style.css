@@ -203,6 +203,22 @@ main{overflow-wrap:break-word}
   .daily-downloads .insight-data :is(th,td) { padding-inline: 3px; font-size: 12px; }
 }
 
+.project-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin-top: 24px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.project-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--teal);
+  font-weight: 600;
+}
+.detail-top:has(.project-nav) { padding-bottom: 20px; }
 .screenshot-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

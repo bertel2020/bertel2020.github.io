@@ -1,5 +1,5 @@
 """Generate bilingual static HTML. No external runtime dependencies."""
-import hashlib, datetime, html, json, os, pathlib, shutil
+import hashlib, datetime, html, json, os, pathlib, shutil, struct
 import insights, news
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 OUT=ROOT/'dist'
@@ -111,15 +111,18 @@ def screenshot_demo(project, lang, root, demo):
     figures = []
     for view in demo['views']:
         path = f"images/{project['id']}-{view['image']}-{lang}.png"
+        with (ROOT / 'assets' / path).open('rb') as image_file:
+            image_file.seek(16)
+            width, height = struct.unpack('>II', image_file.read(8))
         figures.append(f"""<figure class="panel">
-<img src="{root}assets/{esc(path)}" alt="{esc(view['title'])}" loading="lazy">
+<img src="{root}assets/{esc(path)}" alt="{esc(view['title'])}" width="{width}" height="{height}" loading="lazy">
 <figcaption>
 <h3>{esc(view['title'])}</h3>
 <p>{esc(view['text'])}</p>
 </figcaption>
 </figure>""")
     return f"""<section class="wrap section screenshot-demo">
-<h2>{esc(demo['title'])}</h2>
+<h2 id="{esc(demo['id'])}">{esc(demo['title'])}</h2>
 <div class="screenshot-grid">{''.join(figures)}</div>
 </section>"""
 
@@ -153,14 +156,23 @@ def details(p,l):
         rows+=f'<div class="repo-row"><a href="{GH}/{r}">{r} ↗</a><div class="info"><a href="{GH}/{r}{'/tree/main/zeitarchiv' if r=='HA-Apps' else ''}#readme">README ↗</a>{stats}{link}</div></div>'
     how=t(l,'Lies die aktuelle Anleitung im jeweiligen Repository. Prüfe dort die Voraussetzungen für deine Home-Assistant-Version und Hardware.','Read the current guide in the repository. Check requirements for your Home Assistant version and hardware there.')
     if p['kind']=='bundle':how+=t(l,' Zeitarchiv benötigt die App und die separate Integration. Installiere beide gemäß Anleitung.',' Zeitarchiv requires both the app and separate integration. Follow the guide to install both.')
-    demo_panel = ''.join(
-        screenshot_demo(p, l, root, demo) for demo in p[l].get('demo', [])
-    )
     med=media(p,l,root)
-    body=f'''<section class="detail-top wrap"><div class="breadcrumbs"><a href="../index.html">{t(l,"Projekte","Projects")}</a> / {esc(name(p,l))}</div><div class="detail-grid {"" if src else "no-image"}"><div><div class="kicker">{esc(kind(p,l))} · {esc(name(p,l))}</div><h1>{esc(p[l]['headline'])}</h1><p class="lead">{esc(p[l]['description'])}</p><div class="actions"><a class="btn" href="{esc(install)}">{install_text} ↗</a><a class="btn btn-outline" href="{esc(primary)}">GitHub ↗</a></div></div>{preview}</div></section>
+    demos = p[l].get('demo', [])
+    links = [(demo['id'], demo['label']) for demo in demos]
+    links.extend([
+        ('features', t(l, 'Funktionen', 'Features')),
+        ('installation', 'Installation'),
+        ('github', 'GitHub'),
+    ])
+    if med:
+        links.append(('media', t(l, 'Videos & Berichte', 'Videos & coverage')))
+    jumps = ''.join(f'<a href="#{esc(target)}">{esc(label)}</a>' for target, label in links)
+    demo_panel = ''.join(screenshot_demo(p, l, root, demo) for demo in demos)
+    body=f'''<section class="detail-top wrap"><div class="breadcrumbs"><a href="../index.html">{t(l,"Projekte","Projects")}</a> / {esc(name(p,l))}</div><div class="detail-grid {"" if src else "no-image"}"><div><div class="kicker">{esc(kind(p,l))} · {esc(name(p,l))}</div><h1>{esc(p[l]['headline'])}</h1><p class="lead">{esc(p[l]['description'])}</p><div class="actions"><a class="btn" href="{esc(install)}">{install_text} ↗</a><a class="btn btn-outline" href="{esc(primary)}">GitHub ↗</a></div></div>{preview}</div>
+<nav class="project-nav" aria-label="{t(l,"Auf dieser Seite","On this page")}">{jumps}</nav></section>
 {demo_panel}
-<section class="wrap detail-body"><article class="panel"><h2>{t(l,"Funktionen","Features")}</h2><ul>{fts}</ul><h2 style="margin-top:24px">{t(l,"Installation","Installation")}</h2><p>{how}</p><a class="button-link" href="{esc(primary)}">{t(l,"Anleitung und Voraussetzungen","Guide and requirements")} ↗</a></article><aside class="panel"><h2>GitHub</h2>{rows}<p class="note">{t(l,"Downloadzahlen zählen Release-Dateien, nicht eindeutige Installationen.","Download counts refer to release assets, not unique installations.")}</p><p><a class="button-link" href="{GH}/{repo}/issues">{t(l,"Feedback und Fehlermeldungen","Feedback and issues")} ↗</a></p></aside></section>
-{('<section class="wrap section"><div class="section-title"><h2>'+t(l,"Videos & Berichte","Videos & coverage")+'</h2></div><div class="media-grid">'+med+'</div></section>') if med else ''}
+<section class="wrap detail-body"><article class="panel"><h2 id="features">{t(l,"Funktionen","Features")}</h2><ul>{fts}</ul><h2 id="installation" style="margin-top:24px">{t(l,"Installation","Installation")}</h2><p>{how}</p><a class="button-link" href="{esc(primary)}">{t(l,"Anleitung und Voraussetzungen","Guide and requirements")} ↗</a></article><aside class="panel"><h2 id="github">GitHub</h2>{rows}<p class="note">{t(l,"Downloadzahlen zählen Release-Dateien, nicht eindeutige Installationen.","Download counts refer to release assets, not unique installations.")}</p><p><a class="button-link" href="{GH}/{repo}/issues">{t(l,"Feedback und Fehlermeldungen","Feedback and issues")} ↗</a></p></aside></section>
+{('<section class="wrap section"><div class="section-title"><h2 id="media">'+t(l,"Videos & Berichte","Videos & coverage")+'</h2></div><div class="media-grid">'+med+'</div></section>') if med else ''}
 <section class="wrap section"><div class="section-title"><h2>{t(l,"Weitere Projekte","More projects")}</h2></div><div class="catalog">{''.join(card(q,l,root).replace('href="projects/','href="') for q in PROJECTS if q!=p and q.get('featured'))}</div><a class="back" href="../index.html#projects">← {t(l,"Alle Projekte","All projects")}</a></section>'''
     return path,page(l,f'{name(p,l)} | Roberto Martins',p[l]['description'],path,other,root,body,src)
 if OUT.exists():shutil.rmtree(OUT)
