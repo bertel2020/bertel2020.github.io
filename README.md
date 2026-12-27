@@ -15,7 +15,7 @@ python3 scripts/promotion.py
 python3 -m http.server 8000 --directory dist
 ```
 
-[Lokale Vorschau](http://localhost:8000/). Für neue Messungen zuerst `python3 scripts/refresh.py` und `python3 scripts/collect_insights.py` ausführen. Beide verändern lokale Daten.
+[Lokale Vorschau](http://localhost:8000/). Für den Abruf der App-Konfigurationen einmalig `python3 -m pip install PyYAML==6.0.2` ausführen. Für neue Messungen zuerst `python3 scripts/refresh.py` und `python3 scripts/collect_insights.py` ausführen. Beide verändern lokale Daten.
 
 ## Betrieb und Redaktion
 
@@ -25,6 +25,7 @@ Der Workflow in `.github/workflows/pages.yml` läuft bei Push auf main, manuell 
 - `data/insights-config.json` ordnet Repositories den HA-Datenquellen und Videos zu.
 - `data/news.json` enthält redaktionelle Meldungen. Pro Meldung eine dauerhafte eindeutige ID, einen UTC-Zeitpunkt mit Z, einen sprachrelativen Zielpfad und je ein Paar aus Titel und Text für de und en eintragen. Der Build veröffentlicht alle Einträge sofort.
 - `scripts/news.py` kombiniert Meldungen mit stabilen GitHub-Releases. Pro Sprache erscheinen die neuesten 50 Einträge im RSS-Feed. Die News-Seite zeigt das Archiv. Ohne Archiv verwendet der lokale Build den Snapshot.
+- `scripts/refresh.py` prüft die Home-Assistant-Mindestversionen in `hacs.json` und die Prozessorarchitekturen in den App-Dateien `config.yaml`. Bei einem Fehler bleiben die zuletzt bestätigten Angaben und ihr UTC-Prüfdatum in `data/snapshot.json` erhalten.
 - `scripts/promotion.py` erzeugt pro Sprache zehn Textentwürfe und README-Links für jedes Repository. Das Actions-Artefakt **promotion** steht 14 Tage zum Prüfen und Kopieren bereit. Der Ordner liegt außerhalb von `dist`. Es erfolgt kein automatischer Versand und keine Änderung anderer Repositories.
 - `dist/` enthält das lokale Build-Ergebnis. `SITE_URL` steuert kanonische URLs, Sitemap und Feed-Links. Im Workflow liefert GitHub Pages die Basis-URL.
 

@@ -428,3 +428,11 @@ main{overflow-wrap:break-word}
 @media (max-width: 760px) {
   .install-requirements, .install-steps { grid-template-columns: 1fr; }
 }
+
+.install-requirements small {
+  display: inline-block;
+  margin-left: 5px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.install-requirements dd div { margin-top: 6px; }

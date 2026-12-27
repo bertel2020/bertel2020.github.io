@@ -141,15 +141,31 @@ def installation(project, lang):
     kind = project['kind']
     bundle = kind == 'bundle'
     redirect = 'https://my.home-assistant.io/redirect/'
-    version = info.get('minimum_ha')
+    def checked(source):
+        stamp = source.get('checked_at')
+        if not stamp:
+            return ''
+        label = t(lang, 'Geprüft am', 'Checked on')
+        return f' <small>{label} {date(stamp, lang)}</small>'
+
+    integration = REPOS.get(project['repos'][-1], {}).get('requirements', {})
+    app = REPOS.get(project['repos'][0], {}).get('requirements', {})
+    version = integration.get('minimum_ha', info.get('minimum_ha'))
+    requirements = []
     if version:
-        requirement = t(lang, f'Home Assistant ab {version}', f'Home Assistant {version} or later')
-    elif bundle:
-        requirement = t(lang, 'App und Integration haben getrennte Versionsnummern. Die Dashboard-Karte benötigt die App ab 1.12.0, Dashboard-Elemente ab 1.30.0.',
-                        'The app and integration have separate version numbers. The dashboard card requires app version 1.12.0 or later, dashboard elements require 1.30.0 or later.')
-    else:
-        requirement = t(lang, 'Die Anleitung nennt keine feste Mindestversion für Home Assistant OS.',
-                        'The guide specifies no minimum Home Assistant OS version.')
+        minimum = t(lang, f'Home Assistant ab {version}', f'Home Assistant {version} or later')
+        requirements.append(esc(minimum) + checked(integration))
+    if bundle:
+        requirements.append(t(lang, 'Die Dashboard-Karte benötigt die App ab 1.12.0, Dashboard-Elemente ab 1.30.0.',
+                              'The dashboard card requires app version 1.12.0 or later, dashboard elements require 1.30.0 or later.'))
+    if kind == 'app' and not version:
+        requirements.append(t(lang, 'Die Anleitung nennt keine feste Mindestversion für Home Assistant OS.',
+                              'The guide specifies no minimum Home Assistant OS version.'))
+    hardware = esc(info[lang])
+    if kind in ('app', 'bundle'):
+        architectures = app.get('architectures', info['architectures'])
+        label = t(lang, 'Prozessorarchitekturen', 'Processor architectures')
+        hardware += f'<div>{label}: {esc(", ".join(architectures))}{checked(app)}</div>'
 
     steps = []
     for repo in project['repos']:
@@ -195,8 +211,8 @@ def installation(project, lang):
 <div class="panel">
 <h2 id="installation">Installation</h2>
 <dl class="install-requirements">
-<div><dt>{t(lang,"Version","Version")}</dt><dd>{esc(requirement)}</dd></div>
-<div><dt>{t(lang,"Hardware und Zugang","Hardware and access")}</dt><dd>{esc(info[lang])}</dd></div>
+<div><dt>{t(lang,"Version","Version")}</dt><dd>{'<br>'.join(requirements)}</dd></div>
+<div><dt>{t(lang,"Hardware und Zugang","Hardware and access")}</dt><dd>{hardware}</dd></div>
 </dl>
 <div class="install-steps">{''.join(steps)}</div>
 </div></section>"""

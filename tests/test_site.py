@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT/'scripts'))
 import collect_insights as collector
 import insights
 import news
+import refresh
 
 
 class Page(HTMLParser):
@@ -37,6 +38,26 @@ class Page(HTMLParser):
 
 
 class Website(unittest.TestCase):
+    def test_installation_requirements(self):
+        old = {'minimum_ha': '2025.10.0', 'checked_at': '2025-12-01'}
+        with patch.object(refresh, 'request', return_value=b'{"homeassistant":"2026.8.0"}'):
+            result = refresh.installation_requirements('HA-Housekeeper', 'main', old)
+        self.assertEqual(result['minimum_ha'], '2026.8.0')
+        self.assertNotEqual(result['checked_at'], old['checked_at'])
+        for bad in (b'{}', b'{"homeassistant":"2026.13.0"}', b'not json'):
+            with patch.object(refresh, 'request', return_value=bad):
+                self.assertEqual(refresh.installation_requirements('HA-Housekeeper', 'main', old), old)
+        with patch.object(refresh, 'request', side_effect=TimeoutError):
+            self.assertEqual(refresh.installation_requirements('HA-Housekeeper', 'main', old), old)
+
+        old = {'architectures': ['amd64'], 'checked_at': '2025-12-01'}
+        with patch.object(refresh, 'request', return_value=b'arch:\n  - armv7\n  - aarch64'):
+            result = refresh.installation_requirements('HA-Apps', 'main', old)
+        self.assertEqual(result['architectures'], ['aarch64', 'armv7'])
+        for bad in (b'arch: []', b'arch: [unknown]', b'arch: [amd64'):
+            with patch.object(refresh, 'request', return_value=bad):
+                self.assertEqual(refresh.installation_requirements('HA-Apps', 'main', old), old)
+
     def test_links_and_sitemap(self):
         static_files = {OUT / path.name for path in (ROOT / 'static').glob('*.html')}
         for path in static_files:

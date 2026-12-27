@@ -231,9 +231,10 @@
     "category": "energy",
     "kind": "bundle",
     "installation": {
+      "architectures": ["amd64", "aarch64"],
       "domain": "zeitarchiv",
-      "de": "Ein System mit Home Assistant Supervisor und App-Store auf amd64 oder aarch64. Die Integration muss die App im Netzwerk erreichen können.",
-      "en": "A system with Home Assistant Supervisor and the app store on amd64 or aarch64. The integration needs network access to the app."
+      "de": "Ein System mit Home Assistant Supervisor und App-Store. Die Integration muss die App im Netzwerk erreichen können.",
+      "en": "A system with Home Assistant Supervisor and the app store. The integration needs network access to the app."
     },
     "repos": [
       "HA-Apps",
@@ -421,8 +422,9 @@
     "category": "connect",
     "kind": "app",
     "installation": {
-      "de": "Home Assistant OS auf amd64 oder aarch64. Verbinde dein USB- oder serielles Gerät oder halte die Netzwerkadresse des Geräts bereit.",
-      "en": "Home Assistant OS on amd64 or aarch64. Connect your USB or serial device or have its network address ready."
+      "architectures": ["amd64", "aarch64"],
+      "de": "Home Assistant OS. Verbinde dein USB- oder serielles Gerät oder halte die Netzwerkadresse des Geräts bereit.",
+      "en": "Home Assistant OS. Connect your USB or serial device or have its network address ready."
     },
     "repos": [
       "HA-Device-Proxy"
