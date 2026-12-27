@@ -60,6 +60,7 @@ def page(l,title,desc,path,otherpath,root,body,og_image=None):
 <link rel="alternate" type="application/rss+xml" title="Home Assistant · Roberto Martins" href="{esc(BASE+'/'+folder(l))}rss.xml">
 <meta property="og:locale" content="{t(l,'de_DE','en_GB')}"><meta property="og:site_name" content="Roberto Martins · Home Assistant"><meta name="twitter:card" content="{'summary_large_image' if og_image else 'summary'}">
 <script type="application/ld+json">{structured}</script>
+<link rel="icon" href="{root}favicon.ico" sizes="any">
 <link rel="stylesheet" href="{root}assets/style.css"><script defer src="{root}assets/site.js"></script></head><body><a class="skip" href="#main">{t(l,"Zum Inhalt","Skip to content")}</a>{nav(l,root,root+otherpath)}<main id="main">{body}{support(l)}</main>{footer(l,root)}</body></html>'''
 def card(p,l,root,featured=False):
     detail=f"projects/{p['id']}.html"
@@ -67,8 +68,21 @@ def card(p,l,root,featured=False):
     cover=f'<div class="card-image"><img src="{root}assets/{src}" alt="{esc(name(p,l))} – {t(l,"echter Screenshot","actual screenshot")}" loading="lazy"></div>' if src else ''
     mark=f'<div class="project-mark" style="--accent:{p["color"]}">{esc("".join(w[0] for w in name(p,l).split()[:2]).upper())}</div>' if not featured else ''
     return f'''<article class="card" {'data-project="" data-category="'+p["category"]+'"' if not featured else ''}>{cover}<div class="card-body">{mark}<div class="kicker">{esc(kind(p,l))}</div><h3><a href="{detail}">{esc(name(p,l))}</a></h3><p>{esc(p[l]['description'])}</p><div class="card-footer"><span class="meta">{esc(meta(p,l))}</span><a href="{detail}">{t(l,"Projekt ansehen","View project")} →</a></div></div></article>'''
-def media(p,l):
-    return ''.join(f'<a class="media" href="{esc(m.get("url_"+l,m.get("url","")))}" rel="noopener"><small>{esc(m["name"])} · {esc(name(p,l))}</small><strong>{esc(m[l])}</strong><span>{t(l,"Öffnen","Open")} ↗</span></a>' for m in p.get('media',[]))
+def media(p,l,root):
+    cards = []
+    for item in p.get('media', []):
+        url = item.get('url_'+l, item.get('url'))
+        video = url.startswith('https://www.youtube.com/watch?v=')
+        label = t(l,'Video ansehen','Watch video') if video else t(l,'Öffnen','Open')
+        preview = insights.thumbnail(root, url.split('=')[-1]) if video else ''
+        guide = ''
+        if item.get('guide'):
+            guide = f'<a class="guide" href="{esc(item["guide"])}">{t(l,"Anleitung","Guide")} ↗</a>'
+        cards.append(f"""<article class="media">
+<a href="{esc(url)}">{preview}<small>{esc(item['name'])} · {esc(name(p,l))}</small>
+<strong>{esc(item[l])}</strong><span>{label} ↗</span></a>{guide}</article>""")
+    return ''.join(cards)
+
 def home(l):
     root='../' if l=='en' else ''
     other='index.html' if l=='en' else 'en/index.html'
@@ -81,7 +95,9 @@ def home(l):
     stars=sum(REPOS.get(r,{}).get('stars',0) for r in unique)
     featured=''.join(card(p,l,root,True) for p in PROJECTS if p.get('featured'))
     catalog=''.join(card(p,l,root) for p in PROJECTS)
-    press=''.join(media(p,l) for p in PROJECTS)
+    media_projects = [p for p in PROJECTS if p.get('media')]
+    media_projects.sort(key=lambda p: not any('youtube.com' in m.get('url','') for m in p['media']))
+    press = ''.join(media(p,l,root) for p in media_projects)
     body=f'''<section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">{t(l,"Home Assistant · Open Source","Home Assistant · open source")}</div><h1>{title}.</h1><p>{t(l,"Lokale Lösungen für Wartung, Energie, Daten, Netzwerk und Gebäudetechnik. Entwickelt für den Alltag mit Home Assistant.","Local tools for maintenance, energy, data, networking and building automation. Built for everyday use with Home Assistant.")}</p><a class="btn btn-light" href="#projects">{t(l,"Projekte entdecken","Explore projects")} ↓</a></div><aside class="hero-side"><h2>{t(l,"Auf GitHub","On GitHub")}</h2><p>{t(l,"Öffentliche Repositories von bertel2020","Public repositories by bertel2020")}</p><div class="hero-metrics"><div><strong>{len(PROJECTS)}</strong><span>{t(l,"Projekte","Projects")}</span></div><div><strong>{stars}</strong><span>{t(l,"GitHub-Stars gesamt","Combined GitHub stars")}</span></div></div><p class="updated">{t(l,"GitHub-Datenstand","GitHub data as of")}: {date(SNAP["updated_at"],l)} · <a href="insights.html" style="color:#e2f5ee;text-decoration:underline">Project Insights →</a></p></aside></div></section>
 <section class="section wrap"><div class="section-title"><h2>{t(l,"Im Fokus","Featured projects")}</h2></div><div class="featured">{featured}</div></section>
 <section class="section wrap" id="projects"><div class="section-title"><h2>{t(l,"Alle Projekte","All projects")}</h2><p>{t(l,"Finde die passende Lösung für dein Zuhause.","Find the right tool for your home.")}</p></div><div class="filters" aria-label="{t(l,"Projekte filtern","Filter projects")}">{buttons}<input id="project-search" type="search" class="search" placeholder="{t(l,"Projekt suchen…","Search projects…")}" aria-label="{t(l,"Projekt suchen","Search projects")}"></div><div class="catalog">{catalog}</div><p id="empty-state" class="empty" hidden>{t(l,"Keine passenden Projekte gefunden.","No matching projects.")}</p></section>
@@ -117,7 +133,7 @@ def details(p,l):
         rows+=f'<div class="repo-row"><a href="{GH}/{r}">{r} ↗</a><div class="info"><a href="{GH}/{r}{'/tree/main/zeitarchiv' if r=='HA-Apps' else ''}#readme">README ↗</a>{stats}{link}</div></div>'
     how=t(l,'Lies die aktuelle Anleitung im jeweiligen Repository. Prüfe dort die Voraussetzungen für deine Home-Assistant-Version und Hardware.','Read the current guide in the repository. Check requirements for your Home Assistant version and hardware there.')
     if p['kind']=='bundle':how+=t(l,' Zeitarchiv benötigt die App und die separate Integration. Installiere beide gemäß Anleitung.',' Zeitarchiv requires both the app and separate integration. Follow the guide to install both.')
-    med=media(p,l)
+    med=media(p,l,root)
     body=f'''<section class="detail-top wrap"><div class="breadcrumbs"><a href="../index.html">{t(l,"Projekte","Projects")}</a> / {esc(name(p,l))}</div><div class="detail-grid {"" if src else "no-image"}"><div><div class="kicker">{esc(kind(p,l))} · {esc(name(p,l))}</div><h1>{esc(p[l]['headline'])}</h1><p class="lead">{esc(p[l]['description'])}</p><div class="actions"><a class="btn" href="{esc(install)}">{install_text} ↗</a><a class="btn btn-outline" href="{esc(primary)}">GitHub ↗</a></div></div>{preview}</div></section>
 <section class="wrap detail-body"><article class="panel"><h2>{t(l,"Funktionen","Features")}</h2><ul>{fts}</ul><h2 style="margin-top:24px">{t(l,"Installation","Installation")}</h2><p>{how}</p><a class="button-link" href="{esc(primary)}">{t(l,"Anleitung und Voraussetzungen","Guide and requirements")} ↗</a></article><aside class="panel"><h2>GitHub</h2>{rows}<p class="note">{t(l,"Downloadzahlen zählen Release-Dateien, nicht eindeutige Installationen.","Download counts refer to release assets, not unique installations.")}</p><p><a class="button-link" href="{GH}/{repo}/issues">{t(l,"Feedback und Fehlermeldungen","Feedback and issues")} ↗</a></p></aside></section>
 {('<section class="wrap section"><div class="section-title"><h2>'+t(l,"Videos & Berichte","Videos & coverage")+'</h2></div><div class="media-grid">'+med+'</div></section>') if med else ''}

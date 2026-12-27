@@ -135,3 +135,24 @@ main{overflow-wrap:break-word}
   .support.wrap { width: calc(100% - 36px); padding: 26px 20px; }
   .support h2 { font-size: 24px; }
 }
+
+.video-preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 9px;
+  margin-bottom: 15px;
+}
+.media > a:first-child { display: block; }
+.media .guide { color: var(--teal); font-size: 13px; font-weight: 600; }
+.media:has(.guide) > a:first-child { display: inline; }
+.media:has(.guide) span { display: inline-block; margin-right: 16px; }
+.media a:hover strong, .insight-video:hover strong { color: var(--teal); }
+.media a:hover, .insight-video:hover { text-decoration: none; }
+.media a:hover span, .media .guide:hover { text-decoration: underline; }
+.media-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+@media (max-width: 650px) {
+  .media-grid { grid-template-columns: 1fr; }
+}

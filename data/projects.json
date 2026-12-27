@@ -98,12 +98,6 @@
     },
     "media": [
       {
-        "name": "Alles Automatisch",
-        "de": "Langzeitdaten ohne InfluxDB – Video und Anleitung",
-        "en": "Long-term data without InfluxDB (German video and guide)",
-        "url": "https://alles-automatisch.de/videos/langzeitdaten-home-assistant-zeitarchiv"
-      },
-      {
         "name": "T-Flow Smart Home",
         "de": "Zeitarchiv ausprobiert – Video",
         "en": "Trying out Zeitarchiv (German video)",
@@ -113,7 +107,8 @@
         "name": "Alles Automatisch",
         "de": "Langzeitdaten ohne Grafana – Video",
         "en": "Long-term data without Grafana (German video)",
-        "url": "https://www.youtube.com/watch?v=BHqTi_HnoaA"
+        "url": "https://www.youtube.com/watch?v=BHqTi_HnoaA",
+        "guide": "https://alles-automatisch.de/videos/langzeitdaten-home-assistant-zeitarchiv"
       }
     ]
   },

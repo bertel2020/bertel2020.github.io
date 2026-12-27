@@ -34,6 +34,9 @@ def totals(latest,metric,names):
     actual=[value(latest.get('repos',{}).get(n,{}),metric) for n in names]
     good=[x for x in actual if x is not None]
     return (sum(good) if good else None,len(good))
+def thumbnail(root, video_id):
+    return f'<img class="video-preview" src="{root}assets/videos/{e(video_id)}.jpg" width="1280" height="720" alt="" loading="lazy">'
+
 def content(l,root):
     days=load()
     last=days[-1] if days else {'date':'','repos':{},'youtube':{}}
@@ -72,7 +75,7 @@ def content(l,root):
     video_rows=''
     for v in CONFIG['youtube']:
         stats=last.get('youtube',{}).get(v['id'],{})
-        video_rows+=f'<a class="insight-video" href="https://www.youtube.com/watch?v={e(v["id"])}"><strong>{e(v["name"])}</strong><span>{number(stats.get("views"),l)} {t(l,"Aufrufe","views")} · {number(stats.get("likes"),l)} Likes ↗</span></a>'
+        video_rows+=f'<a class="insight-video" href="https://www.youtube.com/watch?v={e(v["id"])}">{thumbnail(root, v["id"])}<strong>{e(v["name"])}</strong><span>{number(stats.get("views"),l)} {t(l,"Aufrufe","views")} · {number(stats.get("likes"),l)} Likes ↗</span></a>'
     # Embed only public displayed data. No asset IDs and no key.
     public_days=[{'date':d['date'],'repos':{r:{k:v.get(k) for k in ('stars','forks','asset_downloads','latest_downloads','analytics_reports')} for r,v in d['repos'].items()},'youtube':d.get('youtube',{})} for d in days]
     payload=json.dumps({'days':public_days,'labels':names,'lang':l,'youtube':CONFIG['youtube']},ensure_ascii=False).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
