@@ -486,3 +486,20 @@ main{overflow-wrap:break-word}
 @media (max-width: 550px) {
   .compatibility-fields { grid-template-columns: 1fr; }
 }
+
+#repository-ranking .trend-link {
+  display: block;
+  width: fit-content;
+  margin: 5px 0 0 auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--teal);
+  white-space: normal;
+}
+#repository-ranking .ranking-mobile .trend-link {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  margin-top: 0;
+}
+#insight-trend:focus { outline: none; }

@@ -34,6 +34,7 @@
         entry.value = cell.dataset.value === '' ? -Infinity : Number(cell.dataset.value);
         const summary = entry.details.querySelector('summary strong');
         summary.replaceChildren(...Array.from(cell.childNodes, node => node.cloneNode(true)));
+        summary.querySelector('.trend-link')?.remove();
       }
       entries.sort((a, b) => b.value - a.value);
       for (const entry of entries) {
@@ -138,11 +139,13 @@
     project.replaceChildren();
     const options=youtube?[{value:'all',text:tr('Alle erfassten Videos','All tracked videos')},...data.youtube.map(v=>({value:'video:'+v.id,text:v.name}))]:
       m==='container_downloads' ? repos.filter(o=>data.containers.includes(o.value)) :
-      m==='release_daily' ? repos.filter(o=>o.value==='all'||data.days.some(d=>d.repos[o.value]?.asset_downloads!=null)) :
       repos.filter(o=>!(['analytics_reports','latest_downloads'].includes(m)&&o.value==='all'));
     for(const o of options){const item=document.createElement('option');item.value=o.value;item.textContent=o.text;project.append(item);}
     if(options.some(o=>o.value===old)) project.value=old;
     previousMetric=m;
+  }
+  function dailyMetric() {
+    return metric.value === 'release_daily' || metric.value === 'star_daily';
   }
   function series(){
     const m=metric.value, repo=project.value, days=data.days;
@@ -152,7 +155,7 @@
     // Freeze the comparison cohort to the current measured repositories. Missing
     // values in earlier days make the aggregate unavailable, not a false dip.
     const cohort=youtube?data.youtube.map(v=>v.id).filter(r=>latest.youtube?.[r]?.[field]!=null):
-      names.filter(r=>latest.repos?.[r]?.[m==='release_daily'?'asset_downloads':field]!=null);
+      names.filter(r=>latest.repos?.[r]?.[m==='release_daily'?'asset_downloads':m==='star_daily'?'stars':field]!=null);
     const limit=period.value==='all'?null:Number(period.value);
     const end=Date.parse(latest.date+'T00:00:00Z');
     const start=limit===null?-Infinity:end-(limit-1)*DAY;
@@ -188,14 +191,14 @@
     const note=project.value==='all'&&coverage!==undefined?tr(' · Abdeckung: ',' · Coverage: ')+coverage+'/'+possible:'';
     if(points.length===0){
       ctx.textAlign='center';ctx.fillText(tr('Noch keine Messwerte für diese Auswahl','No observations for this selection'),width/2,height/2);
-      status.textContent=metric.value==='release_daily'?
+      status.textContent=dailyMetric()?
         tr('Tageswerte benötigen zwei vergleichbare Messungen an aufeinanderfolgenden Tagen.','Daily counts require comparable observations on consecutive days.')+note:
         tr('Fehlende Daten bleiben leer; es wird kein Nullwert angenommen.','Missing data stays blank; zero is not assumed.')+note;
       table(rows);return;
     }
     const l=width<420?55:70,r=18,top=21,bottom=37,w=Math.max(1,width-l-r),h=height-top-bottom;
     const maxVal=Math.max(...points.map(p=>p.value)), minVal=Math.min(...points.map(p=>p.value));
-    const max=Math.max(4,Math.ceil(maxVal*1.12/4)*4),min=0;
+    const max=Math.max(4,Math.ceil(maxVal*1.12/4)*4),min=Math.min(0,Math.floor(minVal*1.12/4)*4);
     const y=v=>top+h-(v-min)/(max-min)*h;
     let first=rows[0].ts,last=rows[rows.length-1].ts;
     const x=ts=>first===last?l+w/2:l+(ts-first)/(last-first)*w;
@@ -210,14 +213,15 @@
     for(const p of rows){
       // Do not join across skipped days or null values.
       if(p.value==null){prev=null;continue;}
-      if(metric.value!=='release_daily'&&prev&&p.ts-prev.ts===DAY){ctx.beginPath();ctx.moveTo(x(prev.ts),y(prev.value));ctx.lineTo(x(p.ts),y(p.value));ctx.stroke();}
+      if(!dailyMetric()&&prev&&p.ts-prev.ts===DAY){ctx.beginPath();ctx.moveTo(x(prev.ts),y(prev.value));ctx.lineTo(x(p.ts),y(p.value));ctx.stroke();}
       prev=p;
     }
     ctx.fillStyle='#007b83';
     for(const p of pointsOnChart){
-      if(metric.value==='release_daily'){
+      if(dailyMetric()){
         const barWidth=Math.min(32,w/Math.max(1,(last-first)/DAY+1)*.7);
-        ctx.fillRect(p.x-barWidth/2,p.y,barWidth,Math.max(2,top+h-p.y));
+        const baseline = y(0);
+        ctx.fillRect(p.x-barWidth/2,Math.min(p.y,baseline),barWidth,Math.max(2,Math.abs(baseline-p.y)));
       }else{
         ctx.beginPath();ctx.arc(p.x,p.y,points.length>60?2:4,0,Math.PI*2);ctx.fill();
       }
@@ -226,13 +230,49 @@
     ctx.font='11px system-ui';ctx.fillStyle='#586970';ctx.textBaseline='top';
     labels.forEach((p,i)=>{ctx.textAlign=labels.length===1?'center':i===0?'left':i===labels.length-1?'right':'center';ctx.fillText(p.date,x(p.ts),top+h+12);});
     const now=points[points.length-1];
-    status.textContent=points.length===1?
+    status.textContent=points.length===1 && !dailyMetric()?
       tr('Erster Messpunkt: ','First observation: ')+fmt(now.value)+tr(' · Der Verlauf entsteht mit den nächsten täglichen Messungen.',' · Trend will develop over the next daily observations.')+note:
-      tr('Letzter gemessener Wert: ','Latest measured value: ')+fmt(now.value)+' ('+now.date+') · '+points.length+tr(' Messwerte im Zeitraum.',' observations in the period.')+note;
+      tr('Letzter gemessener Wert: ','Latest measured value: ')+fmt(now.value)+' ('+now.date+') · '+points.length+(points.length===1?tr(' Messwert im Zeitraum.',' observation in the period.'):tr(' Messwerte im Zeitraum.',' observations in the period.'))+note;
     table(rows);
   }
-  [project,metric,period].forEach(x=>x.addEventListener('change',draw));
+  const heading = document.getElementById('insight-trend');
+  const languageLink = document.querySelector('.navlinks .lang');
+  const languagePath = languageLink.getAttribute('href');
+  function selectOption(control, value, fallback) {
+    control.value = value;
+    if (control.selectedIndex < 0) control.value = fallback;
+  }
+  function restoreTrend() {
+    const params = new URLSearchParams(location.search);
+    selectOption(metric, params.get('metric'), 'stars');
+    selectOption(period, params.get('period'), '30');
+    refreshOptions();
+    selectOption(project, params.get('repo'), project.options[0]?.value || '');
+    languageLink.setAttribute('href', languagePath + location.search + location.hash);
+    draw();
+  }
+  function saveTrend() {
+    draw();
+    const url = new URL(location.href);
+    url.searchParams.set('repo', project.value);
+    url.searchParams.set('metric', metric.value);
+    url.searchParams.set('period', period.value);
+    url.hash = heading.id;
+    history.replaceState(null, '', url);
+    languageLink.setAttribute('href', languagePath + url.search + url.hash);
+  }
+  ranking?.addEventListener('click', event => {
+    const link = event.target.closest('.trend-link');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    history.pushState(null, '', link.href);
+    restoreTrend();
+    heading.focus({preventScroll:true});
+    heading.scrollIntoView({block:'start'});
+  });
+  [project,metric,period].forEach(x=>x.addEventListener('change',saveTrend));
+  window.addEventListener('popstate', restoreTrend);
   if('ResizeObserver' in window)new ResizeObserver(()=>draw()).observe(canvas.parentElement);
   else window.addEventListener('resize',draw);
-  draw();
+  restoreTrend();
 })();

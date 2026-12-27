@@ -1,5 +1,6 @@
 """Generate public Insights content. Keep asset identifiers in the history branch only."""
 import datetime, html, json, pathlib, csv, hashlib
+from urllib.parse import urlencode
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 CONFIG=json.loads((ROOT/'data/insights-config.json').read_text())
 PROJECTS=json.loads((ROOT/'data/projects.json').read_text())
@@ -124,6 +125,25 @@ def container_summary(repos, names, lang):
 </div>{container_charts(repos,names,lang)}</div></section>"""
 
 
+def trend_link(repo, column, label, lang):
+    metrics = {
+        'stars': 'stars',
+        'containers': 'container_downloads',
+        'downloads': 'asset_downloads',
+        'latest': 'latest_downloads',
+        'reports': 'analytics_reports',
+    }
+    if '_change_' in column:
+        kind, period = column.split('_change_')
+        metric = 'star_daily' if kind == 'star' else 'release_daily'
+    else:
+        metric, period = metrics[column], '30'
+    query = urlencode({'repo': repo, 'metric': metric, 'period': period})
+    caption = t(lang, 'Verlauf anzeigen', 'View trend')
+    accessible = f'{caption} · {repo} · {label}'
+    return f'<a class="trend-link" href="?{e(query)}#insight-trend" aria-label="{e(accessible)}">{caption}</a>'
+
+
 def repository_ranking(days, names, repos, lang):
     missing = t(lang, 'Kein Vergleichswert', 'No comparison available')
     metrics = {
@@ -202,6 +222,8 @@ def repository_ranking(days, names, repos, lang):
                 display = container_value(repo, row, lang)
             if key == selected:
                 summary = display
+            if key != 'containers' or repo in CONFIG['containers']:
+                display += trend_link(repo, key, label, lang)
             raw = '' if value is None else str(value)
             cells.append(f'<td class="numeric" data-column="{key}" data-value="{raw}">{display}</td>')
             details.append(f'<div data-column="{key}"><dt>{e(label)}</dt><dd>{display}</dd></div>')
@@ -258,14 +280,18 @@ def content(l,root):
         if not previous or (datetime.date.fromisoformat(day['date']) - datetime.date.fromisoformat(previous['date'])).days != 1:
             continue
         for repo, row in day['repos'].items():
-            row['release_daily'] = release_growth(previous['repos'].get(repo), days[index]['repos'][repo])
+            prior = previous['repos'].get(repo, {})
+            row['release_daily'] = release_growth(prior, days[index]['repos'][repo])
+            before, after = value(prior, 'stars'), row.get('stars')
+            if before is not None and after is not None:
+                row['star_daily'] = after - before
     payload=json.dumps({'days':public_days,'labels':names,'lang':l,'youtube':CONFIG['youtube'],'containers':list(CONFIG['containers'])},ensure_ascii=False).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
     return f'''<section class="wrap insight-top"><p class="breadcrumbs"><a href="index.html">{t(l,"Projekte","Projects")}</a> / Insights</p><div class="insight-heading"><div><h1>{title}</h1><p>{t(l,"Öffentliche GitHub- und Home-Assistant-Kennzahlen im Zeitverlauf.","Public GitHub and Home Assistant metrics over time.")}</p></div><div class="insight-date">{t(l,"Letzte Messung","Last observation")}<strong>{asof} UTC</strong><a href="{root}insights-history.csv" download>{t(l,"CSV exportieren","Export CSV")} ↓</a> · <a href="{root}insights-history.json" download>JSON ↓</a></div></div><div class="insight-kpis">{cards}</div></section>
 {repository_ranking(days, names, repos, l)}
-<section class="wrap insight-section"><div class="insight-panel"><div class="insight-section-head"><div><h2>{t(l,"Entwicklung","Trends")}</h2><p>{t(l,"Wähle Repository, Kennzahl und Zeitraum.","Choose repository, metric and period.")}</p></div></div><div class="insight-controls">
+<section class="wrap insight-section"><div class="insight-panel"><div class="insight-section-head"><div><h2 id="insight-trend" tabindex="-1">{t(l,"Entwicklung","Trends")}</h2><p>{t(l,"Wähle Repository, Kennzahl und Zeitraum.","Choose repository, metric and period.")}</p></div></div><div class="insight-controls">
 <label>{t(l,"Repository","Repository")}<select id="insight-project"><option value="all">{t(l,"Alle (Stars & Downloads)","All (stars & downloads)")}</option>{opts}</select></label>
-<label>{t(l,"Kennzahl","Metric")}<select id="insight-metric"><option value="stars">{t(l,"GitHub-Stars","GitHub stars")}</option><option value="container_downloads">{t(l,"Container-Downloads","Container downloads")}</option><option value="asset_downloads">{t(l,"Release-Downloads kumuliert","Cumulative release downloads")}</option><option value="release_daily">{t(l,"Release-Downloads pro Tag","Daily release downloads")}</option><option value="latest_downloads">{t(l,"Downloads neuestes Release","Latest release downloads")}</option><option value="analytics_reports">{t(l,"HA-Installationen (Opt-in)","HA installs (opt-in)")}</option><option value="youtube_views">YouTube ({t(l,"Aufrufe","views")})</option><option value="youtube_likes">YouTube Likes</option></select></label>
-<label>{t(l,"Zeitraum","Period")}<select id="insight-period"><option value="7">7 {t(l,"Tage","days")}</option><option value="30" selected>30 {t(l,"Tage","days")}</option><option value="90">90 {t(l,"Tage","days")}</option><option value="all">{t(l,"Gesamt","All time")}</option></select></label></div>
+<label>{t(l,"Kennzahl","Metric")}<select id="insight-metric"><option value="stars">{t(l,"GitHub-Stars","GitHub stars")}</option><option value="star_daily">{t(l,"Veränderung der Stars pro Tag","Daily change in stars")}</option><option value="container_downloads">{t(l,"Container-Downloads","Container downloads")}</option><option value="asset_downloads">{t(l,"Release-Downloads kumuliert","Cumulative release downloads")}</option><option value="release_daily">{t(l,"Release-Downloads pro Tag","Daily release downloads")}</option><option value="latest_downloads">{t(l,"Downloads neuestes Release","Latest release downloads")}</option><option value="analytics_reports">{t(l,"HA-Installationen (Opt-in)","HA installs (opt-in)")}</option><option value="youtube_views">YouTube ({t(l,"Aufrufe","views")})</option><option value="youtube_likes">YouTube Likes</option></select></label>
+<label>{t(l,"Zeitraum","Period")}<select id="insight-period"><option value="1">{t(l,"1 Tag","1 day")}</option><option value="7">7 {t(l,"Tage","days")}</option><option value="30" selected>30 {t(l,"Tage","days")}</option><option value="90">90 {t(l,"Tage","days")}</option><option value="all">{t(l,"Gesamt","All time")}</option></select></label></div>
 <div class="insight-chart"><canvas id="insight-canvas" height="270" tabindex="0" role="img" aria-label="{t(l,"Verlauf der gewählten Kennzahl","History of the selected metric")}"></canvas><p class="insight-chart-note" id="insight-status" role="status">{t(l,"Es werden ausschließlich tatsächlich gemessene Werte dargestellt.","Only measured values are shown.")}</p></div>
 <details class="insight-data"><summary>{t(l,"Messwerte als Tabelle","View values as table")}</summary><div id="insight-raw"></div></details></div></section>
 <section class="wrap insight-section"><div class="insight-panel"><div class="insight-section-head"><div><h2>{t(l,"Zeitarchiv: App und Integration","Zeitarchiv: app and integration")}</h2><p>{t(l,"Gemeldete Installationen aus den offiziellen Home-Assistant-Analysedaten.","Reported installs from the official Home Assistant analytics datasets.")}</p></div></div><div class="insight-compare"><a href="{("projects/zeitarchiv.html")}"><small>Zeitarchiv {t(l,"App","app")}</small><strong>{zaapp}</strong><span>{t(l,"Add-on / App-Analytics","Add-on / app analytics")}</span></a><a href="projects/zeitarchiv.html"><small>Zeitarchiv {t(l,"Integration","integration")}</small><strong>{zaint}</strong><span>{t(l,"Custom-Integration-Analytics","Custom integration analytics")}</span></a></div><p class="note">{t(l,"Keine eindeutigen Nutzerzahlen. Eine Installation kann beide Komponenten melden; die Werte werden nicht addiert. Varianten mit anderer Repository-URL sind nicht enthalten.","Not unique users. One installation can report both components, so the values are not added. Variants with another repository URL are excluded.")}</p></div></section>
