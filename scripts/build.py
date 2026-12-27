@@ -26,8 +26,20 @@ def image(p,l):
 def nav(l,root,other):
     home=root+folder(l)+'index.html'
     return f'<header class="site-header"><div class="wrap nav"><a class="brand" href="{home}"><span class="brand-mark" aria-hidden="true">b</span><span>bertel2020<small>Home Assistant Projects</small></span></a><nav class="navlinks" aria-label="{t(l,"Navigation","Navigation")}"><a class="desktop" href="{home}#projects">{t(l,"Projekte","Projects")}</a><a class="desktop" href="{home}#releases">Releases</a><a href="{root+folder(l)}news.html">News</a><a class="insight-nav" href="{root+folder(l)}insights.html">Insights</a><a class="desktop" href="{GH}" target="_blank" rel="noopener">GitHub ↗</a><a class="lang" href="{other}" hreflang="{t(l,"en","de")}" aria-label="{t(l,"English","Deutsch")}">{t(l,"EN","DE")}</a></nav></div></header>'
+def support(l):
+    title = t(l, 'Projekte unterstützen', 'Support the projects')
+    message = t(l, 'Wenn dir eine meiner Apps oder Integrationen im Alltag hilft, kannst du die Weiterentwicklung mit einer freiwilligen Spende unterstützen.',
+                'If you find one of my apps or integrations useful, you can support its development with a voluntary donation.')
+    return f"""<section class="support wrap" id="support" aria-labelledby="support-title">
+<div><h2 id="support-title">{title}</h2><p>{message}</p></div>
+<div class="support-links">
+<a href="https://buymeacoffee.com/bertel2020">Buy Me a Coffee ↗</a>
+<a href="https://ko-fi.com/bertel2020">Ko-fi ↗</a>
+<a href="https://paypal.me/RobertoMartins">PayPal ↗</a>
+</div></section>"""
+
 def footer(l,root):
-    return f'<footer class="site-footer"><div class="wrap footer-in"><span>© Roberto Martins · {t(l,"Unabhängige Open-Source-Projekte für Home Assistant","Independent open-source projects for Home Assistant")}</span><a href="{root+folder(l)}rss.xml">RSS</a><a href="{GH}">GitHub · bertel2020 ↗</a><span>{t(l,"Keine offizielle Home-Assistant-Website.","Not an official Home Assistant website.")}</span></div></footer>'
+    return f'<footer class="site-footer"><div class="wrap footer-in"><span>© Roberto Martins · {t(l,"Unabhängige Open-Source-Projekte für Home Assistant","Independent open-source projects for Home Assistant")}</span><a href="#support">{t(l,"Unterstützen","Support")}</a><a href="{root+folder(l)}rss.xml">RSS</a><a href="{GH}">GitHub · bertel2020 ↗</a><span>{t(l,"Keine offizielle Home-Assistant-Website.","Not an official Home Assistant website.")}</span></div></footer>'
 def url(path):
     return BASE+'/'+path.removesuffix('index.html')
 def page(l,title,desc,path,otherpath,root,body,og_image=None):
@@ -48,7 +60,7 @@ def page(l,title,desc,path,otherpath,root,body,og_image=None):
 <link rel="alternate" type="application/rss+xml" title="Home Assistant · Roberto Martins" href="{esc(BASE+'/'+folder(l))}rss.xml">
 <meta property="og:locale" content="{t(l,'de_DE','en_GB')}"><meta property="og:site_name" content="Roberto Martins · Home Assistant"><meta name="twitter:card" content="{'summary_large_image' if og_image else 'summary'}">
 <script type="application/ld+json">{structured}</script>
-<link rel="stylesheet" href="{root}assets/style.css"><script defer src="{root}assets/site.js"></script></head><body><a class="skip" href="#main">{t(l,"Zum Inhalt","Skip to content")}</a>{nav(l,root,root+otherpath)}<main id="main">{body}</main>{footer(l,root)}</body></html>'''
+<link rel="stylesheet" href="{root}assets/style.css"><script defer src="{root}assets/site.js"></script></head><body><a class="skip" href="#main">{t(l,"Zum Inhalt","Skip to content")}</a>{nav(l,root,root+otherpath)}<main id="main">{body}{support(l)}</main>{footer(l,root)}</body></html>'''
 def card(p,l,root,featured=False):
     detail=f"projects/{p['id']}.html"
     src=image(p,l) if featured else None
