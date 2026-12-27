@@ -10,6 +10,78 @@
     "featured": true,
     "color": "#007c86",
     "de": {
+      "demo": [
+        {
+          "title": "Housekeeper im Überblick",
+          "views": [
+            {
+              "image": "findings",
+              "title": "Befunde eingrenzen",
+              "text": "Filtere die Befunde nach Bereich, Integration oder Schweregrad. Im Beispiel verweist eine Automation auf einen fehlenden Sensor."
+            },
+            {
+              "image": "graph",
+              "title": "Abhängigkeiten verfolgen",
+              "text": "Der Abhängigkeitspfad zeigt, welche Objekte eine Automation verwendet. Erweitere den Graphen, um weitere Verbindungen zu sehen."
+            },
+            {
+              "image": "repair",
+              "title": "Reparaturen auswählen",
+              "text": "Die Assistenten helfen beim Korrigieren von Sensorwerten, beim Zählerwechsel und beim Ersetzen von Verweisen oder Geräten."
+            },
+            {
+              "image": "cleanup",
+              "title": "Aufräumen vorbereiten",
+              "text": "Prüfe verwaiste Entitäten und ungenutzte Geräte. Wähle die Kandidaten aus, für die Housekeeper eine Vorschau erstellen soll."
+            },
+            {
+              "image": "runs",
+              "title": "Automationen prüfen",
+              "text": "Die Übersicht zeigt, wie oft eine Automation lief und bei welchen Prüfungen Fehler auftraten."
+            },
+            {
+              "image": "reliability",
+              "title": "Zuverlässigkeit überwachen",
+              "text": "Erkenne Integrationen mit Ausfällen und prüfe, wie lange sie im gewählten Zeitraum nicht verfügbar waren."
+            },
+            {
+              "image": "recorder",
+              "title": "Recorder analysieren",
+              "text": "Vergleiche die Zahl der Zustände und Ereignisse. Die Liste der Auffälligkeiten zeigt, wo besonders viele Daten anfallen."
+            },
+            {
+              "image": "exposure",
+              "title": "Freigaben prüfen",
+              "text": "Sieh nach, welche Entitäten für Assist, Alexa, Google Assistant oder HomeKit freigegeben sind."
+            }
+          ]
+        },
+        {
+          "title": "Benachrichtigungen auf ein neues Handy umstellen",
+          "views": [
+            {
+              "image": "missing",
+              "title": "Fehlende Aktion finden",
+              "text": "Im Assistenten „Verweise ersetzen“ steht beim alten Handy „fehlt“. Unter „Hier wird sie verwendet“ ist Automation 1 aufgeführt."
+            },
+            {
+              "image": "select",
+              "title": "Neue Aktion auswählen",
+              "text": "Als Ziel wählst du notify.mobile_app_new_phone. Die alte Aktion bleibt bis zur Bestätigung erhalten."
+            },
+            {
+              "image": "preview",
+              "title": "Änderung prüfen",
+              "text": "Die Vorschau markiert den alten Aufruf rot und den neuen grün. Eine Stelle in Automation 1 wird geändert. Mit „Jetzt ausführen“ bestätigst du den Plan."
+            },
+            {
+              "image": "done",
+              "title": "Ergebnis kontrollieren",
+              "text": "Housekeeper meldet eine erfolgreiche Änderung und Prüfung. Mit „Rückgängig“ kannst du den alten Aufruf wiederherstellen, solange die Automation unverändert bleibt."
+            }
+          ]
+        }
+      ],
       "headline": "Wartung ohne Blindflug.",
       "description": "Home Assistant verstehen, Fehler aufspüren und kontrolliert aufräumen. Mit Abhängigkeitsanalyse, Vorschau und Rückgängig-Funktionen.",
       "features": [
@@ -20,6 +92,78 @@
       ]
     },
     "en": {
+      "demo": [
+        {
+          "title": "Explore Housekeeper",
+          "views": [
+            {
+              "image": "findings",
+              "title": "Filter findings",
+              "text": "Filter findings by area, integration or severity. In this example, an automation refers to a missing sensor."
+            },
+            {
+              "image": "graph",
+              "title": "Trace dependencies",
+              "text": "The dependency graph shows which objects an automation uses. Expand the graph to follow further connections."
+            },
+            {
+              "image": "repair",
+              "title": "Choose a repair",
+              "text": "The guided workflows help you correct sensor readings, switch meters and replace references or devices."
+            },
+            {
+              "image": "cleanup",
+              "title": "Prepare a cleanup",
+              "text": "Review orphaned entities and unused devices. Select the items you want Housekeeper to include in a preview."
+            },
+            {
+              "image": "runs",
+              "title": "Check automations",
+              "text": "See how often each automation ran and which checks revealed errors."
+            },
+            {
+              "image": "reliability",
+              "title": "Monitor reliability",
+              "text": "Identify integrations with outages and see how long they were unavailable during the selected period."
+            },
+            {
+              "image": "recorder",
+              "title": "Inspect the recorder",
+              "text": "Compare state and event counts. The findings highlight unusually high volumes of recorded data."
+            },
+            {
+              "image": "exposure",
+              "title": "Review exposed entities",
+              "text": "Check which entities are exposed to Assist, Alexa, Google Assistant or HomeKit."
+            }
+          ]
+        },
+        {
+          "title": "Switch notifications to a new phone",
+          "views": [
+            {
+              "image": "missing",
+              "title": "Find the missing action",
+              "text": "The Replace references wizard marks the old phone action as missing. Under “Where it is used” you can see Automation 1."
+            },
+            {
+              "image": "select",
+              "title": "Choose the new action",
+              "text": "Select notify.mobile_app_new_phone as the target. The original action stays in place until you confirm the preview."
+            },
+            {
+              "image": "preview",
+              "title": "Review the change",
+              "text": "The preview highlights the old call in red and the new one in green. One reference in Automation 1 will change. Select “Run now” to confirm the plan."
+            },
+            {
+              "image": "done",
+              "title": "Check the result",
+              "text": "Housekeeper reports one successful change and a passed check. You can use “Undo” to restore the original call while the automation remains unchanged."
+            }
+          ]
+        }
+      ],
       "headline": "Maintain your home with confidence.",
       "description": "Understand your Home Assistant installation, find broken references and clean up with controlled plans, dependency analysis and undo.",
       "features": [
@@ -67,6 +211,63 @@
     "featured": true,
     "color": "#27836b",
     "de": {
+      "demo": [
+        {
+          "title": "Zeitarchiv in der App",
+          "views": [
+            {
+              "image": "overview",
+              "title": "Übersicht",
+              "text": "Die Startseite zeigt aktuelle Messwerte, den Tagesverlauf der Außentemperatur und den Verbrauch einzelner Geräte."
+            },
+            {
+              "image": "entities",
+              "title": "Entitäten",
+              "text": "Suche nach einer Entität und prüfe, seit wann Zeitarchiv ihre Werte speichert und wie viele Einträge vorliegen."
+            },
+            {
+              "image": "charts",
+              "title": "Charts",
+              "text": "Die Chartübersicht bündelt gespeicherte Diagramme, etwa für Strombezug, Einspeisung und Wasserverbrauch."
+            },
+            {
+              "image": "tables",
+              "title": "Tabellen",
+              "text": "Die Energievergleichstabelle stellt Erzeugung, Verbrauch und Netzbezug für Tage, Wochen und Monate gegenüber."
+            },
+            {
+              "image": "dashboards",
+              "title": "Dashboards",
+              "text": "Ordne eigene Charts und Tabellen auf Dashboards an, etwa für das Wohnzimmer oder die Energieversorgung."
+            },
+            {
+              "image": "housekeeping",
+              "title": "Housekeeping und Datenqualität",
+              "text": "Prüfe, bei welchen Entitäten doppelte Werte, Ausreißer oder Lücken im Verlauf auftreten."
+            },
+            {
+              "image": "statistics",
+              "title": "Archivstatistik",
+              "text": "Die Statistik zeigt, wie die Zahl der gespeicherten Werte wächst und wie viel Speicherplatz das Archiv belegt."
+            },
+            {
+              "image": "energy",
+              "title": "Energie über längere Zeiträume",
+              "text": "Die Langzeitansicht zeigt, wie sich Erzeugung und Verbrauch über mehrere Zeiträume entwickeln."
+            },
+            {
+              "image": "compare",
+              "title": "Zeiträume vergleichen",
+              "text": "Vergleiche Messwerte aus verschiedenen Zeiträumen in einer gemeinsamen Ansicht."
+            },
+            {
+              "image": "weather",
+              "title": "Wetterdashboard",
+              "text": "Das Dashboard zeigt die Wetterdaten deiner Station auf einen Blick."
+            }
+          ]
+        }
+      ],
       "headline": "Deine Daten. Über Jahre.",
       "description": "Langzeitarchiv, Energie- und Wetterauswertungen sowie individuelle Zeitvergleiche – direkt in Home Assistant, ohne separaten InfluxDB/Grafana-Stack.",
       "features": [
@@ -77,6 +278,63 @@
       ]
     },
     "en": {
+      "demo": [
+        {
+          "title": "Inside the Zeitarchiv app",
+          "views": [
+            {
+              "image": "overview",
+              "title": "Overview",
+              "text": "The home screen brings together outdoor temperatures, wind readings and energy use by device."
+            },
+            {
+              "image": "entities",
+              "title": "Entities",
+              "text": "Find an entity to see when Zeitarchiv started recording its values and how many records it has stored."
+            },
+            {
+              "image": "charts",
+              "title": "Charts",
+              "text": "Browse saved charts for grid import, feed-in, water consumption and other measurements."
+            },
+            {
+              "image": "tables",
+              "title": "Tables",
+              "text": "Compare energy production, consumption and grid import across days, weeks and months in one table."
+            },
+            {
+              "image": "dashboards",
+              "title": "Dashboards",
+              "text": "The energy dashboard tracks generation, grid import and feed-in. The flow diagram shows where the electricity goes."
+            },
+            {
+              "image": "housekeeping",
+              "title": "Housekeeping",
+              "text": "Find inactive entities and check which measurements have duplicate records before cleaning up the archive."
+            },
+            {
+              "image": "statistics",
+              "title": "Archive statistics",
+              "text": "Track the number of records over time and see how much storage space the archive uses."
+            },
+            {
+              "image": "energy",
+              "title": "Long-term energy trends",
+              "text": "See how energy production and consumption change over longer periods."
+            },
+            {
+              "image": "compare",
+              "title": "Compare periods",
+              "text": "Compare measurements from different periods in one view."
+            },
+            {
+              "image": "weather",
+              "title": "Weather dashboard",
+              "text": "See the readings from your weather station at a glance."
+            }
+          ]
+        }
+      ],
       "headline": "Your data, for years.",
       "description": "Long-term archive, energy and weather reports, plus time comparisons directly in Home Assistant, without a separate InfluxDB/Grafana stack.",
       "features": [
