@@ -37,17 +37,17 @@ def totals(latest,metric,names):
 def thumbnail(root, video_id):
     return f'<img class="video-preview" src="{root}assets/videos/{e(video_id)}.jpg" width="1280" height="720" alt="" loading="lazy">'
 
-def container_cell(repo, row, lang):
+def container_value(repo, row, lang):
     packages = CONFIG['containers'].get(repo)
     if not packages:
-        return '<td class="numeric">—</td>'
+        return '—'
     links = []
     for arch, package in packages.items():
         url = f'https://github.com/{CONFIG["owner"]}/{repo}/pkgs/container/{package}'
         count = number(row.get('container_' + arch), lang)
         links.append(f'<a href="{e(url)}">{e(arch)} · {count} ↗</a>')
     total = number(row.get('container_downloads'), lang)
-    return f'<td class="numeric container-count"><strong>{total}</strong>{"".join(links)}</td>'
+    return f'<strong>{total}</strong>{"".join(links)}'
 
 
 def release_growth(previous, current):
@@ -124,6 +124,89 @@ def container_summary(repos, names, lang):
 </div>{container_charts(repos,names,lang)}</div></section>"""
 
 
+def repository_ranking(days, names, repos, lang):
+    missing = t(lang, 'Kein Vergleichswert', 'No comparison available')
+    metrics = {
+        'stars': t(lang, 'GitHub-Stars', 'GitHub stars'),
+        'star_change': t(lang, 'Veränderung der Stars', 'Change in stars'),
+        'downloads': t(lang, 'Release-Downloads', 'Release downloads'),
+        'download_change': t(lang, 'Neue Release-Downloads', 'New release downloads'),
+        'reports': t(lang, 'HA-Meldungen', 'HA reports'),
+    }
+    periods = (1, 7, 30)
+    labels = {'stars': metrics['stars']}
+    for key in ('star_change', 'download_change'):
+        for period in periods:
+            duration = t(lang, '1 Tag', '1 day') if period == 1 else t(lang, f'{period} Tage', f'{period} days')
+            labels[f'{key}_{period}'] = f'{metrics[key]} · {duration}'
+    labels.update({
+        'containers': t(lang, 'Container-Downloads', 'Container downloads'),
+        'downloads': metrics['downloads'],
+        'latest': t(lang, 'Neuestes Release', 'Latest release'),
+        'reports': metrics['reports'],
+    })
+    ranking = []
+    for repo, name in names.items():
+        row = repos.get(repo, {})
+        values = {
+            'stars': row.get('stars'),
+            'downloads': row.get('asset_downloads'),
+            'reports': row.get('analytics_reports'),
+            'latest': row.get('latest_downloads'),
+            'containers': row.get('container_downloads'),
+        }
+        for period in periods:
+            values[f'star_change_{period}'] = change(days, repo, 'stars', period)
+            values[f'download_change_{period}'] = change(days, repo, 'asset_downloads', period)
+        ranking.append((repo, name, row, values))
+
+    default = 'download_change' if any(r[3]['download_change_30'] is not None for r in ranking) else 'stars'
+    selected = 'download_change_30' if default == 'download_change' else 'stars'
+    ranking.sort(key=lambda r: (r[3][selected] is None, -(r[3][selected] or 0)))
+    options = ''.join(f'<option value="{key}" {"selected" if key == default else ""}>{e(label)}</option>'
+                      for key, label in metrics.items())
+    period_options = ''.join(f'<option value="{n}" {"selected" if n == 30 else ""}>{t(lang, "1 Tag", "1 day") if n == 1 else t(lang, f"{n} Tage", f"{n} days")}</option>'
+                             for n in periods)
+    headings = ''.join(f'<th scope="col" data-column="{key}">{e(label)}</th>' for key, label in labels.items())
+    rows, mobile = [], []
+    for repo, name, row, values in ranking:
+        url = f'https://github.com/{CONFIG["owner"]}/{e(repo)}'
+        link = f'<a href="{url}">{e(name)} ↗</a>'
+        version = e(row.get('latest_version') or '—')
+        cells, details = [], []
+        summary = ""
+        for key, label in labels.items():
+            value = values[key]
+            if '_change_' in key:
+                display = missing if value is None else delta(value, lang)
+            else:
+                display = number(value, lang)
+            if key == 'reports' and value is not None and CONFIG['analytics'].get(repo, {}).get('shared_domain'):
+                display += '*'
+            if key == 'containers':
+                display = container_value(repo, row, lang)
+            if key == selected:
+                summary = display
+            raw = '' if value is None else str(value)
+            cells.append(f'<td class="numeric" data-column="{key}" data-value="{raw}">{display}</td>')
+            details.append(f'<div data-column="{key}"><dt>{e(label)}</dt><dd>{display}</dd></div>')
+        rows.append(f'<tr><th scope="row">{link}<small>{e(repo)} · {version}</small></th>{"".join(cells)}</tr>')
+        mobile.append(f'<details><summary><span>{e(name)}</span><strong>{summary}</strong></summary><p>{link} · {version}</p><dl>{"".join(details)}</dl></details>')
+    title = t(lang, 'Repository-Ranking', 'Repository ranking')
+    return f"""<section class="wrap insight-section"><div class="insight-panel" id="repository-ranking">
+<div class="insight-section-head"><h2>{title}</h2></div>
+<div class="insight-controls" hidden>
+<label>{t(lang, 'Sortieren nach', 'Sort by')}<select id="ranking-metric">{options}</select></label>
+<label>{t(lang, 'Zeitraum', 'Period')}<select id="ranking-period">{period_options}</select></label>
+</div>
+<div class="insight-table-wrap" tabindex="0" aria-label="{title}">
+<table class="insight-table"><thead><tr><th scope="col">{t(lang, 'Repository', 'Repository')}</th>{headings}</tr></thead><tbody>{"".join(rows)}</tbody></table>
+</div>
+<div class="ranking-mobile" hidden>{"".join(mobile)}</div>
+<p class="note">{t(lang, 'Für Veränderungen braucht es zwei vergleichbare Messungen im gewählten Abstand. Fehlende Werte stehen am Ende. — = keine Daten. * = Die Domain kann weitere Integrationen umfassen. Downloads zählen Dateien, keine eindeutigen Installationen.', 'Changes require two comparable readings at the selected interval. Missing values appear last. — = no data. * = The domain may include other integrations. Downloads count files, not unique installations.')}</p>
+</div></section>"""
+
+
 def content(l,root):
     script_version = hashlib.sha256((ROOT/'assets/insights.js').read_bytes()).hexdigest()[:12]
     days=load()
@@ -136,20 +219,6 @@ def content(l,root):
     title=t(l,'Project Insights','Project Insights')
     asof=date(last['date'],l) if days else '—'
     opts=''.join(f'<option value="{e(r)}">{e(n)}</option>' for r,n in names.items())
-    rows=[]
-    for r,n in sorted(names.items(),key=lambda x:-(value(repos.get(x[0],{}),'stars') or 0)):
-        v=repos.get(r,{})
-        mapping=CONFIG['analytics'].get(r,{})
-        report=number(v.get('analytics_reports'),l)
-        if mapping.get('shared_domain') and report!='—':report+='*'
-        d7=change(days,r,'stars',7)
-        d30=change(days,r,'stars',30)
-        dl7=change(days,r,'asset_downloads',7)
-        dl30=change(days,r,'asset_downloads',30)
-        dl1=change(days,r,'asset_downloads',1)
-        latest_downloads=number(v.get('latest_downloads'),l)
-        cell=lambda x:f'<td class="numeric">{e(x)}</td>'
-        rows.append(f'<tr><th scope="row"><a href="https://github.com/{CONFIG["owner"]}/{e(r)}">{e(n)} ↗</a><small>{e(r)} · {e(v.get("latest_version") or "—")}</small></th>'+cell(number(v.get('stars'),l))+cell(delta(d7,l))+cell(delta(d30,l))+container_cell(r,v,l)+cell(number(v.get('asset_downloads'),l))+cell(delta(dl1,l))+cell(delta(dl7,l))+cell(delta(dl30,l))+cell(latest_downloads)+cell(report)+'</tr>')
     def metric_card(label,v,note):
         return f'<div class="insight-kpi"><small>{e(label)}</small><strong>{e(v)}</strong><span>{e(note)}</span></div>'
     cards=''.join([
@@ -182,7 +251,7 @@ def content(l,root):
 <details class="insight-data"><summary>{t(l,"Messwerte als Tabelle","View values as table")}</summary><div id="insight-raw"></div></details></div></section>
 <section class="wrap insight-section"><div class="insight-panel"><div class="insight-section-head"><div><h2>{t(l,"Zeitarchiv: App und Integration","Zeitarchiv: app and integration")}</h2><p>{t(l,"Gemeldete Installationen aus den offiziellen Home-Assistant-Analysedaten.","Reported installs from the official Home Assistant analytics datasets.")}</p></div></div><div class="insight-compare"><a href="{("projects/zeitarchiv.html")}"><small>Zeitarchiv {t(l,"App","app")}</small><strong>{zaapp}</strong><span>{t(l,"Add-on / App-Analytics","Add-on / app analytics")}</span></a><a href="projects/zeitarchiv.html"><small>Zeitarchiv {t(l,"Integration","integration")}</small><strong>{zaint}</strong><span>{t(l,"Custom-Integration-Analytics","Custom integration analytics")}</span></a></div><p class="note">{t(l,"Keine eindeutigen Nutzerzahlen. Eine Installation kann beide Komponenten melden; die Werte werden nicht addiert. Varianten mit anderer Repository-URL sind nicht enthalten.","Not unique users. One installation can report both components, so the values are not added. Variants with another repository URL are excluded.")}</p></div></section>
 {container_summary(repos,names,l)}
-<section class="wrap insight-section"><div class="insight-panel"><div class="insight-section-head"><div><h2>{t(l,"Repository-Ranking","Repository ranking")}</h2><p>{t(l,"Absteigend nach Stars. Scrollen für weitere Kennzahlen.","Sorted by stars. Scroll for additional metrics.")}</p></div></div><div class="insight-table-wrap" tabindex="0" aria-label="{t(l,"Repository-Ranking, horizontal scrollbar","Repository ranking, horizontally scrollable")}"><table class="insight-table"><thead><tr><th scope="col">{t(l,"Repository","Repository")}</th><th scope="col">Stars</th><th scope="col">★ 7d</th><th scope="col">★ 30d</th><th scope="col">{t(l,"Container-Downloads","Container downloads")}</th><th scope="col">{t(l,"Release-Downloads","Release downloads")}</th><th scope="col">DL 1d</th><th scope="col">DL 7d</th><th scope="col">DL 30d</th><th scope="col">{t(l,"Neuestes Release","Latest release")}</th><th scope="col">{t(l,"HA-Meldungen","HA reports")}</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div><p class="note">{t(l,"— = nicht verfügbar oder noch keine Vergleichsmessung. * = Domain-Statistik kann andere Custom-Integrationen derselben Domain enthalten. Container-Downloads summieren die GitHub-Pakete für amd64 und aarch64 über alle Versionen. Die Summe setzt beide Werte voraus. Downloads zählen keine eindeutigen Installationen. DL = Nettodifferenz kumulierter Dateizähler bei vergleichbaren Beobachtungen.","— = unavailable or no comparable observation yet. * = domain statistics may include other custom integrations sharing that domain. Container downloads sum GitHub packages for amd64 and aarch64 across all versions. Both counts are required for the total. Downloads do not count unique installations. DL = net change of cumulative asset counters between comparable observations.")}</p></div></section>
+{repository_ranking(days, names, repos, l)}
 <section class="wrap insight-section"><div class="insight-panel"><h2>YouTube · Zeitarchiv</h2><p>{t(l,"Automatische Aufrufe und Likes über die optionale YouTube Data API. Ohne konfigurierten Schlüssel bleiben die Werte offen.","Automatic views and likes via the optional YouTube Data API. Without a configured key, values remain unavailable.")}</p><div class="insight-videos">{video_rows}</div></div></section>
 <section class="wrap insight-section"><div class="insight-panel"><h2>{t(l,"Datenquellen & Methodik","Sources & methodology")}</h2><ul><li><a href="https://docs.github.com/en/rest/releases/releases">GitHub REST API ↗</a>: {t(l,"alle öffentlichen Releases inklusive Pre-Releases, Downloadzähler der vorhandenen Dateien. Eine entfernte Datei kann den Gesamtzähler senken; in diesem Fall wird keine irreführende Differenz berechnet.","all public releases including pre-releases, download counts of existing assets. Removed assets may lower totals; in that case, no misleading delta is calculated.")}</li><li><a href="https://analytics.home-assistant.io/">Home Assistant Analytics ↗</a>: {t(l,"freiwillig gemeldete Installationen nach Integrations-Domain bzw. App-ID. Keine vollständige Nutzerzählung.","opt-in installations by integration domain or app ID. Not a complete user count.")}</li><li><a href="https://developers.google.com/youtube/v3/docs/videos/list">YouTube Data API ↗</a>: {t(l,"optionale Daten für veröffentlichte Videos, nur bei konfiguriertem Schlüssel.","optional data for published videos, only with a configured API key.")}</li></ul><p>{t(l,"Ein Snapshot pro UTC-Kalendertag, am selben Tag aktualisierbar. Fehlende Werte werden nicht geschätzt. Vergleiche nach 1, 7 oder 30 Tagen benötigen eine Messung am jeweiligen Vergleichstag.","One snapshot per UTC calendar day, replaceable on the same day. Missing values are not estimated. 1-, 7- and 30-day comparisons require a measurement on the respective comparison date.")}</p><a class="button-link" href="{root}insights-history.json">{t(l,"Öffentliche Rohdaten als JSON","Public raw data as JSON")} ↗</a></div></section>
 <script id="insights-data" type="application/json">{payload}</script><script defer src="{root}assets/insights.js?v={script_version}"></script>'''

@@ -7,6 +7,47 @@
   const project=document.getElementById('insight-project'), metric=document.getElementById('insight-metric'), period=document.getElementById('insight-period');
   const canvas=document.getElementById('insight-canvas'), status=document.getElementById('insight-status'), raw=document.getElementById('insight-raw');
   const names=Object.keys(data.labels), repos=[...project.options].map(o=>({value:o.value,text:o.textContent}));
+  const ranking = document.getElementById('repository-ranking');
+  if (ranking) {
+    const sort = ranking.querySelector('#ranking-metric');
+    const span = ranking.querySelector('#ranking-period');
+    const body = ranking.querySelector('tbody');
+    const mobile = ranking.querySelector('.ranking-mobile');
+    const entries = Array.from(body.rows, (row, index) => ({
+      row, details: mobile.children[index]
+    }));
+
+    function updateRanking() {
+      const byChange = sort.value.endsWith('_change');
+      span.disabled = !byChange;
+      const column = byChange ? sort.value + '_' + span.value : sort.value;
+      const selector = '[data-column="' + column + '"]';
+      for (const cell of ranking.querySelectorAll('table [data-column*="_change_"]')) {
+        cell.hidden = !cell.dataset.column.endsWith('_' + span.value);
+      }
+      for (const header of ranking.querySelectorAll('thead th[data-column]')) {
+        if (header.matches(selector)) header.setAttribute('aria-sort', 'descending');
+        else header.removeAttribute('aria-sort');
+      }
+      for (const entry of entries) {
+        const cell = entry.row.querySelector(selector);
+        entry.value = cell.dataset.value === '' ? -Infinity : Number(cell.dataset.value);
+        entry.details.querySelector('summary strong').textContent = cell.textContent;
+      }
+      entries.sort((a, b) => b.value - a.value);
+      for (const entry of entries) {
+        body.append(entry.row);
+        mobile.append(entry.details);
+      }
+    }
+
+    sort.addEventListener('change', updateRanking);
+    span.addEventListener('change', updateRanking);
+    ranking.querySelector('.insight-controls').hidden = false;
+    mobile.hidden = false;
+    updateRanking();
+  }
+
   const DAY=86400000;
   let previousMetric=null;
   const tooltip=document.createElement('div');
