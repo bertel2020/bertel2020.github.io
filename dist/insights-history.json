@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "days": [
+    {
+      "date": "2026-12-27",
+      "captured_at": "2026-12-27T10:47:24.237655+00:00",
+      "repos": {
+        "HA-Apps": {
+          "stars": 63,
+          "forks": 4,
+          "release_count": 0,
+          "asset_downloads": null,
+          "latest_version": null,
+          "latest_downloads": null,
+          "analytics_reports": 436
+        },
+        "HA-Device-Proxy": {
+          "stars": 22,
+          "forks": 1,
+          "release_count": 21,
+          "asset_downloads": null,
+          "latest_version": "v1.22.0",
+          "latest_downloads": null,
+          "analytics_reports": 35,
+          "release_url": "https://github.com/bertel2020/HA-Device-Proxy/releases/tag/v1.22.0"
+        },
+        "HA-EDL21": {
+          "stars": 0,
+          "forks": 0,
+          "release_count": 6,
+          "asset_downloads": 49,
+          "latest_version": "v1.4.2",
+          "latest_downloads": 31,
+          "analytics_reports": 48,
+          "release_url": "https://github.com/bertel2020/HA-EDL21/releases/tag/v1.4.2"
+        },
+        "HA-Enocean-Eltako": {
+          "stars": 5,
+          "forks": 0,
+          "release_count": 41,
+          "asset_downloads": 208,
+          "latest_version": "v1.20.0",
+          "latest_downloads": 25,
+          "analytics_reports": 10,
+          "release_url": "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v1.20.0"
+        },
+        "HA-Housekeeper": {
+          "stars": 215,
+          "forks": 17,
+          "release_count": 48,
+          "asset_downloads": 14954,
+          "latest_version": "v2.6.0",
+          "latest_downloads": 4820,
+          "analytics_reports": 1831,
+          "release_url": "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v2.6.0"
+        },
+        "HA-Proxon_FWT": {
+          "stars": 2,
+          "forks": 0,
+          "release_count": 28,
+          "asset_downloads": 34,
+          "latest_version": "v2.7.0",
+          "latest_downloads": 3,
+          "analytics_reports": 2,
+          "release_url": "https://github.com/bertel2020/HA-Proxon_FWT/releases/tag/v2.7.0"
+        },
+        "HA-TPLink_Switch": {
+          "stars": 2,
+          "forks": 1,
+          "release_count": 5,
+          "asset_downloads": 1,
+          "latest_version": "v0.11.1",
+          "latest_downloads": 1,
+          "analytics_reports": null,
+          "release_url": "https://github.com/bertel2020/HA-TPLink_Switch/releases/tag/v0.11.1"
+        },
+        "HA-Zeitarchiv": {
+          "stars": 88,
+          "forks": 3,
+          "release_count": 26,
+          "asset_downloads": 5200,
+          "latest_version": "v1.14.0",
+          "latest_downloads": 677,
+          "analytics_reports": 389,
+          "release_url": "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.14.0"
+        },
+        "HA-bwt_aqa_perla": {
+          "stars": 0,
+          "forks": 0,
+          "release_count": 8,
+          "asset_downloads": 25,
+          "latest_version": "v1.5.0",
+          "latest_downloads": 20,
+          "analytics_reports": null,
+          "release_url": "https://github.com/bertel2020/HA-bwt_aqa_perla/releases/tag/v1.5.0"
+        },
+        "HA-fritzbox_network": {
+          "stars": 9,
+          "forks": 1,
+          "release_count": 34,
+          "asset_downloads": 629,
+          "latest_version": "v1.31.0",
+          "latest_downloads": 121,
+          "analytics_reports": null,
+          "release_url": "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.31.0"
+        },
+        "HA-fritzbox_phone": {
+          "stars": 9,
+          "forks": 0,
+          "release_count": 23,
+          "asset_downloads": 1207,
+          "latest_version": "v2.9.1",
+          "latest_downloads": 427,
+          "analytics_reports": 85,
+          "release_url": "https://github.com/bertel2020/HA-fritzbox_phone/releases/tag/v2.9.1"
+        },
+        "HA-kostal_piko": {
+          "stars": 0,
+          "forks": 0,
+          "release_count": 11,
+          "asset_downloads": 96,
+          "latest_version": "v2.8.3",
+          "latest_downloads": 88,
+          "analytics_reports": 103,
+          "release_url": "https://github.com/bertel2020/HA-kostal_piko/releases/tag/v2.8.3"
+        }
+      },
+      "youtube": {}
+    }
+  ]
+}

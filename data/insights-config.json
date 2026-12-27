@@ -1,0 +1,21 @@
+{
+  "owner": "bertel2020",
+  "analytics": {
+    "HA-Housekeeper": {"source":"custom_integrations","key":"ha_housekeeper"},
+    "HA-Apps": {"source":"addons","key":"c1c17729_zeitarchiv","label_de":"Zeitarchiv App","label_en":"Zeitarchiv app"},
+    "HA-Zeitarchiv": {"source":"custom_integrations","key":"zeitarchiv","label_de":"Zeitarchiv Integration","label_en":"Zeitarchiv integration"},
+    "HA-Device-Proxy": {"source":"addons","key":"194d6409_device_proxy"},
+    "HA-Enocean-Eltako": {"source":"custom_integrations","key":"enocean_eltako"},
+    "HA-fritzbox_network": {"source":"custom_integrations","key":"fritzbox_network"},
+    "HA-fritzbox_phone": {"source":"custom_integrations","key":"fritzbox_phone"},
+    "HA-Proxon_FWT": {"source":"custom_integrations","key":"proxon_modbus"},
+    "HA-kostal_piko": {"source":"custom_integrations","key":"kostal","shared_domain":true},
+    "HA-EDL21": {"source":"custom_integrations","key":"edl21","shared_domain":true},
+    "HA-bwt_aqa_perla": {"source":"custom_integrations","key":"bwt_aqa_perla"},
+    "HA-TPLink_Switch": {"source":"custom_integrations","key":"tplink_switch_snmp"}
+  },
+  "youtube": [
+    {"id":"_zp80wayg1Q","name":"T-Flow Smart Home","project":"zeitarchiv"},
+    {"id":"BHqTi_HnoaA","name":"Alles Automatisch","project":"zeitarchiv"}
+  ]
+}
