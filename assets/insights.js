@@ -9,12 +9,94 @@
   const names=Object.keys(data.labels), repos=[...project.options].map(o=>({value:o.value,text:o.textContent}));
   const DAY=86400000;
   let previousMetric=null;
+  const tooltip=document.createElement('div');
+  tooltip.className='download-tooltip';
+  tooltip.setAttribute('role','tooltip');
+  tooltip.hidden=true;
+  document.body.append(tooltip);
+  let activeBar=null;
+  let pointsOnChart=[];
+  let pointIndex=-1;
+
+  function hideTooltip(){
+    tooltip.hidden=true;
+    activeBar?.classList.remove('selected');
+    activeBar=null;
+  }
+  function showTooltip(text,x,y){
+    tooltip.textContent=text;
+    tooltip.hidden=false;
+    const rect=tooltip.getBoundingClientRect();
+    tooltip.style.left=Math.max(8,Math.min(x-rect.width/2,innerWidth-rect.width-8))+'px';
+    tooltip.style.top=(y>rect.height+12?y-rect.height-10:y+18)+'px';
+  }
+  document.addEventListener('pointerdown',event=>{
+    if(!event.target.closest('.daily-bars, #insight-canvas'))hideTooltip();
+  });
+  document.addEventListener('keydown',event=>{if(event.key==='Escape')hideTooltip();});
+  window.addEventListener('scroll',hideTooltip,{passive:true});
+  for(const plot of document.querySelectorAll('.daily-bars')){
+    const bars=[...plot.querySelectorAll('.daily-bar')];
+    function select(bar){
+      if(!bar)return;
+      hideTooltip();
+      activeBar=bar;
+      bar.classList.add('selected');
+      const rect=bar.getBoundingClientRect();
+      showTooltip(bar.getAttribute('aria-label'),rect.left+rect.width/2,rect.top);
+    }
+    plot.addEventListener('pointermove',event=>{
+      if(event.pointerType==='mouse')select(event.target.closest('.daily-bar'));
+    });
+    plot.addEventListener('pointerleave',event=>{if(event.pointerType==='mouse')hideTooltip();});
+    plot.addEventListener('click',event=>select(event.target.closest('.daily-bar')));
+    plot.addEventListener('focusin',event=>select(event.target.closest('.daily-bar')));
+    plot.addEventListener('focusout',hideTooltip);
+    plot.addEventListener('keydown',event=>{
+      const index=bars.indexOf(event.target);
+      const next={ArrowLeft:index-1,ArrowRight:index+1,Home:0,End:bars.length-1}[event.key];
+      if(next===undefined)return;
+      event.preventDefault();
+      bars[Math.max(0,Math.min(next,bars.length-1))].focus();
+    });
+    bars.forEach((bar,index)=>bar.tabIndex=index===0?0:-1);
+  }
+  function showPoint(index){
+    const point=pointsOnChart[index];
+    if(!point)return;
+    pointIndex=index;
+    const rect=canvas.getBoundingClientRect();
+    const day=new Date(point.ts).toLocaleDateString(local,{timeZone:'UTC'});
+    const unit=metric.value.endsWith('downloads')||metric.value==='release_daily'?' Downloads':'';
+    showTooltip(day+' · '+fmt(point.value)+unit,rect.left+point.x,rect.top+point.y);
+  }
+  function nearestPoint(event){
+    if(!pointsOnChart.length)return;
+    const x=event.clientX-canvas.getBoundingClientRect().left;
+    let index=0;
+    for(let i=1;i<pointsOnChart.length;i++){
+      if(Math.abs(pointsOnChart[i].x-x)<Math.abs(pointsOnChart[index].x-x))index=i;
+    }
+    showPoint(index);
+  }
+  canvas.addEventListener('pointermove',event=>{if(event.pointerType==='mouse')nearestPoint(event);});
+  canvas.addEventListener('pointerleave',event=>{if(event.pointerType==='mouse')hideTooltip();});
+  canvas.addEventListener('click',nearestPoint);
+  canvas.addEventListener('focus',()=>showPoint(pointsOnChart.length-1));
+  canvas.addEventListener('blur',hideTooltip);
+  canvas.addEventListener('keydown',event=>{
+    const index={ArrowLeft:pointIndex-1,ArrowRight:pointIndex+1,Home:0,End:pointsOnChart.length-1}[event.key];
+    if(index===undefined)return;
+    event.preventDefault();
+    showPoint(Math.max(0,Math.min(index,pointsOnChart.length-1)));
+  });
   function refreshOptions(){
     const m=metric.value, old=project.value, youtube=m.startsWith('youtube_');
     if(previousMetric===m)return;
     project.replaceChildren();
     const options=youtube?[{value:'all',text:tr('Alle erfassten Videos','All tracked videos')},...data.youtube.map(v=>({value:'video:'+v.id,text:v.name}))]:
       m==='container_downloads' ? repos.filter(o=>data.containers.includes(o.value)) :
+      m==='release_daily' ? repos.filter(o=>o.value==='all'||data.days.some(d=>d.repos[o.value]?.asset_downloads!=null)) :
       repos.filter(o=>!(['analytics_reports','latest_downloads'].includes(m)&&o.value==='all'));
     for(const o of options){const item=document.createElement('option');item.value=o.value;item.textContent=o.text;project.append(item);}
     if(options.some(o=>o.value===old)) project.value=old;
@@ -28,7 +110,7 @@
     // Freeze the comparison cohort to the current measured repositories. Missing
     // values in earlier days make the aggregate unavailable, not a false dip.
     const cohort=youtube?data.youtube.map(v=>v.id).filter(r=>latest.youtube?.[r]?.[field]!=null):
-      names.filter(r=>latest.repos?.[r]?.[field]!=null);
+      names.filter(r=>latest.repos?.[r]?.[m==='release_daily'?'asset_downloads':field]!=null);
     const limit=period.value==='all'?null:Number(period.value);
     const end=Date.parse(latest.date+'T00:00:00Z');
     const start=limit===null?-Infinity:end-(limit-1)*DAY;
@@ -53,6 +135,8 @@
     raw.append(tbl);
   }
   function draw(){
+    hideTooltip();
+    pointsOnChart=[];
     refreshOptions();
     const {rows,coverage,possible}=series(), points=rows.filter(r=>r.value!=null), width=canvas.clientWidth||300, height=265;
     const ratio=window.devicePixelRatio||1;canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
@@ -62,7 +146,9 @@
     const note=project.value==='all'&&coverage!==undefined?tr(' · Abdeckung: ',' · Coverage: ')+coverage+'/'+possible:'';
     if(points.length===0){
       ctx.textAlign='center';ctx.fillText(tr('Noch keine Messwerte für diese Auswahl','No observations for this selection'),width/2,height/2);
-      status.textContent=tr('Fehlende Daten bleiben leer; es wird kein Nullwert angenommen.','Missing data stays blank; zero is not assumed.')+note;
+      status.textContent=metric.value==='release_daily'?
+        tr('Tageswerte benötigen zwei vergleichbare Messungen an aufeinanderfolgenden Tagen.','Daily counts require comparable observations on consecutive days.')+note:
+        tr('Fehlende Daten bleiben leer; es wird kein Nullwert angenommen.','Missing data stays blank; zero is not assumed.')+note;
       table(rows);return;
     }
     const l=width<420?55:70,r=18,top=21,bottom=37,w=Math.max(1,width-l-r),h=height-top-bottom;
@@ -71,6 +157,7 @@
     const y=v=>top+h-(v-min)/(max-min)*h;
     let first=rows[0].ts,last=rows[rows.length-1].ts;
     const x=ts=>first===last?l+w/2:l+(ts-first)/(last-first)*w;
+    pointsOnChart=points.map(point=>({...point,x:x(point.ts),y:y(point.value)}));
     ctx.textAlign='right';ctx.textBaseline='middle';
     for(let i=0;i<=4;i++){
       const v=min+(max-min)*i/4,pos=y(v);
@@ -81,11 +168,18 @@
     for(const p of rows){
       // Do not join across skipped days or null values.
       if(p.value==null){prev=null;continue;}
-      if(prev&&p.ts-prev.ts===DAY){ctx.beginPath();ctx.moveTo(x(prev.ts),y(prev.value));ctx.lineTo(x(p.ts),y(p.value));ctx.stroke();}
+      if(metric.value!=='release_daily'&&prev&&p.ts-prev.ts===DAY){ctx.beginPath();ctx.moveTo(x(prev.ts),y(prev.value));ctx.lineTo(x(p.ts),y(p.value));ctx.stroke();}
       prev=p;
     }
     ctx.fillStyle='#007b83';
-    for(const p of points){ctx.beginPath();ctx.arc(x(p.ts),y(p.value),points.length>60?2:4,0,Math.PI*2);ctx.fill();}
+    for(const p of pointsOnChart){
+      if(metric.value==='release_daily'){
+        const barWidth=Math.min(32,w/Math.max(1,(last-first)/DAY+1)*.7);
+        ctx.fillRect(p.x-barWidth/2,p.y,barWidth,Math.max(2,top+h-p.y));
+      }else{
+        ctx.beginPath();ctx.arc(p.x,p.y,points.length>60?2:4,0,Math.PI*2);ctx.fill();
+      }
+    }
     const labels=first===last?[rows[0]]:[rows[0],rows[Math.floor(rows.length/2)],rows[rows.length-1]].filter((p,i,a)=>a.findIndex(q=>q.date===p.date)===i);
     ctx.font='11px system-ui';ctx.fillStyle='#586970';ctx.textBaseline='top';
     labels.forEach((p,i)=>{ctx.textAlign=labels.length===1?'center':i===0?'left':i===labels.length-1?'right':'center';ctx.fillText(p.date,x(p.ts),top+h+12);});

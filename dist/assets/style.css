@@ -202,3 +202,25 @@ main{overflow-wrap:break-word}
   .daily-charts { grid-template-columns: 1fr; }
   .daily-downloads .insight-data :is(th,td) { padding-inline: 3px; font-size: 12px; }
 }
+
+.daily-bar {
+  border: 0;
+  background: transparent;
+  padding-block: 0;
+  min-width: 0;
+}
+.daily-bar.selected i { background: var(--deep); }
+.download-tooltip {
+  position: fixed;
+  z-index: 20;
+  pointer-events: none;
+  padding: 8px 12px;
+  background: var(--deep);
+  color: white;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 3px 12px #102f3433;
+}
+#insight-canvas { cursor: crosshair; }

@@ -28,7 +28,7 @@ def change(days,repo,metric,span):
     a,b=value(now,metric),value(past,metric)
     if a is None or b is None:return None
     if metric=='asset_downloads':
-        if not set(past.get('asset_ids') or []).issubset(now.get('asset_ids') or []) or a<b:return None
+        return release_growth(past, now)
     return a-b
 def totals(latest,metric,names):
     actual=[value(latest.get('repos',{}).get(n,{}),metric) for n in names]
@@ -50,6 +50,18 @@ def container_cell(repo, row, lang):
     return f'<td class="numeric container-count"><strong>{total}</strong>{"".join(links)}</td>'
 
 
+def release_growth(previous, current):
+    if not previous or not current:
+        return None
+    old_ids, new_ids = previous.get('asset_ids'), current.get('asset_ids')
+    before, after = previous.get('asset_downloads'), current.get('asset_downloads')
+    if not old_ids or not new_ids or before is None or after is None:
+        return None
+    if not set(old_ids).issubset(new_ids) or after < before:
+        return None
+    return after - before
+
+
 def container_charts(repos, names, lang):
     series = {repo: repos.get(repo, {}).get('container_daily', {}) for repo in CONFIG['containers']}
     dates = sorted({day for values in series.values() for day in values})
@@ -62,15 +74,16 @@ def container_charts(repos, names, lang):
         bars = []
         for day in dates:
             count = values.get(day)
-            label = f'{date(day, lang)} · {number(count, lang)}'
+            value = t(lang,'Keine Messung','No measurement') if count is None else f'{number(count,lang)} Downloads'
+            label = f'{date(day, lang)} · {value}'
             height = 100 * count / peak if count and peak else 0
             state = 'missing' if count is None else 'zero' if count == 0 else ''
-            bars.append(f'<span class="daily-bar {state}" title="{label}"><i style="height:{height:.3f}%"></i></span>')
+            bars.append(f'<button type="button" class="daily-bar {state}" aria-label="{label}"><i style="height:{height:.3f}%"></i></button>')
         charts.append(f"""<div class="daily-chart">
 <h3>{e(names[repo])}</h3>
-<div class="daily-plot" aria-hidden="true">
+<div class="daily-plot">
 <div class="daily-scale"><span>{number(peak,lang)}</span><span>0</span></div>
-<div class="daily-bars">{''.join(bars)}</div></div>
+<div class="daily-bars" role="group" aria-label="{e(names[repo])}">{''.join(bars)}</div></div>
 <div class="daily-dates"><span>{date(dates[0],lang)}</span><span>{date(dates[-1],lang)}</span></div>
 </div>""")
 
@@ -153,13 +166,19 @@ def content(l,root):
         video_rows+=f'<a class="insight-video" href="https://www.youtube.com/watch?v={e(v["id"])}">{thumbnail(root, v["id"])}<strong>{e(v["name"])}</strong><span>{number(stats.get("views"),l)} {t(l,"Aufrufe","views")} · {number(stats.get("likes"),l)} Likes ↗</span></a>'
     # Embed only public displayed data. No asset IDs and no key.
     public_days=[{'date':d['date'],'repos':{r:{k:v.get(k) for k in ('stars','forks','asset_downloads','container_downloads','latest_downloads','analytics_reports')} for r,v in d['repos'].items()},'youtube':d.get('youtube',{})} for d in days]
+    for index, day in enumerate(public_days):
+        previous = days[index-1] if index else None
+        if not previous or (datetime.date.fromisoformat(day['date']) - datetime.date.fromisoformat(previous['date'])).days != 1:
+            continue
+        for repo, row in day['repos'].items():
+            row['release_daily'] = release_growth(previous['repos'].get(repo), days[index]['repos'][repo])
     payload=json.dumps({'days':public_days,'labels':names,'lang':l,'youtube':CONFIG['youtube'],'containers':list(CONFIG['containers'])},ensure_ascii=False).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
     return f'''<section class="wrap insight-top"><p class="breadcrumbs"><a href="index.html">{t(l,"Projekte","Projects")}</a> / Insights</p><div class="insight-heading"><div><h1>{title}</h1><p>{t(l,"Öffentliche GitHub- und Home-Assistant-Kennzahlen im Zeitverlauf.","Public GitHub and Home Assistant metrics over time.")}</p></div><div class="insight-date">{t(l,"Letzte Messung","Last observation")}<strong>{asof} UTC</strong><a href="{root}insights-history.csv" download>{t(l,"CSV exportieren","Export CSV")} ↓</a> · <a href="{root}insights-history.json" download>JSON ↓</a></div></div><div class="insight-kpis">{cards}</div></section>
 <section class="wrap insight-section"><div class="insight-panel"><div class="insight-section-head"><div><h2>{t(l,"Entwicklung","Trends")}</h2><p>{t(l,"Wähle Repository, Kennzahl und Zeitraum.","Choose repository, metric and period.")}</p></div></div><div class="insight-controls">
 <label>{t(l,"Repository","Repository")}<select id="insight-project"><option value="all">{t(l,"Alle (Stars & Downloads)","All (stars & downloads)")}</option>{opts}</select></label>
-<label>{t(l,"Kennzahl","Metric")}<select id="insight-metric"><option value="stars">{t(l,"GitHub-Stars","GitHub stars")}</option><option value="container_downloads">{t(l,"Container-Downloads","Container downloads")}</option><option value="asset_downloads">{t(l,"Release-Downloads kumuliert","Cumulative release downloads")}</option><option value="latest_downloads">{t(l,"Downloads neuestes Release","Latest release downloads")}</option><option value="analytics_reports">{t(l,"HA-Installationen (Opt-in)","HA installs (opt-in)")}</option><option value="youtube_views">YouTube ({t(l,"Aufrufe","views")})</option><option value="youtube_likes">YouTube Likes</option></select></label>
+<label>{t(l,"Kennzahl","Metric")}<select id="insight-metric"><option value="stars">{t(l,"GitHub-Stars","GitHub stars")}</option><option value="container_downloads">{t(l,"Container-Downloads","Container downloads")}</option><option value="asset_downloads">{t(l,"Release-Downloads kumuliert","Cumulative release downloads")}</option><option value="release_daily">{t(l,"Release-Downloads pro Tag","Daily release downloads")}</option><option value="latest_downloads">{t(l,"Downloads neuestes Release","Latest release downloads")}</option><option value="analytics_reports">{t(l,"HA-Installationen (Opt-in)","HA installs (opt-in)")}</option><option value="youtube_views">YouTube ({t(l,"Aufrufe","views")})</option><option value="youtube_likes">YouTube Likes</option></select></label>
 <label>{t(l,"Zeitraum","Period")}<select id="insight-period"><option value="7">7 {t(l,"Tage","days")}</option><option value="30" selected>30 {t(l,"Tage","days")}</option><option value="90">90 {t(l,"Tage","days")}</option><option value="all">{t(l,"Gesamt","All time")}</option></select></label></div>
-<div class="insight-chart"><canvas id="insight-canvas" height="270" role="img" aria-label="{t(l,"Verlauf der gewählten Kennzahl","History of the selected metric")}"></canvas><p class="insight-chart-note" id="insight-status" role="status">{t(l,"Es werden ausschließlich tatsächlich gemessene Werte dargestellt.","Only measured values are shown.")}</p></div>
+<div class="insight-chart"><canvas id="insight-canvas" height="270" tabindex="0" role="img" aria-label="{t(l,"Verlauf der gewählten Kennzahl","History of the selected metric")}"></canvas><p class="insight-chart-note" id="insight-status" role="status">{t(l,"Es werden ausschließlich tatsächlich gemessene Werte dargestellt.","Only measured values are shown.")}</p></div>
 <details class="insight-data"><summary>{t(l,"Messwerte als Tabelle","View values as table")}</summary><div id="insight-raw"></div></details></div></section>
 <section class="wrap insight-section"><div class="insight-panel"><div class="insight-section-head"><div><h2>{t(l,"Zeitarchiv: App und Integration","Zeitarchiv: app and integration")}</h2><p>{t(l,"Gemeldete Installationen aus den offiziellen Home-Assistant-Analysedaten.","Reported installs from the official Home Assistant analytics datasets.")}</p></div></div><div class="insight-compare"><a href="{("projects/zeitarchiv.html")}"><small>Zeitarchiv {t(l,"App","app")}</small><strong>{zaapp}</strong><span>{t(l,"Add-on / App-Analytics","Add-on / app analytics")}</span></a><a href="projects/zeitarchiv.html"><small>Zeitarchiv {t(l,"Integration","integration")}</small><strong>{zaint}</strong><span>{t(l,"Custom-Integration-Analytics","Custom integration analytics")}</span></a></div><p class="note">{t(l,"Keine eindeutigen Nutzerzahlen. Eine Installation kann beide Komponenten melden; die Werte werden nicht addiert. Varianten mit anderer Repository-URL sind nicht enthalten.","Not unique users. One installation can report both components, so the values are not added. Variants with another repository URL are excluded.")}</p></div></section>
 {container_summary(repos,names,l)}
