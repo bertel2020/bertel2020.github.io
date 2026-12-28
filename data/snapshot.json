@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T12:12:48.940099+00:00",
+  "updated_at": "2026-12-28T12:28:13.288954+00:00",
   "repos": {
     "HA-Apps": {
       "stars": 65,
@@ -144,7 +144,7 @@
         "name": "Zeitarchiv Integration 1.14.0",
         "html_url": "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.14.0",
         "published_at": "2026-12-26T18:58:46Z",
-        "downloads": 1056,
+        "downloads": 1058,
         "asset_count": 1
       }
     },
@@ -201,7 +201,7 @@
         "name": "Release 1.31.0",
         "html_url": "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.31.0",
         "published_at": "2026-12-23T16:38:14Z",
-        "downloads": 138,
+        "downloads": 139,
         "asset_count": 1
       }
     },
