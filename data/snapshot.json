@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T11:05:59.403866+00:00",
+  "updated_at": "2026-12-28T11:54:33.853609+00:00",
   "repos": {
     "HA-Apps": {
       "stars": 65,
@@ -53,7 +53,7 @@
         "name": "v1.4.2",
         "html_url": "https://github.com/bertel2020/HA-EDL21/releases/tag/v1.4.2",
         "published_at": "2026-12-06T15:31:24Z",
-        "downloads": 31,
+        "downloads": 32,
         "asset_count": 1
       }
     },
@@ -91,7 +91,7 @@
         "name": "v2.6.0",
         "html_url": "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v2.6.0",
         "published_at": "2026-12-17T08:25:29Z",
-        "downloads": 4911,
+        "downloads": 4914,
         "asset_count": 1
       }
     },
@@ -144,7 +144,7 @@
         "name": "Zeitarchiv Integration 1.14.0",
         "html_url": "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.14.0",
         "published_at": "2026-12-26T18:58:46Z",
-        "downloads": 1045,
+        "downloads": 1054,
         "asset_count": 1
       }
     },
@@ -220,7 +220,7 @@
         "name": "Release 2.9.1",
         "html_url": "https://github.com/bertel2020/HA-fritzbox_phone/releases/tag/v2.9.1",
         "published_at": "2026-12-16T13:37:53Z",
-        "downloads": 444,
+        "downloads": 445,
         "asset_count": 1
       }
     },
@@ -239,7 +239,7 @@
         "name": "v2.8.3",
         "html_url": "https://github.com/bertel2020/HA-kostal_piko/releases/tag/v2.8.3",
         "published_at": "2026-12-03T16:44:50Z",
-        "downloads": 93,
+        "downloads": 94,
         "asset_count": 1
       }
     }
