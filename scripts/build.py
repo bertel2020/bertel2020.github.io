@@ -100,11 +100,20 @@ def compatibility_form(lang):
 </form>"""
 
 
+def project_mark(project, root, detail=False):
+    for variant in (('logo', 'icon') if detail else ('icon',)):
+        path = f"brands/{project['id']}-{variant}.png"
+        if (ROOT / 'assets' / path).is_file():
+            return f'<img class="project-{variant}" src="{root}assets/{path}" alt="">'
+    initials = ''.join(word[0] for word in project['name'].split()[:2]).upper()
+    return f'<div class="project-mark" style="--accent:{project["color"]}">{esc(initials)}</div>'
+
+
 def card(p,l,root,featured=False):
     detail=f"projects/{p['id']}.html"
     src=image(p,l) if featured else None
     cover=f'<div class="card-image"><img src="{root}assets/{src}" alt="{esc(name(p,l))} – {t(l,"echter Screenshot","actual screenshot")}" loading="lazy"></div>' if src else ''
-    mark=f'<div class="project-mark" style="--accent:{p["color"]}">{esc("".join(w[0] for w in name(p,l).split()[:2]).upper())}</div>' if not featured else ''
+    mark = project_mark(p, root)
     matches = ''
     attributes = ''
     if not featured:
@@ -341,7 +350,7 @@ def details(p,l):
         links.append(('media', t(l, 'Videos & Berichte', 'Videos & coverage')))
     jumps = ''.join(f'<a href="#{esc(target)}">{esc(label)}</a>' for target, label in links)
     demo_panel = ''.join(screenshot_demo(p, l, root, demo) for demo in demos)
-    body=f'''<section class="detail-top wrap"><div class="breadcrumbs"><a href="../index.html">{t(l,"Projekte","Projects")}</a> / {esc(name(p,l))}</div><div class="detail-grid {"" if src else "no-image"}"><div><div class="kicker">{esc(kind(p,l))} · {esc(name(p,l))}</div><h1>{esc(p[l]['headline'])}</h1><p class="lead">{esc(p[l]['description'])}</p><div class="actions"><a class="btn" href="#installation">Installation ↓</a><a class="btn btn-outline" href="{esc(primary)}">GitHub ↗</a><a class="btn btn-outline" href="../news.html?project={esc(p['id'])}">{t(l,"Alle Änderungen","All changes")}</a></div></div>{preview}</div>
+    body=f'''<section class="detail-top wrap"><div class="breadcrumbs"><a href="../index.html">{t(l,"Projekte","Projects")}</a> / {esc(name(p,l))}</div><div class="detail-grid {"" if src else "no-image"}"><div><div class="project-identity">{project_mark(p, root, detail=True)}<div class="kicker">{esc(kind(p,l))} · {esc(name(p,l))}</div></div><h1>{esc(p[l]['headline'])}</h1><p class="lead">{esc(p[l]['description'])}</p><div class="actions"><a class="btn" href="#installation">Installation ↓</a><a class="btn btn-outline" href="{esc(primary)}">GitHub ↗</a><a class="btn btn-outline" href="../news.html?project={esc(p['id'])}">{t(l,"Alle Änderungen","All changes")}</a></div></div>{preview}</div>
 <nav class="project-nav" aria-label="{t(l,"Auf dieser Seite","On this page")}">{jumps}</nav></section>
 {installation(p,l)}
 {update_check(p,l)}

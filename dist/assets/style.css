@@ -102,6 +102,17 @@ main{overflow-wrap:break-word}
 .card-image { background: #edf2ef; height: auto; aspect-ratio: 1.76; padding: 16px; }
 .card-image img { background: transparent; min-height: 0; }
 .card-body, .catalog .card-body { padding: 24px; }
+.project-icon, .project-logo {
+  display: block;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  object-position: left center;
+}
+.card-body .project-icon { margin-bottom: 12px; }
+.project-identity { margin-bottom: 14px; }
+.project-identity .project-logo { width: 160px; max-width: 100%; }
+.project-identity .kicker { margin: 10px 0 0; }
 .card p, .catalog .card p { font-size: 14px; line-height: 1.65; }
 .card-footer { padding-top: 16px; }
 .card-footer a { font-size: 14px; }
