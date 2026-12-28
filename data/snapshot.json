@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T10:13:41.556416+00:00",
+  "updated_at": "2026-12-28T10:17:00.471611+00:00",
   "repos": {
     "HA-Apps": {
       "stars": 65,
@@ -145,6 +145,25 @@
         "html_url": "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.14.0",
         "published_at": "2026-12-26T18:58:46Z",
         "downloads": 1039,
+        "asset_count": 1
+      }
+    },
+    "HA-audi_connect": {
+      "stars": 0,
+      "forks": 0,
+      "url": "https://github.com/bertel2020/HA-audi_connect",
+      "branch": "master",
+      "pushed_at": "2026-12-01T09:00:29Z",
+      "requirements": {
+        "minimum_ha": "2025.11.0",
+        "checked_at": "2026-12-28"
+      },
+      "release": {
+        "tag_name": "v1.2.0",
+        "name": "v1.2.0",
+        "html_url": "https://github.com/bertel2020/HA-audi_connect/releases/tag/v1.2.0",
+        "published_at": "2026-12-01T09:00:30Z",
+        "downloads": 2,
         "asset_count": 1
       }
     },

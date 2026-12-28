@@ -849,6 +849,21 @@
     "repo": "HA-Zeitarchiv",
     "tag": "v1.9.0"
   },
+  "https://github.com/bertel2020/HA-audi_connect/releases/tag/v1.0.0": {
+    "published": "2026-11-22T17:06:14Z",
+    "repo": "HA-audi_connect",
+    "tag": "v1.0.0"
+  },
+  "https://github.com/bertel2020/HA-audi_connect/releases/tag/v1.1.0": {
+    "published": "2026-11-27T15:46:00Z",
+    "repo": "HA-audi_connect",
+    "tag": "v1.1.0"
+  },
+  "https://github.com/bertel2020/HA-audi_connect/releases/tag/v1.2.0": {
+    "published": "2026-12-01T09:00:30Z",
+    "repo": "HA-audi_connect",
+    "tag": "v1.2.0"
+  },
   "https://github.com/bertel2020/HA-bwt_aqa_perla/releases/tag/v0.3.0": {
     "published": "2026-10-07T08:49:28Z",
     "repo": "HA-bwt_aqa_perla",
