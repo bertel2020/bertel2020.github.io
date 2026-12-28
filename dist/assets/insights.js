@@ -8,49 +8,69 @@
   const canvas=document.getElementById('insight-canvas'), status=document.getElementById('insight-status'), raw=document.getElementById('insight-raw');
   const names=Object.keys(data.labels), repos=[...project.options].map(o=>({value:o.value,text:o.textContent}));
   const ranking = document.getElementById('repository-ranking');
+  const DAY=86400000;
+  const compact = document.querySelector('.trend-compact');
+
+  function sparkline(canvas, rows) {
+    const points = rows.filter(row => row.value != null);
+    canvas.hidden = points.length < 2;
+    if (canvas.hidden) return;
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const values = points.map(row => row.value);
+    const min = Math.min(...values), max = Math.max(...values);
+    const start = points[0].ts, end = points.at(-1).ts;
+    ctx.strokeStyle = ctx.fillStyle = '#006e75';
+    ctx.lineWidth = 2;
+    let previous;
+    for (const point of points) {
+      const x = 3 + (canvas.width - 6) * (point.ts - start) / (end - start);
+      const y = max === min ? canvas.height / 2 : 3 + (canvas.height - 6) * (max - point.value) / (max - min);
+      if (previous && point.ts - previous.ts === DAY) {
+        ctx.beginPath();
+        ctx.moveTo(previous.x, previous.y);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+      }
+      ctx.fillRect(x - 1, y - 1, 2, 2);
+      previous = { x, y, ts: point.ts };
+    }
+  }
+
   if (ranking) {
     const sort = ranking.querySelector('#ranking-metric');
     const span = ranking.querySelector('#ranking-period');
-    const body = ranking.querySelector('tbody');
-    const mobile = ranking.querySelector('.ranking-mobile');
-    const entries = Array.from(body.rows, (row, index) => ({
-      row, details: mobile.children[index]
-    }));
-
+    const list = ranking.querySelector('.ranking-list');
+    const entries = Array.from(list.children);
     function updateRanking() {
       const byChange = sort.value.endsWith('_change');
       span.disabled = !byChange;
       const column = byChange ? sort.value + '_' + span.value : sort.value;
-      const selector = '[data-column="' + column + '"]';
-      for (const cell of ranking.querySelectorAll('table [data-column*="_change_"]')) {
-        cell.hidden = !cell.dataset.column.endsWith('_' + span.value);
-      }
-      for (const header of ranking.querySelectorAll('thead th[data-column]')) {
-        if (header.matches(selector)) header.setAttribute('aria-sort', 'descending');
-        else header.removeAttribute('aria-sort');
-      }
+      const scores = new Map();
       for (const entry of entries) {
-        const cell = entry.row.querySelector(selector);
-        entry.value = cell.dataset.value === '' ? -Infinity : Number(cell.dataset.value);
-        const summary = entry.details.querySelector('summary strong');
-        summary.replaceChildren(...Array.from(cell.childNodes, node => node.cloneNode(true)));
-        summary.querySelector('.trend-link')?.remove();
+        const cell = entry.querySelector('[data-column="' + column + '"]');
+        scores.set(entry, cell ? Number(cell.dataset.value) : -Infinity);
+        entry.querySelector('summary strong').textContent = cell?.dataset.display || '—';
+        for (const row of entry.querySelectorAll('[data-column*="_change_"]')) {
+          row.hidden = !row.dataset.column.endsWith('_' + span.value);
+        }
+        const graph = entry.querySelector('canvas');
+        if (cell) {
+          const metricName = new URL(cell.querySelector('a').href).searchParams.get('metric');
+          const cumulative = { release_daily: 'asset_downloads', star_daily: 'stars' };
+          const history = series(cumulative[metricName] || metricName, entry.dataset.repo, '30');
+          sparkline(graph, history.rows);
+        } else graph.hidden = true;
       }
-      entries.sort((a, b) => b.value - a.value);
-      for (const entry of entries) {
-        body.append(entry.row);
-        mobile.append(entry.details);
-      }
+      entries.sort((a, b) => scores.get(b) - scores.get(a));
+      list.append(...entries);
     }
-
     sort.addEventListener('change', updateRanking);
     span.addEventListener('change', updateRanking);
     ranking.querySelector('.insight-controls').hidden = false;
-    mobile.hidden = false;
     updateRanking();
   }
 
-  const DAY=86400000;
   let previousMetric=null;
   const tooltip=document.createElement('div');
   tooltip.className='download-tooltip';
@@ -147,8 +167,8 @@
   function dailyMetric() {
     return metric.value === 'release_daily' || metric.value === 'star_daily';
   }
-  function series(){
-    const m=metric.value, repo=project.value, days=data.days;
+  function series(m=metric.value, repo=project.value, range=period.value){
+    const days=data.days;
     const youtube=m.startsWith('youtube_'), field=youtube?m.slice(8):m;
     const latest=days[days.length-1];
     if(!latest)return {rows:[],coverage:0,possible:youtube?data.youtube.length:names.length};
@@ -156,7 +176,7 @@
     // values in earlier days make the aggregate unavailable, not a false dip.
     const cohort=youtube?data.youtube.map(v=>v.id).filter(r=>latest.youtube?.[r]?.[field]!=null):
       names.filter(r=>latest.repos?.[r]?.[m==='release_daily'?'asset_downloads':m==='star_daily'?'stars':field]!=null);
-    const limit=period.value==='all'?null:Number(period.value);
+    const limit=range==='all'?null:Number(range);
     const end=Date.parse(latest.date+'T00:00:00Z');
     const start=limit===null?-Infinity:end-(limit-1)*DAY;
     const rows=days.filter(d=>Date.parse(d.date+'T00:00:00Z')>=start).map(d=>{
@@ -184,18 +204,33 @@
     pointsOnChart=[];
     refreshOptions();
     const {rows,coverage,possible}=series(), points=rows.filter(r=>r.value!=null), width=canvas.clientWidth||300, height=265;
+    const note=project.value==='all'?tr(' · Abdeckung: ',' · Coverage: ')+coverage+'/'+possible:'';
+    const short = points.length < 2;
+    canvas.hidden = short;
+    compact.hidden = !short;
+    compact.replaceChildren();
+    raw.closest('details').hidden = !points.length;
+    table(rows);
+    if (short) {
+      const point = points[0];
+      const value = document.createElement('strong');
+      value.textContent = point ? fmt(point.value) : '—';
+      const label = document.createElement('span');
+      label.textContent = point
+        ? new Date(point.ts).toLocaleDateString(local, {timeZone:'UTC'})
+        : tr('Keine Messwerte für diese Auswahl', 'No observations for this selection');
+      compact.append(value, label);
+      status.textContent = point
+        ? tr('1 Messwert im Zeitraum', '1 observation in this period') + note
+        : (dailyMetric()
+          ? tr('Tageswerte brauchen zwei vergleichbare Messungen an aufeinanderfolgenden Tagen.', 'Daily changes require comparable observations on consecutive days.')
+          : tr('Für diesen Zeitraum liegen keine Daten vor.', 'No data is available for this period.')) + note;
+      return;
+    }
     const ratio=window.devicePixelRatio||1;canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
     const ctx=canvas.getContext('2d');if(!ctx)return;
     ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,width,height);
     ctx.font='12px system-ui';ctx.fillStyle='#586970';
-    const note=project.value==='all'&&coverage!==undefined?tr(' · Abdeckung: ',' · Coverage: ')+coverage+'/'+possible:'';
-    if(points.length===0){
-      ctx.textAlign='center';ctx.fillText(tr('Noch keine Messwerte für diese Auswahl','No observations for this selection'),width/2,height/2);
-      status.textContent=dailyMetric()?
-        tr('Tageswerte benötigen zwei vergleichbare Messungen an aufeinanderfolgenden Tagen.','Daily counts require comparable observations on consecutive days.')+note:
-        tr('Fehlende Daten bleiben leer; es wird kein Nullwert angenommen.','Missing data stays blank; zero is not assumed.')+note;
-      table(rows);return;
-    }
     const l=width<420?55:70,r=18,top=21,bottom=37,w=Math.max(1,width-l-r),h=height-top-bottom;
     const maxVal=Math.max(...points.map(p=>p.value)), minVal=Math.min(...points.map(p=>p.value));
     const max=Math.max(4,Math.ceil(maxVal*1.12/4)*4),min=Math.min(0,Math.floor(minVal*1.12/4)*4);
@@ -230,10 +265,7 @@
     ctx.font='11px system-ui';ctx.fillStyle='#586970';ctx.textBaseline='top';
     labels.forEach((p,i)=>{ctx.textAlign=labels.length===1?'center':i===0?'left':i===labels.length-1?'right':'center';ctx.fillText(p.date,x(p.ts),top+h+12);});
     const now=points[points.length-1];
-    status.textContent=points.length===1 && !dailyMetric()?
-      tr('Erster Messpunkt: ','First observation: ')+fmt(now.value)+tr(' · Der Verlauf entsteht mit den nächsten täglichen Messungen.',' · Trend will develop over the next daily observations.')+note:
-      tr('Letzter gemessener Wert: ','Latest measured value: ')+fmt(now.value)+' ('+now.date+') · '+points.length+(points.length===1?tr(' Messwert im Zeitraum.',' observation in the period.'):tr(' Messwerte im Zeitraum.',' observations in the period.'))+note;
-    table(rows);
+    status.textContent=tr('Letzter gemessener Wert: ','Latest measured value: ')+fmt(now.value)+' ('+now.date+') · '+points.length+tr(' Messwerte im Zeitraum.',' observations in the period.')+note;
   }
   const heading = document.getElementById('insight-trend');
   const languageLink = document.querySelector('.navlinks .lang');
@@ -261,7 +293,7 @@
     history.replaceState(null, '', url);
     languageLink.setAttribute('href', languagePath + url.search + url.hash);
   }
-  ranking?.addEventListener('click', event => {
+  document.querySelector('main').addEventListener('click', event => {
     const link = event.target.closest('.trend-link');
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -272,7 +304,15 @@
   });
   [project,metric,period].forEach(x=>x.addEventListener('change',saveTrend));
   window.addEventListener('popstate', restoreTrend);
-  if('ResizeObserver' in window)new ResizeObserver(()=>draw()).observe(canvas.parentElement);
+  if('ResizeObserver' in window) {
+    let lastWidth = 0;
+    new ResizeObserver(([entry]) => {
+      if (lastWidth !== entry.contentRect.width) {
+        lastWidth = entry.contentRect.width;
+        draw();
+      }
+    }).observe(canvas.parentElement);
+  }
   else window.addEventListener('resize',draw);
   restoreTrend();
 })();

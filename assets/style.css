@@ -382,56 +382,106 @@ html:has(.screenshot-viewer[open]) { overflow: hidden; }
   overflow-wrap: anywhere;
 }
 
-#repository-ranking .insight-controls {
-  grid-template-columns: minmax(0, 320px) minmax(0, 160px);
+.daily-changes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
 }
+.daily-change {
+  padding: 18px 20px;
+  background: var(--bg);
+  border-radius: 12px;
+}
+.daily-change h3 { margin: 0; font-size: 15px; }
+.daily-change > strong, .trend-compact strong {
+  font-size: 30px;
+  color: var(--teal);
+  letter-spacing: -.025em;
+  font-variant-numeric: tabular-nums;
+}
+.daily-change small { display: block; color: var(--muted); }
+.daily-change ul { padding: 0; margin: 12px 0 0; list-style: none; }
+.daily-change li { display: flex; justify-content: space-between; gap: 12px; margin: 4px 0; font-size: 14px; }
+.daily-change li strong { font-variant-numeric: tabular-nums; }
+.daily-downloads { margin: 0 0 20px; }
+#repository-ranking .insight-controls { grid-template-columns: minmax(0, 340px) minmax(0, 160px); }
 #repository-ranking select:disabled { color: var(--muted); }
-#repository-ranking [aria-sort] {
+.ranking-list details { border-top: 1px solid var(--line); }
+.ranking-list summary {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) 112px minmax(80px, 16%);
+  gap: 12px;
+  min-height: 48px;
+  align-items: center;
+  cursor: pointer;
+  padding: 9px 0;
+  font-weight: 600;
+  list-style: none;
+}
+.ranking-list summary::-webkit-details-marker { display: none; }
+.ranking-list summary::before { content: "+"; color: var(--teal); }
+.ranking-list details[open] summary::before { content: "−"; }
+.ranking-list summary:hover span { color: var(--teal); }
+.ranking-list summary strong {
+  grid-column: 4;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
   color: var(--teal);
 }
-#repository-ranking .insight-table thead th {
-  white-space: normal;
-  min-width: 105px;
+.ranking-details { padding: 0 0 16px 26px; font-size: 14px; }
+.ranking-details a { color: var(--teal); font-weight: 600; }
+.ranking-details small { color: var(--muted); margin-left: 10px; }
+.ranking-details dl {
+  margin: 10px 0 0;
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 4px 24px;
 }
-#repository-ranking .insight-table td[data-value=""] { white-space: normal; }
-#repository-ranking th[aria-sort]::after { content: " ↓"; }
-#repository-ranking td[data-value=""] { color: var(--muted); }
-#repository-ranking [data-column="containers"] a { display: block; color: var(--teal); }
-.ranking-mobile { display: none; }
+.ranking-details dl div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+}
+.ranking-details dt { color: var(--muted); }
+.ranking-details dd { margin: 0; text-align: right; white-space: nowrap; }
+.ranking-details dd small { display: block; margin: 4px 0 0; }
+.trend-compact { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.trend-compact span { color: var(--muted); }
+#installation-reports ul { padding: 0; list-style: none; }
+#installation-reports li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) 100px;
+  gap: 16px;
+  align-items: center;
+  margin: 0;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 600;
+}
+#installation-reports small { display: block; color: var(--muted); font-weight: 400; }
+#installation-reports li > span { grid-column: 2 / -1; color: var(--muted); font-weight: 400; }
+#installation-reports li > span, #installation-reports a { text-align: right; }
+#installation-reports a { color: var(--teal); font-variant-numeric: tabular-nums; }
+.report-bar { height: 8px; border-radius: 6px; background: var(--bg); }
+.report-bar i { display: block; height: 100%; background: var(--teal); border-radius: inherit; }
+@media (max-width: 650px) {
+  #installation-reports li { grid-template-columns: minmax(0, 1fr) auto; gap: 5px 12px; }
+  #installation-reports .report-bar { grid-column: 1 / -1; grid-row: 2; }
+}
 @media (max-width: 760px) {
-  #repository-ranking .insight-controls { grid-template-columns: 1fr; }
-  #repository-ranking:has(.ranking-mobile:not([hidden])) .insight-table-wrap { display: none; }
-  .ranking-mobile { display: block; }
-  .ranking-mobile details { border-top: 1px solid var(--line); }
-  .ranking-mobile summary {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 48px;
-    padding-block: 12px;
-    cursor: pointer;
-    font-weight: 600;
-  }
-  .ranking-mobile summary::before { content: "+"; color: var(--teal); }
-  .ranking-mobile details[open] summary::before { content: "−"; }
-  .ranking-mobile summary strong {
-    margin-left: auto;
-    max-width: 45%;
-    text-align: right;
-    color: var(--teal);
-    font-size: 13px;
-  }
-  .ranking-mobile p { margin: 0 0 10px; }
-  .ranking-mobile a { color: var(--teal); }
-  .ranking-mobile dl { margin: 0 0 18px; font-size: 13px; }
-  .ranking-mobile dl div {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    padding: 6px 0;
-  }
-  .ranking-mobile dt { color: var(--muted); }
-  .ranking-mobile dd { margin: 0; text-align: right; }
+  #repository-ranking .insight-controls, .daily-changes, .ranking-details dl { grid-template-columns: 1fr; }
+  .ranking-list summary { grid-template-columns: 12px minmax(0, 1fr) 54px auto; gap: 8px; font-size: 14px; }
+  .ranking-list canvas { width: 54px; height: 22px; }
+  .ranking-details { padding-left: 0; }
+  .ranking-details dl { font-size: 13px; }
+}
+@media (max-width: 380px) {
+  .ranking-list summary { grid-template-columns: 12px minmax(0, 1fr) 34px auto; }
+  .ranking-list canvas { width: 34px; }
 }
 
 .story .release-update {
@@ -606,21 +656,6 @@ html:has(.screenshot-viewer[open]) { overflow: hidden; }
   .compatibility-fields { grid-template-columns: 1fr; }
 }
 
-#repository-ranking .trend-link {
-  display: block;
-  width: fit-content;
-  margin: 5px 0 0 auto;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--teal);
-  white-space: normal;
-}
-#repository-ranking .ranking-mobile .trend-link {
-  display: flex;
-  align-items: center;
-  min-height: 36px;
-  margin-top: 0;
-}
 #insight-trend:focus { outline: none; }
 
 .update-section { margin-bottom: 22px; }
