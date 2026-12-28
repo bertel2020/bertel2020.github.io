@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-27T22:55:05.683243+00:00",
+  "updated_at": "2026-12-28T09:04:51.923180+00:00",
   "repos": {
     "HA-Apps": {
-      "stars": 64,
+      "stars": 65,
       "forks": 4,
       "url": "https://github.com/bertel2020/HA-Apps",
       "branch": "main",
@@ -12,7 +12,7 @@
           "aarch64",
           "amd64"
         ],
-        "checked_at": "2026-12-27"
+        "checked_at": "2026-12-28"
       },
       "app_version": "1.71.0"
     },
@@ -27,7 +27,7 @@
           "aarch64",
           "amd64"
         ],
-        "checked_at": "2026-12-27"
+        "checked_at": "2026-12-28"
       },
       "release": {
         "tag_name": "v1.22.0",
@@ -46,7 +46,7 @@
       "pushed_at": "2026-12-27T11:18:43Z",
       "requirements": {
         "minimum_ha": "2026.12.0",
-        "checked_at": "2026-12-27"
+        "checked_at": "2026-12-28"
       },
       "release": {
         "tag_name": "v1.4.2",
@@ -65,33 +65,33 @@
       "pushed_at": "2026-12-27T11:18:25Z",
       "requirements": {
         "minimum_ha": "2026.9.0",
-        "checked_at": "2026-12-27"
+        "checked_at": "2026-12-28"
       },
       "release": {
         "tag_name": "v1.20.0",
         "name": "v1.20.0",
         "html_url": "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v1.20.0",
         "published_at": "2026-12-23T17:44:25Z",
-        "downloads": 36,
+        "downloads": 38,
         "asset_count": 1
       }
     },
     "HA-Housekeeper": {
-      "stars": 215,
+      "stars": 216,
       "forks": 17,
       "url": "https://github.com/bertel2020/HA-Housekeeper",
       "branch": "main",
-      "pushed_at": "2026-12-27T11:18:05Z",
+      "pushed_at": "2026-12-27T22:59:00Z",
       "requirements": {
         "minimum_ha": "2026.8.0",
-        "checked_at": "2026-12-27"
+        "checked_at": "2026-12-28"
       },
       "release": {
         "tag_name": "v2.6.0",
         "name": "v2.6.0",
         "html_url": "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v2.6.0",
         "published_at": "2026-12-17T08:25:29Z",
-        "downloads": 4876,
+        "downloads": 4903,
         "asset_count": 1
       }
     },
@@ -103,7 +103,7 @@
       "pushed_at": "2026-12-27T11:18:35Z",
       "requirements": {
         "minimum_ha": "2026.9.0",
-        "checked_at": "2026-12-27"
+        "checked_at": "2026-12-28"
       },
       "release": {
         "tag_name": "v2.7.0",
@@ -122,7 +122,7 @@
       "pushed_at": "2026-12-27T11:18:52Z",
       "requirements": {
         "minimum_ha": "2026.10.0",
-        "checked_at": "2026-12-27"
+        "checked_at": "2026-12-28"
       },
       "release": {
         "tag_name": "v0.11.1",
@@ -144,7 +144,7 @@
         "name": "Zeitarchiv Integration 1.14.0",
         "html_url": "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.14.0",
         "published_at": "2026-12-26T18:58:46Z",
-        "downloads": 980,
+        "downloads": 1028,
         "asset_count": 1
       }
     },
@@ -156,7 +156,7 @@
       "pushed_at": "2026-12-27T11:18:47Z",
       "requirements": {
         "minimum_ha": "2026.10.0",
-        "checked_at": "2026-12-27"
+        "checked_at": "2026-12-28"
       },
       "release": {
         "tag_name": "v1.5.0",
@@ -175,14 +175,14 @@
       "pushed_at": "2026-12-27T11:18:28Z",
       "requirements": {
         "minimum_ha": "2026.8.0",
-        "checked_at": "2026-12-27"
+        "checked_at": "2026-12-28"
       },
       "release": {
         "tag_name": "v1.31.0",
         "name": "Release 1.31.0",
         "html_url": "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.31.0",
         "published_at": "2026-12-23T16:38:14Z",
-        "downloads": 135,
+        "downloads": 138,
         "asset_count": 1
       }
     },
@@ -194,14 +194,14 @@
       "pushed_at": "2026-12-27T11:18:32Z",
       "requirements": {
         "minimum_ha": "2025.10.0",
-        "checked_at": "2026-12-27"
+        "checked_at": "2026-12-28"
       },
       "release": {
         "tag_name": "v2.9.1",
         "name": "Release 2.9.1",
         "html_url": "https://github.com/bertel2020/HA-fritzbox_phone/releases/tag/v2.9.1",
         "published_at": "2026-12-16T13:37:53Z",
-        "downloads": 441,
+        "downloads": 443,
         "asset_count": 1
       }
     },
@@ -213,14 +213,14 @@
       "pushed_at": "2026-12-27T11:18:38Z",
       "requirements": {
         "minimum_ha": "2025.8.0",
-        "checked_at": "2026-12-27"
+        "checked_at": "2026-12-28"
       },
       "release": {
         "tag_name": "v2.8.3",
         "name": "v2.8.3",
         "html_url": "https://github.com/bertel2020/HA-kostal_piko/releases/tag/v2.8.3",
         "published_at": "2026-12-03T16:44:50Z",
-        "downloads": 91,
+        "downloads": 92,
         "asset_count": 1
       }
     }
