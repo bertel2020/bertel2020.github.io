@@ -252,19 +252,33 @@ if (updateHeading) {
   function updateReport(section) {
     const symptom = section.querySelector('select');
     const report = section.querySelector('.report');
+    const field = Array.from(fields).find(item => item.name === section.dataset.versionKey);
+    for (const fix of section.querySelectorAll('.confirmed-fix')) {
+      fix.hidden = fix.dataset.symptom !== symptom.value || !field?.value
+        || Number(field.value) <= Number(fix.dataset.fixIndex);
+      if (fix.hidden) continue;
+      const manual = fix.querySelector('.fix-steps');
+      const steps = field.closest('.update-check').querySelectorAll('.release-update li:not([hidden])');
+      manual.hidden = !steps.length;
+      manual.querySelector('ul').replaceChildren(...Array.from(steps, step => step.cloneNode(true)));
+    }
     report.hidden = !symptom.value;
     section.querySelectorAll('ol').forEach((list, index) => {
       list.hidden = index + 1 !== symptom.selectedIndex;
     });
     if (report.hidden) return;
 
-    const field = Array.from(fields).find(item => item.name === section.dataset.versionKey);
     const version = field?.value ? field.selectedOptions[0].textContent : '';
     const label = german ? 'Installierte Version' : 'Installed version';
     const versionText = version ? label + ' ' + version : '';
-    report.querySelector('span').textContent = versionText ||
-      (german ? 'Wähle die Version im Update-Check oder ergänze sie auf GitHub.'
-        : 'Select a version in the update check or enter it on GitHub.');
+    const versionInfo = report.querySelector('span');
+    versionInfo.textContent = versionText;
+    if (!version && field) {
+      const link = document.createElement('a');
+      link.href = '#' + (field.closest('.update-check').id || 'update-check');
+      link.textContent = german ? 'Version im Update-Check auswählen' : 'Select a version in the update check';
+      versionInfo.append(link);
+    }
 
     const project = section.querySelector('h3').textContent;
     const problem = symptom.selectedOptions[0].textContent;

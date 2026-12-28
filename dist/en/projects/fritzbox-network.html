@@ -6,7 +6,7 @@
 <meta property="og:locale" content="en_GB"><meta property="og:site_name" content="Roberto Martins · Home Assistant"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "FRITZ!Box Cockpit | Roberto Martins", "description": "FRITZ!Box network dashboard and device tracker for internet, Wi-Fi, mesh, VPN and connected devices.", "url": "https://bertel2020.github.io/en/projects/fritzbox-network.html", "inLanguage": "en", "author": {"@type": "Person", "name": "Roberto Martins", "url": "https://github.com/bertel2020"}, "mainEntity": {"@type": "SoftwareSourceCode", "name": "FRITZ!Box Cockpit", "codeRepository": ["https://github.com/bertel2020/HA-fritzbox_network"]}}</script>
 <link rel="icon" href="../../favicon.ico" sizes="any">
-<link rel="stylesheet" href="../../assets/style.css?v=cb74e6051620"><script defer src="../../assets/site.js?v=4a79eec57f8d"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="wrap nav"><a class="brand" href="../../en/index.html"><span class="brand-mark" aria-hidden="true">b</span><span>bertel2020<small>Home Assistant Projects</small></span></a><nav class="navlinks" aria-label="Navigation"><a class="desktop" href="../../en/index.html#projects">Projects</a><a class="desktop" href="../../en/index.html#releases">Releases</a><a href="../../en/news.html">News</a><a class="insight-nav" href="../../en/insights.html">Insights</a><a class="desktop" href="https://github.com/bertel2020" target="_blank" rel="noopener">GitHub ↗</a><a class="lang" href="../../projects/fritzbox-network.html" hreflang="de" aria-label="Deutsch">DE</a></nav></div></header><main id="main"><section class="detail-top wrap"><div class="breadcrumbs"><a href="../index.html">Projects</a> / FRITZ!Box Cockpit</div><div class="detail-grid "><div><div class="project-identity"><img class="project-icon" src="../../assets/brands/fritzbox-network-icon.png" alt=""><div class="kicker">Integration · FRITZ!Box Cockpit</div></div><h1>Your network at a glance.</h1><p class="lead">FRITZ!Box network dashboard and device tracker for internet, Wi-Fi, mesh, VPN and connected devices.</p><div class="actions"><a class="btn" href="#installation">Installation ↓</a><a class="btn btn-outline" href="https://github.com/bertel2020/HA-fritzbox_network">GitHub ↗</a><a class="btn btn-outline" href="../news.html?project=fritzbox-network">All changes</a></div></div><img class="preview" src="../../assets/images/fritzbox-network-en.png" alt="FRITZ!Box Cockpit – Original screenshot"></div>
+<link rel="stylesheet" href="../../assets/style.css?v=8e5e66e2e194"><script defer src="../../assets/site.js?v=231284c220bb"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="wrap nav"><a class="brand" href="../../en/index.html"><span class="brand-mark" aria-hidden="true">b</span><span>bertel2020<small>Home Assistant Projects</small></span></a><nav class="navlinks" aria-label="Navigation"><a class="desktop" href="../../en/index.html#projects">Projects</a><a class="desktop" href="../../en/index.html#releases">Releases</a><a href="../../en/news.html">News</a><a class="insight-nav" href="../../en/insights.html">Insights</a><a class="desktop" href="https://github.com/bertel2020" target="_blank" rel="noopener">GitHub ↗</a><a class="lang" href="../../projects/fritzbox-network.html" hreflang="de" aria-label="Deutsch">DE</a></nav></div></header><main id="main"><section class="detail-top wrap"><div class="breadcrumbs"><a href="../index.html">Projects</a> / FRITZ!Box Cockpit</div><div class="detail-grid "><div><div class="project-identity"><img class="project-icon" src="../../assets/brands/fritzbox-network-icon.png" alt=""><div class="kicker">Integration · FRITZ!Box Cockpit</div></div><h1>Your network at a glance.</h1><p class="lead">FRITZ!Box network dashboard and device tracker for internet, Wi-Fi, mesh, VPN and connected devices.</p><div class="actions"><a class="btn" href="#installation">Installation ↓</a><a class="btn btn-outline" href="https://github.com/bertel2020/HA-fritzbox_network">GitHub ↗</a><a class="btn btn-outline" href="../news.html?project=fritzbox-network">All changes</a></div></div><img class="preview" src="../../assets/images/fritzbox-network-en.png" alt="FRITZ!Box Cockpit – Original screenshot"></div>
 <nav class="project-nav" aria-label="On this page"><a href="#installation">Installation</a><a href="#update-check">Update check</a><a href="#troubleshooting">Troubleshooting</a><a href="#features">Features</a><a href="#github">GitHub</a></nav></section>
 <section class="wrap install-section">
 <div class="panel">
@@ -56,14 +56,26 @@ data-version-field="details" data-problem-field="what">
 <label>Symptom
 <select autocomplete="off">
 <option value="">Select a symptom</option>
-<option value="0">Devices are missing</option><option value="1">Cannot reach the FRITZ!Box</option>
+<option value="0">Wi-Fi 7 Multi-Link device has no access point</option><option value="1">Devices are missing</option><option value="2">Cannot reach the FRITZ!Box</option>
 <option value="other">Other issue</option>
 </select></label>
-<ol hidden><li>Check that TR-064 is enabled and the user has permission to access FRITZ!Box settings.</li><li>Compare the MAC address in the home network list with the device in Home Assistant. Check whether it uses a private Wi-Fi address.</li></ol><ol hidden><li>Check that Home Assistant can reach the configured address on your home network.</li><li>Compare the username with the account on the router and check the integration log for login errors.</li></ol>
+<ol hidden><li>Check the mesh overview for multiple wireless links. Compare the device address with the addresses of individual links.</li></ol><ol hidden><li>Check that TR-064 is enabled and the user has permission to access FRITZ!Box settings.</li><li>Compare the MAC address in the home network list with the device in Home Assistant. Check whether it uses a private Wi-Fi address.</li></ol><ol hidden><li>Check that Home Assistant can reach the configured address on your home network.</li><li>Compare the username with the account on the router and check the integration log for login errors.</li></ol>
 <ol hidden>
 <li>Check the log at the time of the issue and note the first error message.</li>
 <li>Note the steps that reproduce the issue.</li>
 </ol>
+<div class="confirmed-fix" data-symptom="0" data-fix-index="2" hidden>
+<h4>Fixed in v1.25.2</h4>
+<p>Wi-Fi 7 Multi-Link devices now show their access point, signal and data usage correctly.</p>
+<div class="fix-steps" hidden>
+<h4>Manual steps through v1.31.0</h4>
+<ul></ul>
+</div>
+<p>Requirements for v1.31.0 · Home Assistant 2026.8.0 or later</p>
+<div class="fix-links">
+<a href="#update-check">Open update check</a>
+<a href="https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.25.2">Release notes v1.25.2 ↗</a>
+</div></div>
 <div class="report" hidden>
 <p>Still having trouble? <span></span></p>
 <a class="btn btn-outline" href="https://github.com/bertel2020/HA-fritzbox_network/issues/new?template=bug_report.yml">Report an issue on GitHub ↗</a>

@@ -6,7 +6,7 @@
 <meta property="og:locale" content="de_DE"><meta property="og:site_name" content="Roberto Martins · Home Assistant"><meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "EDL21 / SML | Roberto Martins", "description": "EDL21/SML-Zähler über USB-Lesekopf oder ser2net in Home Assistant einbinden.", "url": "https://bertel2020.github.io/projects/edl21.html", "inLanguage": "de", "author": {"@type": "Person", "name": "Roberto Martins", "url": "https://github.com/bertel2020"}, "mainEntity": {"@type": "SoftwareSourceCode", "name": "EDL21 / SML", "codeRepository": ["https://github.com/bertel2020/HA-EDL21"]}}</script>
 <link rel="icon" href="../favicon.ico" sizes="any">
-<link rel="stylesheet" href="../assets/style.css?v=cb74e6051620"><script defer src="../assets/site.js?v=4a79eec57f8d"></script></head><body><a class="skip" href="#main">Zum Inhalt</a><header class="site-header"><div class="wrap nav"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">b</span><span>bertel2020<small>Home Assistant Projects</small></span></a><nav class="navlinks" aria-label="Navigation"><a class="desktop" href="../index.html#projects">Projekte</a><a class="desktop" href="../index.html#releases">Releases</a><a href="../news.html">News</a><a class="insight-nav" href="../insights.html">Insights</a><a class="desktop" href="https://github.com/bertel2020" target="_blank" rel="noopener">GitHub ↗</a><a class="lang" href="../en/projects/edl21.html" hreflang="en" aria-label="English">EN</a></nav></div></header><main id="main"><section class="detail-top wrap"><div class="breadcrumbs"><a href="../index.html">Projekte</a> / EDL21 / SML</div><div class="detail-grid no-image"><div><div class="project-identity"><img class="project-icon" src="../assets/brands/edl21-icon.png" alt=""><div class="kicker">Integration · EDL21 / SML</div></div><h1>Stromzähler direkt auslesen.</h1><p class="lead">EDL21/SML-Zähler über USB-Lesekopf oder ser2net in Home Assistant einbinden.</p><div class="actions"><a class="btn" href="#installation">Installation ↓</a><a class="btn btn-outline" href="https://github.com/bertel2020/HA-EDL21">GitHub ↗</a><a class="btn btn-outline" href="../news.html?project=edl21">Alle Änderungen</a></div></div></div>
+<link rel="stylesheet" href="../assets/style.css?v=8e5e66e2e194"><script defer src="../assets/site.js?v=231284c220bb"></script></head><body><a class="skip" href="#main">Zum Inhalt</a><header class="site-header"><div class="wrap nav"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">b</span><span>bertel2020<small>Home Assistant Projects</small></span></a><nav class="navlinks" aria-label="Navigation"><a class="desktop" href="../index.html#projects">Projekte</a><a class="desktop" href="../index.html#releases">Releases</a><a href="../news.html">News</a><a class="insight-nav" href="../insights.html">Insights</a><a class="desktop" href="https://github.com/bertel2020" target="_blank" rel="noopener">GitHub ↗</a><a class="lang" href="../en/projects/edl21.html" hreflang="en" aria-label="English">EN</a></nav></div></header><main id="main"><section class="detail-top wrap"><div class="breadcrumbs"><a href="../index.html">Projekte</a> / EDL21 / SML</div><div class="detail-grid no-image"><div><div class="project-identity"><img class="project-icon" src="../assets/brands/edl21-icon.png" alt=""><div class="kicker">Integration · EDL21 / SML</div></div><h1>Stromzähler direkt auslesen.</h1><p class="lead">EDL21/SML-Zähler über USB-Lesekopf oder ser2net in Home Assistant einbinden.</p><div class="actions"><a class="btn" href="#installation">Installation ↓</a><a class="btn btn-outline" href="https://github.com/bertel2020/HA-EDL21">GitHub ↗</a><a class="btn btn-outline" href="../news.html?project=edl21">Alle Änderungen</a></div></div></div>
 <nav class="project-nav" aria-label="Auf dieser Seite"><a href="#installation">Installation</a><a href="#update-check">Update-Check</a><a href="#troubleshooting">Hilfe bei Problemen</a><a href="#features">Funktionen</a><a href="#github">GitHub</a></nav></section>
 <section class="wrap install-section">
 <div class="panel">
@@ -64,6 +64,18 @@ data-version-field="" data-problem-field="body">
 <li>Prüfe das Protokoll zum Zeitpunkt des Problems und notiere die erste Fehlermeldung.</li>
 <li>Notiere die Schritte, mit denen sich das Problem wiederholen lässt.</li>
 </ol>
+<div class="confirmed-fix" data-symptom="0" data-fix-index="2" hidden>
+<h4>Fehlerbehebung ab v1.4.0</h4>
+<p>Wenn seit Home Assistant 2026.12 alle Zählerwerte fehlen und das Protokoll einen Fehler bei bitstring.Reader meldet, behebt dieses Release den Lesefehler.</p>
+<div class="fix-steps" hidden>
+<h4>Manuelle Schritte bis v1.4.2</h4>
+<ul></ul>
+</div>
+<p>Voraussetzungen für v1.4.2 · Home Assistant ab 2026.12.0</p>
+<div class="fix-links">
+<a href="#update-check">Zum Update-Check</a>
+<a href="https://github.com/bertel2020/HA-EDL21/releases/tag/v1.4.0">Versionshinweise v1.4.0 ↗</a>
+</div></div>
 <div class="report" hidden>
 <p>Problem bleibt bestehen? <span></span></p>
 <a class="btn btn-outline" href="https://github.com/bertel2020/HA-EDL21/issues/new">Problem auf GitHub melden ↗</a>

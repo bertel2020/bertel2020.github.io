@@ -267,7 +267,7 @@ def installation(project, lang):
 </div></section>"""
 
 
-def troubleshooting(project, lang):
+def troubleshooting(project, lang, histories):
     # GitHub issue forms use the field IDs from each repository's bug template.
     forms = {
         'HA-Housekeeper': ('bug_report.yml', 'details', 'what'),
@@ -280,7 +280,7 @@ def troubleshooting(project, lang):
     }
     sections = []
     for repo in project['repos']:
-        component = 'app' if repo == 'HA-Apps' else 'integration'
+        component = 'app' if repo == 'HA-Apps' or project['kind'] == 'app' else 'integration'
         key = component if project['kind'] == 'bundle' else 'version'
         title = name(project, lang)
         if key != 'version':
@@ -289,12 +289,48 @@ def troubleshooting(project, lang):
         url = f'{GH}/{repo}/issues/new'
         if template:
             url += '?template=' + template
-        options, checks = [], []
+        options, checks, fixes = [], [], []
+        history = histories[repo]
+        minimum, architectures = compatibility(project)
+        requirement = t(lang, f'Home Assistant ab {minimum}', f'Home Assistant {minimum} or later') if minimum else ''
+        if project['kind'] == 'bundle' and component == 'integration':
+            requirement = t(lang, 'Für die Dashboard-Karte brauchst du die App ab 1.12.0, für Dashboard-Elemente ab 1.30.0.',
+                            'The dashboard card requires app version 1.12.0 or later, dashboard elements require 1.30.0 or later.')
+        if component == 'app':
+            requirement = ('Home Assistant Supervisor' if project['kind'] == 'bundle' else 'Home Assistant OS')
+            if architectures:
+                requirement += ' · ' + ', '.join(architectures)
+        target = 'update-check' if key == 'version' else 'update-check-' + key
         for index, symptom in enumerate(TROUBLESHOOTING[repo]):
             label, *steps = symptom[lang]
             options.append(f'<option value="{index}">{esc(label)}</option>')
             items = ''.join(f'<li>{esc(step)}</li>' for step in steps)
             checks.append(f'<ol hidden>{items}</ol>')
+            if 'fix' not in symptom or not history:
+                continue
+            tag = symptom['fix']
+            match = next(((i, entry) for i, entry in enumerate(history) if entry[0] == tag), None)
+            if not match:
+                continue
+            fix_index, (_, summary, _, source) = match
+            if 'cause' in symptom:
+                summary = symptom['cause'][lang]
+            requirements = ''
+            if requirement:
+                label = t(lang, 'Voraussetzungen für', 'Requirements for')
+                requirements = f'<p>{label} {esc(history[0][0])} · {esc(requirement)}</p>'
+            fixes.append(f"""<div class="confirmed-fix" data-symptom="{index}" data-fix-index="{fix_index}" hidden>
+<h4>{t(lang, 'Fehlerbehebung ab', 'Fixed in')} {esc(tag)}</h4>
+<p>{esc(summary)}</p>
+<div class="fix-steps" hidden>
+<h4>{t(lang, 'Manuelle Schritte bis', 'Manual steps through')} {esc(history[0][0])}</h4>
+<ul></ul>
+</div>
+{requirements}
+<div class="fix-links">
+<a href="#{target}">{t(lang, 'Zum Update-Check', 'Open update check')}</a>
+<a href="{esc(source)}">{t(lang, 'Versionshinweise', 'Release notes')} {esc(tag)} ↗</a>
+</div></div>""")
         sections.append(f"""<div class="troubleshooting" data-version-key="{key}"
 data-version-field="{version_field}" data-problem-field="{problem_field}">
 <h3>{esc(title)}</h3>
@@ -309,6 +345,7 @@ data-version-field="{version_field}" data-problem-field="{problem_field}">
 <li>{t(lang, 'Prüfe das Protokoll zum Zeitpunkt des Problems und notiere die erste Fehlermeldung.', 'Check the log at the time of the issue and note the first error message.')}</li>
 <li>{t(lang, 'Notiere die Schritte, mit denen sich das Problem wiederholen lässt.', 'Note the steps that reproduce the issue.')}</li>
 </ol>
+{''.join(fixes)}
 <div class="report" hidden>
 <p>{t(lang, 'Problem bleibt bestehen?', 'Still having trouble?')} <span></span></p>
 <a class="btn btn-outline" href="{esc(url)}">{t(lang, 'Problem auf GitHub melden', 'Report an issue on GitHub')} ↗</a>
@@ -321,10 +358,10 @@ data-version-field="{version_field}" data-problem-field="{problem_field}">
 </div></section>"""
 
 
-def update_check(project, lang):
+def update_check(project, lang, histories):
     checks = []
     for repo in project['repos']:
-        history = news.update_history(repo, lang, REPOS)
+        history = histories[repo]
         component = 'App' if repo == 'HA-Apps' or project['kind'] == 'app' else 'Integration'
         heading = f'{name(project, lang)} · {component}' if project['kind'] == 'bundle' else name(project, lang)
         if not history:
@@ -375,6 +412,7 @@ def update_check(project, lang):
 
 
 def details(p,l):
+    histories = {repo: news.update_history(repo, l, REPOS) for repo in p['repos']}
     root='../../' if l=='en' else '../'
     path=folder(l)+f"projects/{p['id']}.html"
     other=folder(t(l,'en','de'))+f"projects/{p['id']}.html"
@@ -409,8 +447,8 @@ def details(p,l):
     body=f'''<section class="detail-top wrap"><div class="breadcrumbs"><a href="../index.html">{t(l,"Projekte","Projects")}</a> / {esc(name(p,l))}</div><div class="detail-grid {"" if src else "no-image"}"><div><div class="project-identity">{project_mark(p, root, detail=True)}<div class="kicker">{esc(kind(p,l))} · {esc(name(p,l))}</div></div><h1>{esc(p[l]['headline'])}</h1><p class="lead">{esc(p[l]['description'])}</p><div class="actions"><a class="btn" href="#installation">Installation ↓</a><a class="btn btn-outline" href="{esc(primary)}">GitHub ↗</a><a class="btn btn-outline" href="../news.html?project={esc(p['id'])}">{t(l,"Alle Änderungen","All changes")}</a></div></div>{preview}</div>
 <nav class="project-nav" aria-label="{t(l,"Auf dieser Seite","On this page")}">{jumps}</nav></section>
 {installation(p,l)}
-{update_check(p,l)}
-{troubleshooting(p,l)}
+{update_check(p,l,histories)}
+{troubleshooting(p,l,histories)}
 {demo_panel}
 <section class="wrap detail-body"><article class="panel"><h2 id="features">{t(l,"Funktionen","Features")}</h2><ul>{fts}</ul></article><aside class="panel"><h2 id="github">GitHub</h2>{rows}<p class="note">{t(l,"Downloadzahlen zählen Release-Dateien, nicht eindeutige Installationen.","Download counts refer to release assets, not unique installations.")}</p><p><a class="button-link" href="{GH}/{repo}/issues">{t(l,"Feedback und Fehlermeldungen","Feedback and issues")} ↗</a></p></aside></section>
 {('<section class="wrap section"><div class="section-title"><h2 id="media">'+t(l,"Videos & Berichte","Videos & coverage")+'</h2></div><div class="media-grid">'+med+'</div></section>') if med else ''}

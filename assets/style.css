@@ -578,3 +578,14 @@ main{overflow-wrap:break-word}
 .troubleshooting .report span { display: block; margin-top: 4px; }
 .troubleshooting .btn { color: var(--teal); min-height: 44px; }
 .troubleshooting .note { margin-bottom: 0; }
+.confirmed-fix {
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: 10px;
+  background: #edf6f3;
+  overflow-wrap: anywhere;
+}
+.confirmed-fix h4, .confirmed-fix p { margin: 0 0 10px; }
+.confirmed-fix ul { padding-left: 20px; font-size: 14px; }
+.fix-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.fix-links a, .troubleshooting .report span a { color: var(--teal); font-weight: 620; }

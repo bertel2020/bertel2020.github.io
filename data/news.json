@@ -53,11 +53,11 @@
     "component": "app",
     "de": [
       "Zeitarchiv App 1.70.0",
-      "Mittelwerte werden nach Dauer gewichtet. Die App berechnet ältere Mittelwerte und Zählerzusammenfassungen im Hintergrund neu."
+      "Mittelwerte werden nach Dauer gewichtet. Die App berechnet ältere Mittelwerte und Zählerzusammenfassungen im Hintergrund neu. Ein vor Mitternacht eingeschalteter Regensensor zählt ab Tagesbeginn wieder korrekt."
     ],
     "en": [
       "Zeitarchiv App 1.70.0",
-      "Averages are weighted by duration. The app recalculates past averages and meter summaries in the background."
+      "Averages are weighted by duration. The app recalculates past averages and meter summaries in the background. A rain sensor still on at midnight now counts rain minutes from the start of the day."
     ],
     "update": {
       "de": "Aktualisiere auch die Zeitarchiv-Integration, damit Ausfallzeiten bei der Mittelwertbildung unberücksichtigt bleiben.",

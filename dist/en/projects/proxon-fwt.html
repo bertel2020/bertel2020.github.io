@@ -6,7 +6,7 @@
 <meta property="og:locale" content="en_GB"><meta property="og:site_name" content="Roberto Martins · Home Assistant"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Proxon FWT | Roberto Martins", "description": "Integrate Proxon FWT 1.0 with a Modbus bridge, managing ventilation, filters and climate functions in Home Assistant.", "url": "https://bertel2020.github.io/en/projects/proxon-fwt.html", "inLanguage": "en", "author": {"@type": "Person", "name": "Roberto Martins", "url": "https://github.com/bertel2020"}, "mainEntity": {"@type": "SoftwareSourceCode", "name": "Proxon FWT", "codeRepository": ["https://github.com/bertel2020/HA-Proxon_FWT"]}}</script>
 <link rel="icon" href="../../favicon.ico" sizes="any">
-<link rel="stylesheet" href="../../assets/style.css?v=cb74e6051620"><script defer src="../../assets/site.js?v=4a79eec57f8d"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="wrap nav"><a class="brand" href="../../en/index.html"><span class="brand-mark" aria-hidden="true">b</span><span>bertel2020<small>Home Assistant Projects</small></span></a><nav class="navlinks" aria-label="Navigation"><a class="desktop" href="../../en/index.html#projects">Projects</a><a class="desktop" href="../../en/index.html#releases">Releases</a><a href="../../en/news.html">News</a><a class="insight-nav" href="../../en/insights.html">Insights</a><a class="desktop" href="https://github.com/bertel2020" target="_blank" rel="noopener">GitHub ↗</a><a class="lang" href="../../projects/proxon-fwt.html" hreflang="de" aria-label="Deutsch">DE</a></nav></div></header><main id="main"><section class="detail-top wrap"><div class="breadcrumbs"><a href="../index.html">Projects</a> / Proxon FWT</div><div class="detail-grid "><div><div class="project-identity"><img class="project-icon" src="../../assets/brands/proxon-fwt-icon.png" alt=""><div class="kicker">Integration · Proxon FWT</div></div><h1>Local ventilation and climate control.</h1><p class="lead">Integrate Proxon FWT 1.0 with a Modbus bridge, managing ventilation, filters and climate functions in Home Assistant.</p><div class="actions"><a class="btn" href="#installation">Installation ↓</a><a class="btn btn-outline" href="https://github.com/bertel2020/HA-Proxon_FWT">GitHub ↗</a><a class="btn btn-outline" href="../news.html?project=proxon-fwt">All changes</a></div></div><img class="preview" src="../../assets/images/proxon-fwt-en.png" alt="Proxon FWT – Original screenshot"></div>
+<link rel="stylesheet" href="../../assets/style.css?v=8e5e66e2e194"><script defer src="../../assets/site.js?v=231284c220bb"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="wrap nav"><a class="brand" href="../../en/index.html"><span class="brand-mark" aria-hidden="true">b</span><span>bertel2020<small>Home Assistant Projects</small></span></a><nav class="navlinks" aria-label="Navigation"><a class="desktop" href="../../en/index.html#projects">Projects</a><a class="desktop" href="../../en/index.html#releases">Releases</a><a href="../../en/news.html">News</a><a class="insight-nav" href="../../en/insights.html">Insights</a><a class="desktop" href="https://github.com/bertel2020" target="_blank" rel="noopener">GitHub ↗</a><a class="lang" href="../../projects/proxon-fwt.html" hreflang="de" aria-label="Deutsch">DE</a></nav></div></header><main id="main"><section class="detail-top wrap"><div class="breadcrumbs"><a href="../index.html">Projects</a> / Proxon FWT</div><div class="detail-grid "><div><div class="project-identity"><img class="project-icon" src="../../assets/brands/proxon-fwt-icon.png" alt=""><div class="kicker">Integration · Proxon FWT</div></div><h1>Local ventilation and climate control.</h1><p class="lead">Integrate Proxon FWT 1.0 with a Modbus bridge, managing ventilation, filters and climate functions in Home Assistant.</p><div class="actions"><a class="btn" href="#installation">Installation ↓</a><a class="btn btn-outline" href="https://github.com/bertel2020/HA-Proxon_FWT">GitHub ↗</a><a class="btn btn-outline" href="../news.html?project=proxon-fwt">All changes</a></div></div><img class="preview" src="../../assets/images/proxon-fwt-en.png" alt="Proxon FWT – Original screenshot"></div>
 <nav class="project-nav" aria-label="On this page"><a href="#installation">Installation</a><a href="#update-check">Update check</a><a href="#troubleshooting">Troubleshooting</a><a href="#features">Features</a><a href="#github">GitHub</a></nav></section>
 <section class="wrap install-section">
 <div class="panel">
@@ -56,14 +56,26 @@ data-version-field="" data-problem-field="body">
 <label>Symptom
 <select autocomplete="off">
 <option value="">Select a symptom</option>
-<option value="0">Modbus connection fails</option><option value="1">Readings stop updating</option>
+<option value="0">Water heater entity missing on Home Assistant 2026.9 or 2026.10</option><option value="1">Modbus connection fails</option><option value="2">Readings stop updating</option>
 <option value="other">Other issue</option>
 </select></label>
-<ol hidden><li>Check that the FWT 1.0 Modbus module is connected and that the configured connection matches TCP or RTU.</li><li>For TCP, compare the host and port with the gateway. For RTU, compare the device path and baud rate.</li></ol><ol hidden><li>Compare the Modbus device address with the module settings.</li><li>Check the log for timeouts and whether another client is using the same serial port.</li></ol>
+<ol hidden><li>Check that your system has a hot water heat pump and look for an AttributeError in the log.</li></ol><ol hidden><li>Check that the FWT 1.0 Modbus module is connected and that the configured connection matches TCP or RTU.</li><li>For TCP, compare the host and port with the gateway. For RTU, compare the device path and baud rate.</li></ol><ol hidden><li>Compare the Modbus device address with the module settings.</li><li>Check the log for timeouts and whether another client is using the same serial port.</li></ol>
 <ol hidden>
 <li>Check the log at the time of the issue and note the first error message.</li>
 <li>Note the steps that reproduce the issue.</li>
 </ol>
+<div class="confirmed-fix" data-symptom="0" data-fix-index="4" hidden>
+<h4>Fixed in v2.6.4</h4>
+<p>The hot water heat pump entity is created again on Home Assistant 2026.9 and 2026.10.</p>
+<div class="fix-steps" hidden>
+<h4>Manual steps through v2.7.0</h4>
+<ul></ul>
+</div>
+<p>Requirements for v2.7.0 · Home Assistant 2026.9.0 or later</p>
+<div class="fix-links">
+<a href="#update-check">Open update check</a>
+<a href="https://github.com/bertel2020/HA-Proxon_FWT/releases/tag/v2.6.4">Release notes v2.6.4 ↗</a>
+</div></div>
 <div class="report" hidden>
 <p>Still having trouble? <span></span></p>
 <a class="btn btn-outline" href="https://github.com/bertel2020/HA-Proxon_FWT/issues/new">Report an issue on GitHub ↗</a>

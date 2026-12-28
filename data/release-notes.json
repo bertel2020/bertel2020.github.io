@@ -1,5 +1,9 @@
 {
   "HA-Zeitarchiv": {
+    "v1.2.1": {
+      "de": "Thermostate werden auch bei Auswahl über Label, Gerät oder Bereich archiviert.",
+      "en": "Thermostats are archived when selected by label, device or area."
+    },
     "v1.14.0": {
       "de": "Ein Doppelklick auf die Legende zeigt nur die gewählte Kurve. Auf dem Handy genügt langes Drücken. MWh-Zähler übertragen neue Werte mit einer Genauigkeit von 1 Wh.",
       "en": "Double-click a legend entry to isolate one series, or press and hold on a phone. MWh meters now send new readings with 1 Wh precision."
@@ -31,6 +35,10 @@
     }
   },
   "HA-Device-Proxy": {
+    "v1.6.2": {
+      "de": "Beim Neustart einer Modbus-Verbindung erhalten offene Anfragen eine Antwort. Der Bus-Scan bleibt dabei nicht mehr hängen.",
+      "en": "Pending Modbus requests receive a reply when a connection restarts, preventing the bus scan from hanging."
+    },
     "v1.22.0": {
       "de": "Netzwerkgeräte lassen sich auf eine Verbindung begrenzen. Eine Vorlage erleichtert die Einrichtung von Zigbee-Koordinatoren. Die Modbus-Diagnose zeigt die letzte unbeantwortete Anfrage.",
       "en": "Limit network devices to one connection, set up Zigbee coordinators from a template and inspect the last unanswered Modbus request."
@@ -67,8 +75,8 @@
   },
   "HA-Housekeeper": {
     "v2.6.0": {
-      "de": "Housekeeper erkennt fehlende Entitäten in Integrationseinstellungen, defekte Dashboard-Karten und fehlende YAML-Dateien. Nach einem Neustart während einer Reparatur lassen sich bereits ausgeführte Schritte rückgängig machen.",
-      "en": "Housekeeper detects missing entities in integration settings, broken dashboard cards and missing YAML files. If Home Assistant restarts during a repair, you can undo completed steps."
+      "de": "Housekeeper erkennt fehlende Entitäten in Integrationseinstellungen, defekte Dashboard-Karten und fehlende YAML-Dateien. Nach einem Neustart während einer Reparatur lassen sich bereits ausgeführte Schritte rückgängig machen. Die Statistikprüfung meldet beim Kopieren keinen Fehler mehr, wenn die Datenbank noch schreibt.",
+      "en": "Housekeeper detects missing entities in integration settings, broken dashboard cards and missing YAML files. If Home Assistant restarts during a repair, you can undo completed steps. The statistics check now waits for pending database writes when copying."
     },
     "v2.5.0": {
       "de": "Die Befundsensoren zählen Ursachen und Folgefehler gemeinsam. Kritische Ereignisse melden nur noch Befunde mit sofortigem Handlungsbedarf.",
@@ -85,6 +93,10 @@
     }
   },
   "HA-Enocean-Eltako": {
+    "v1.16.0": {
+      "de": "Nach einem ungewöhnlich hohen Zählerstand übernimmt die Integration den Wert auch dann, wenn das nächste Telegramm einen etwas höheren Stand meldet.",
+      "en": "After an unusually high meter reading, the integration accepts it when the next telegram reports a slightly higher value."
+    },
     "v1.20.0": {
       "de": "Das experimentelle Einlernen über den Bus schreibt Sender direkt über FAM14 in unterstützte Aktoren. Die Funktion ist an realer Hardware noch ungetestet.",
       "en": "Experimental bus teach-in writes sender entries to supported actuators via FAM14. It has not yet been tested on physical hardware.",
@@ -122,8 +134,8 @@
   },
   "HA-bwt_aqa_perla": {
     "v1.5.0": {
-      "de": "„Regeneration aktiv“ meldet nur noch die Schritte 1 bis 10. Der Zähler seit dem letzten Service berücksichtigt Rücksetzungen in der Langzeitstatistik.",
-      "en": "The regeneration sensor now covers steps 1–10 only. Long-term statistics for the service counter now account for resets.",
+      "de": "„Regeneration aktiv“ meldet nur noch die Schritte 1 bis 10. Der Zähler seit dem letzten Service berücksichtigt Rücksetzungen in der Langzeitstatistik. Gültige Antworten bleiben auch nach einem Störbyte oder fremden Telegramm erhalten.",
+      "en": "The regeneration sensor now covers steps 1–10 only. Long-term statistics for the service counter now account for resets. Valid responses survive stray bytes or foreign telegrams.",
       "update": {"de": "Falls Home Assistant einen Statistikfehler meldet, korrigiere den Zähler unter „Reparaturen“.", "en": "If Home Assistant reports a statistics issue, correct the counter under Repairs."}
     }
   },
@@ -135,8 +147,8 @@
   },
   "HA-audi_connect": {
     "v1.2.0": {
-      "de": "Neue Ladeprofile erscheinen beim nächsten Abruf. Die Integration prüft täglich, ob sich die Fahrzeugliste geändert hat.",
-      "en": "New charging profiles appear on the next refresh. The integration checks the vehicle list for changes daily.",
+      "de": "Neue Ladeprofile erscheinen beim nächsten Abruf. Die Integration prüft täglich, ob sich die Fahrzeugliste geändert hat. Die erneute Anmeldung funktioniert auch dann, wenn Audi nur eine Kennung statt der E-Mail-Adresse liefert.",
+      "en": "New charging profiles appear on the next refresh. The integration checks the vehicle list for changes daily. Reauthentication now works when Audi returns only an account ID instead of an email address.",
       "update": {
         "de": "Aktualisiere Home Assistant vorab auf mindestens 2025.11.0. Prüfe Automationen, die das entfallene Attribut position_age_minutes verwenden.",
         "en": "Upgrade Home Assistant to at least 2025.11.0 first. Check automations that use the removed position_age_minutes attribute."
