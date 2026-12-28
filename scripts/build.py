@@ -126,7 +126,7 @@ def card(p,l,root,featured=False):
             for entry in entries
         )
         matches += '<div class="compatibility-result" hidden></div>'
-    return f'''<article class="card" {attributes}>{cover}<div class="card-body">{mark}<div class="kicker">{esc(kind(p,l))}</div><h3><a href="{detail}">{esc(name(p,l))}</a></h3><p>{esc(p[l]['description'])}</p>{matches}<div class="card-footer"><span class="meta">{esc(meta(p,l))}</span><a href="{detail}">{t(l,"Projekt ansehen","View project")} →</a></div></div></article>'''
+    return f'''<article class="card" {attributes}>{cover}<div class="card-body">{mark}<div class="kicker">{esc(kind(p,l))}</div><h3><a href="{detail}">{esc(name(p,l))}</a></h3><p>{esc(p[l]['description'])}</p>{matches}<div class="card-footer"><span class="meta">{esc(meta(p,l))}</span><span class="card-action">{t(l,"Projekt ansehen","View project")} →</span></div></div></article>'''
 def media(p,l,root):
     cards = []
     for item in p.get('media', []):
