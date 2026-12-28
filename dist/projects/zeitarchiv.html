@@ -6,7 +6,7 @@
 <meta property="og:locale" content="de_DE"><meta property="og:site_name" content="Roberto Martins · Home Assistant"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Zeitarchiv | Roberto Martins", "description": "Langzeitarchiv, Energie- und Wetterauswertungen sowie individuelle Zeitvergleiche – direkt in Home Assistant, ohne separaten InfluxDB/Grafana-Stack.", "url": "https://bertel2020.github.io/projects/zeitarchiv.html", "inLanguage": "de", "author": {"@type": "Person", "name": "Roberto Martins", "url": "https://github.com/bertel2020"}, "mainEntity": {"@type": "SoftwareSourceCode", "name": "Zeitarchiv", "codeRepository": ["https://github.com/bertel2020/HA-Apps", "https://github.com/bertel2020/HA-Zeitarchiv"]}}</script>
 <link rel="icon" href="../favicon.ico" sizes="any">
-<link rel="stylesheet" href="../assets/style.css?v=9cb3cb2848d5"><script defer src="../assets/site.js?v=68f3dd96092c"></script></head><body><a class="skip" href="#main">Zum Inhalt</a><header class="site-header"><div class="wrap nav"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">b</span><span>bertel2020<small>Home Assistant Projects</small></span></a><nav class="navlinks" aria-label="Navigation"><a class="desktop" href="../index.html#projects">Projekte</a><a class="desktop" href="../index.html#releases">Releases</a><a href="../news.html">News</a><a class="insight-nav" href="../insights.html">Insights</a><a class="desktop" href="https://github.com/bertel2020" target="_blank" rel="noopener">GitHub ↗</a><a class="lang" href="../en/projects/zeitarchiv.html" hreflang="en" aria-label="English">EN</a></nav></div></header><main id="main"><section class="detail-top wrap"><div class="breadcrumbs"><a href="../index.html">Projekte</a> / Zeitarchiv</div><div class="detail-grid "><div><div class="project-identity"><img class="project-icon" src="../assets/brands/zeitarchiv-icon.png" alt=""><div class="kicker">App + Integration · Zeitarchiv</div></div><h1>Deine Daten. Über Jahre.</h1><p class="lead">Langzeitarchiv, Energie- und Wetterauswertungen sowie individuelle Zeitvergleiche – direkt in Home Assistant, ohne separaten InfluxDB/Grafana-Stack.</p><div class="actions"><a class="btn" href="#installation">Installation ↓</a><a class="btn btn-outline" href="https://github.com/bertel2020/HA-Apps/tree/main/zeitarchiv">GitHub ↗</a><a class="btn btn-outline" href="../news.html?project=zeitarchiv">Alle Änderungen</a></div></div><img class="preview" src="../assets/images/zeitarchiv-de.png" alt="Zeitarchiv – Original-Screenshot"></div>
+<link rel="stylesheet" href="../assets/style.css?v=d2eb4a27b5fa"><script defer src="../assets/site.js?v=0412e929a816"></script></head><body><a class="skip" href="#main">Zum Inhalt</a><header class="site-header"><div class="wrap nav"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">b</span><span>bertel2020<small>Home Assistant Projects</small></span></a><nav class="navlinks" aria-label="Navigation"><a class="desktop" href="../index.html#projects">Projekte</a><a class="desktop" href="../index.html#releases">Releases</a><a href="../news.html">News</a><a class="insight-nav" href="../insights.html">Insights</a><a class="desktop" href="https://github.com/bertel2020" target="_blank" rel="noopener">GitHub ↗</a><a class="lang" href="../en/projects/zeitarchiv.html" hreflang="en" aria-label="English">EN</a></nav></div></header><main id="main"><section class="detail-top wrap"><div class="breadcrumbs"><a href="../index.html">Projekte</a> / Zeitarchiv</div><div class="detail-grid "><div><div class="project-identity"><img class="project-icon" src="../assets/brands/zeitarchiv-icon.png" alt=""><div class="kicker">App + Integration · Zeitarchiv</div></div><h1>Deine Daten. Über Jahre.</h1><p class="lead">Langzeitarchiv, Energie- und Wetterauswertungen sowie individuelle Zeitvergleiche – direkt in Home Assistant, ohne separaten InfluxDB/Grafana-Stack.</p><div class="actions"><a class="btn" href="#installation">Installation ↓</a><a class="btn btn-outline" href="https://github.com/bertel2020/HA-Apps/tree/main/zeitarchiv">GitHub ↗</a><a class="btn btn-outline" href="../news.html?project=zeitarchiv">Alle Änderungen</a></div></div><img class="preview" src="../assets/images/zeitarchiv-de.png" alt="Zeitarchiv – Original-Screenshot"></div>
 <nav class="project-nav" aria-label="Auf dieser Seite"><a href="#installation">Installation</a><a href="#update-check">Update-Check</a><a href="#troubleshooting">Hilfe bei Problemen</a><a href="#screenshots">App-Ansichten</a><a href="#features">Funktionen</a><a href="#github">GitHub</a><a href="#media">Videos &amp; Berichte</a></nav></section>
 <section class="wrap install-section">
 <div class="panel">
@@ -133,68 +133,156 @@ data-version-field="" data-problem-field="body">
 </div></section>
 <section class="wrap section screenshot-demo">
 <h2 id="screenshots">Zeitarchiv in der App</h2>
-<div class="screenshot-grid"><figure class="panel">
+<nav class="screenshot-overview" aria-labelledby="screenshots"><a href="#screenshots-overview">
+<img src="../assets/thumbnails/zeitarchiv-overview-de.jpg" alt="" loading="lazy">
+<span>Übersicht</span></a><a href="#screenshots-entities">
+<img src="../assets/thumbnails/zeitarchiv-entities-de.jpg" alt="" loading="lazy">
+<span>Entitäten</span></a><a href="#screenshots-charts">
+<img src="../assets/thumbnails/zeitarchiv-charts-de.jpg" alt="" loading="lazy">
+<span>Charts</span></a><a href="#screenshots-tables">
+<img src="../assets/thumbnails/zeitarchiv-tables-de.jpg" alt="" loading="lazy">
+<span>Tabellen</span></a><a href="#screenshots-dashboards">
+<img src="../assets/thumbnails/zeitarchiv-dashboards-de.jpg" alt="" loading="lazy">
+<span>Dashboards</span></a><a href="#screenshots-housekeeping">
+<img src="../assets/thumbnails/zeitarchiv-housekeeping-de.jpg" alt="" loading="lazy">
+<span>Housekeeping und Datenqualität</span></a><a href="#screenshots-statistics">
+<img src="../assets/thumbnails/zeitarchiv-statistics-de.jpg" alt="" loading="lazy">
+<span>Archivstatistik</span></a><a href="#screenshots-energy">
+<img src="../assets/thumbnails/zeitarchiv-energy-de.jpg" alt="" loading="lazy">
+<span>Energie über längere Zeiträume</span></a><a href="#screenshots-compare">
+<img src="../assets/thumbnails/zeitarchiv-compare-de.jpg" alt="" loading="lazy">
+<span>Zeiträume vergleichen</span></a><a href="#screenshots-weather">
+<img src="../assets/thumbnails/zeitarchiv-weather-de.jpg" alt="" loading="lazy">
+<span>Wetterdashboard</span></a></nav>
+<div class="screenshot-grid"><figure class="panel" id="screenshots-overview">
+<a class="screenshot-open" href="../assets/images/zeitarchiv-overview-de.png" aria-label="Vergrößern · Übersicht">
 <img src="../assets/images/zeitarchiv-overview-de.png" alt="Übersicht" width="2880" height="1800" loading="lazy">
+</a>
 <figcaption>
 <h3>Übersicht</h3>
 <p>Die Startseite zeigt aktuelle Messwerte, den Tagesverlauf der Außentemperatur und den Verbrauch einzelner Geräte.</p>
+<div class="screenshot-actions">
+<a class="screenshot-open" href="../assets/images/zeitarchiv-overview-de.png">Vergrößern ⤢</a>
+<a href="#screenshots">Zur Übersicht ↑</a>
+</div>
 </figcaption>
-</figure><figure class="panel">
+</figure><figure class="panel" id="screenshots-entities">
+<a class="screenshot-open" href="../assets/images/zeitarchiv-entities-de.png" aria-label="Vergrößern · Entitäten">
 <img src="../assets/images/zeitarchiv-entities-de.png" alt="Entitäten" width="2880" height="1800" loading="lazy">
+</a>
 <figcaption>
 <h3>Entitäten</h3>
 <p>Suche nach einer Entität und prüfe, seit wann Zeitarchiv ihre Werte speichert und wie viele Einträge vorliegen.</p>
+<div class="screenshot-actions">
+<a class="screenshot-open" href="../assets/images/zeitarchiv-entities-de.png">Vergrößern ⤢</a>
+<a href="#screenshots">Zur Übersicht ↑</a>
+</div>
 </figcaption>
-</figure><figure class="panel">
+</figure><figure class="panel" id="screenshots-charts">
+<a class="screenshot-open" href="../assets/images/zeitarchiv-charts-de.png" aria-label="Vergrößern · Charts">
 <img src="../assets/images/zeitarchiv-charts-de.png" alt="Charts" width="2880" height="1800" loading="lazy">
+</a>
 <figcaption>
 <h3>Charts</h3>
 <p>Die Chartübersicht bündelt gespeicherte Diagramme, etwa für Strombezug, Einspeisung und Wasserverbrauch.</p>
+<div class="screenshot-actions">
+<a class="screenshot-open" href="../assets/images/zeitarchiv-charts-de.png">Vergrößern ⤢</a>
+<a href="#screenshots">Zur Übersicht ↑</a>
+</div>
 </figcaption>
-</figure><figure class="panel">
+</figure><figure class="panel" id="screenshots-tables">
+<a class="screenshot-open" href="../assets/images/zeitarchiv-tables-de.png" aria-label="Vergrößern · Tabellen">
 <img src="../assets/images/zeitarchiv-tables-de.png" alt="Tabellen" width="2880" height="1800" loading="lazy">
+</a>
 <figcaption>
 <h3>Tabellen</h3>
 <p>Die Energievergleichstabelle stellt Erzeugung, Verbrauch und Netzbezug für Tage, Wochen und Monate gegenüber.</p>
+<div class="screenshot-actions">
+<a class="screenshot-open" href="../assets/images/zeitarchiv-tables-de.png">Vergrößern ⤢</a>
+<a href="#screenshots">Zur Übersicht ↑</a>
+</div>
 </figcaption>
-</figure><figure class="panel">
+</figure><figure class="panel" id="screenshots-dashboards">
+<a class="screenshot-open" href="../assets/images/zeitarchiv-dashboards-de.png" aria-label="Vergrößern · Dashboards">
 <img src="../assets/images/zeitarchiv-dashboards-de.png" alt="Dashboards" width="2880" height="1800" loading="lazy">
+</a>
 <figcaption>
 <h3>Dashboards</h3>
 <p>Ordne eigene Charts und Tabellen auf Dashboards an, etwa für das Wohnzimmer oder die Energieversorgung.</p>
+<div class="screenshot-actions">
+<a class="screenshot-open" href="../assets/images/zeitarchiv-dashboards-de.png">Vergrößern ⤢</a>
+<a href="#screenshots">Zur Übersicht ↑</a>
+</div>
 </figcaption>
-</figure><figure class="panel">
+</figure><figure class="panel" id="screenshots-housekeeping">
+<a class="screenshot-open" href="../assets/images/zeitarchiv-housekeeping-de.png" aria-label="Vergrößern · Housekeeping und Datenqualität">
 <img src="../assets/images/zeitarchiv-housekeeping-de.png" alt="Housekeeping und Datenqualität" width="2880" height="1800" loading="lazy">
+</a>
 <figcaption>
 <h3>Housekeeping und Datenqualität</h3>
 <p>Prüfe, bei welchen Entitäten doppelte Werte, Ausreißer oder Lücken im Verlauf auftreten.</p>
+<div class="screenshot-actions">
+<a class="screenshot-open" href="../assets/images/zeitarchiv-housekeeping-de.png">Vergrößern ⤢</a>
+<a href="#screenshots">Zur Übersicht ↑</a>
+</div>
 </figcaption>
-</figure><figure class="panel">
+</figure><figure class="panel" id="screenshots-statistics">
+<a class="screenshot-open" href="../assets/images/zeitarchiv-statistics-de.png" aria-label="Vergrößern · Archivstatistik">
 <img src="../assets/images/zeitarchiv-statistics-de.png" alt="Archivstatistik" width="2880" height="1800" loading="lazy">
+</a>
 <figcaption>
 <h3>Archivstatistik</h3>
 <p>Die Statistik zeigt, wie die Zahl der gespeicherten Werte wächst und wie viel Speicherplatz das Archiv belegt.</p>
+<div class="screenshot-actions">
+<a class="screenshot-open" href="../assets/images/zeitarchiv-statistics-de.png">Vergrößern ⤢</a>
+<a href="#screenshots">Zur Übersicht ↑</a>
+</div>
 </figcaption>
-</figure><figure class="panel">
+</figure><figure class="panel" id="screenshots-energy">
+<a class="screenshot-open" href="../assets/images/zeitarchiv-energy-de.png" aria-label="Vergrößern · Energie über längere Zeiträume">
 <img src="../assets/images/zeitarchiv-energy-de.png" alt="Energie über längere Zeiträume" width="2880" height="1800" loading="lazy">
+</a>
 <figcaption>
 <h3>Energie über längere Zeiträume</h3>
 <p>Die Langzeitansicht zeigt, wie sich Erzeugung und Verbrauch über mehrere Zeiträume entwickeln.</p>
+<div class="screenshot-actions">
+<a class="screenshot-open" href="../assets/images/zeitarchiv-energy-de.png">Vergrößern ⤢</a>
+<a href="#screenshots">Zur Übersicht ↑</a>
+</div>
 </figcaption>
-</figure><figure class="panel">
+</figure><figure class="panel" id="screenshots-compare">
+<a class="screenshot-open" href="../assets/images/zeitarchiv-compare-de.png" aria-label="Vergrößern · Zeiträume vergleichen">
 <img src="../assets/images/zeitarchiv-compare-de.png" alt="Zeiträume vergleichen" width="2880" height="1800" loading="lazy">
+</a>
 <figcaption>
 <h3>Zeiträume vergleichen</h3>
 <p>Die Linien zeigen den Monatsverlauf einzelner Jahre. So erkennst du, in welchen Monaten die Werte vom Vorjahr abweichen.</p>
+<div class="screenshot-actions">
+<a class="screenshot-open" href="../assets/images/zeitarchiv-compare-de.png">Vergrößern ⤢</a>
+<a href="#screenshots">Zur Übersicht ↑</a>
+</div>
 </figcaption>
-</figure><figure class="panel">
+</figure><figure class="panel" id="screenshots-weather">
+<a class="screenshot-open" href="../assets/images/zeitarchiv-weather-de.png" aria-label="Vergrößern · Wetterdashboard">
 <img src="../assets/images/zeitarchiv-weather-de.png" alt="Wetterdashboard" width="2880" height="1800" loading="lazy">
+</a>
 <figcaption>
 <h3>Wetterdashboard</h3>
 <p>Das Dashboard zeigt die Wetterdaten deiner Station auf einen Blick.</p>
+<div class="screenshot-actions">
+<a class="screenshot-open" href="../assets/images/zeitarchiv-weather-de.png">Vergrößern ⤢</a>
+<a href="#screenshots">Zur Übersicht ↑</a>
+</div>
 </figcaption>
 </figure></div>
-</section>
+</section><dialog class="screenshot-viewer" aria-labelledby="viewer-title">
+<div class="viewer-toolbar">
+<h2 id="viewer-title"></h2>
+<button type="button" class="btn btn-outline viewer-size">Anpassen</button>
+<button type="button" class="btn viewer-close" autofocus>Schließen</button>
+</div>
+<div class="viewer-image" tabindex="0" role="region" aria-labelledby="viewer-title"><img alt=""></div>
+</dialog>
 <section class="wrap detail-body"><article class="panel"><h2 id="features">Funktionen</h2><ul><li>Kompaktes Zeitreihenarchiv mit Parquet</li><li>Energie- und Wetterberichte, Charts, Tabellen und Dashboards</li><li>CSV-Export und Datenpflege</li><li>Integration erfasst ausgewählte Entitäten und liefert die Daten an die App</li></ul></article><aside class="panel"><h2 id="github">GitHub</h2><div class="repo-row"><a href="https://github.com/bertel2020/HA-Apps">HA-Apps ↗</a><div class="info"><a href="https://github.com/bertel2020/HA-Apps/tree/main/zeitarchiv#readme">README ↗</a><span>63 ★</span><span>1.71.0</span></div></div><div class="repo-row"><a href="https://github.com/bertel2020/HA-Zeitarchiv">HA-Zeitarchiv ↗</a><div class="info"><a href="https://github.com/bertel2020/HA-Zeitarchiv#readme">README ↗</a><span>88 ★</span><span>v1.14.0</span><span>657 Release-Downloads</span><a href="https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.14.0">Release ansehen ↗</a></div></div><p class="note">Downloadzahlen zählen Release-Dateien, nicht eindeutige Installationen.</p><p><a class="button-link" href="https://github.com/bertel2020/HA-Apps/issues">Feedback und Fehlermeldungen ↗</a></p></aside></section>
 <section class="wrap section"><div class="section-title"><h2 id="media">Videos & Berichte</h2></div><div class="media-grid"><article class="media">
 <a href="https://www.youtube.com/watch?v=_zp80wayg1Q"><img class="video-preview" src="../assets/videos/_zp80wayg1Q.jpg" width="1280" height="720" alt="" loading="lazy"><small>T-Flow Smart Home · Zeitarchiv</small>

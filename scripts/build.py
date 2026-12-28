@@ -166,23 +166,53 @@ def home(l):
 
 
 def screenshot_demo(project, lang, root, demo):
-    figures = []
-    for view in demo['views']:
-        path = f"images/{project['id']}-{view['image']}-{lang}.png"
+    figures, links = [], []
+    section = demo['id']
+    for number, view in enumerate(demo['views'], 1):
+        image_id = f"{project['id']}-{view['image']}-{lang}"
+        path = f"images/{image_id}.png"
+        target = f"{section}-{view['image']}"
+        title = esc(view['title'])
+        if section == 'repair':
+            title = f"{t(lang, 'Schritt', 'Step')} {number} · {title}"
+        thumb = f'thumbnails/{image_id}.jpg'
+        if not (ROOT / 'assets' / thumb).is_file():
+            thumb = path
+        links.append(f"""<a href="#{target}">
+<img src="{root}assets/{thumb}" alt="" loading="lazy">
+<span>{title}</span></a>""")
         with (ROOT / 'assets' / path).open('rb') as image_file:
             image_file.seek(16)
             width, height = struct.unpack('>II', image_file.read(8))
-        figures.append(f"""<figure class="panel">
-<img src="{root}assets/{esc(path)}" alt="{esc(view['title'])}" width="{width}" height="{height}" loading="lazy">
+        figures.append(f"""<figure class="panel" id="{target}">
+<a class="screenshot-open" href="{root}assets/{path}" aria-label="{t(lang, 'Vergrößern', 'Enlarge')} · {title}">
+<img src="{root}assets/{path}" alt="{title}" width="{width}" height="{height}" loading="lazy">
+</a>
 <figcaption>
-<h3>{esc(view['title'])}</h3>
+<h3>{title}</h3>
 <p>{esc(view['text'])}</p>
+<div class="screenshot-actions">
+<a class="screenshot-open" href="{root}assets/{path}">{t(lang, 'Vergrößern', 'Enlarge')} ⤢</a>
+<a href="#{section}">{t(lang, 'Zur Übersicht', 'Back to overview')} ↑</a>
+</div>
 </figcaption>
 </figure>""")
     return f"""<section class="wrap section screenshot-demo">
-<h2 id="{esc(demo['id'])}">{esc(demo['title'])}</h2>
+<h2 id="{section}">{esc(demo['title'])}</h2>
+<nav class="screenshot-overview" aria-labelledby="{section}">{''.join(links)}</nav>
 <div class="screenshot-grid">{''.join(figures)}</div>
 </section>"""
+
+
+def screenshot_viewer(lang):
+    return f"""<dialog class="screenshot-viewer" aria-labelledby="viewer-title">
+<div class="viewer-toolbar">
+<h2 id="viewer-title"></h2>
+<button type="button" class="btn btn-outline viewer-size">{t(lang, 'Anpassen', 'Fit to screen')}</button>
+<button type="button" class="btn viewer-close" autofocus>{t(lang, 'Schließen', 'Close')}</button>
+</div>
+<div class="viewer-image" tabindex="0" role="region" aria-labelledby="viewer-title"><img alt=""></div>
+</dialog>"""
 
 
 def installation(project, lang):
@@ -443,6 +473,8 @@ def details(p,l):
         links.append(('media', t(l, 'Videos & Berichte', 'Videos & coverage')))
     jumps = ''.join(f'<a href="#{esc(target)}">{esc(label)}</a>' for target, label in links)
     demo_panel = ''.join(screenshot_demo(p, l, root, demo) for demo in demos)
+    if demos:
+        demo_panel += screenshot_viewer(l)
     body=f'''<section class="detail-top wrap"><div class="breadcrumbs"><a href="../index.html">{t(l,"Projekte","Projects")}</a> / {esc(name(p,l))}</div><div class="detail-grid {"" if src else "no-image"}"><div><div class="project-identity">{project_mark(p, root, detail=True)}<div class="kicker">{esc(kind(p,l))} · {esc(name(p,l))}</div></div><h1>{esc(p[l]['headline'])}</h1><p class="lead">{esc(p[l]['description'])}</p><div class="actions"><a class="btn" href="#installation">Installation ↓</a><a class="btn btn-outline" href="{esc(primary)}">GitHub ↗</a><a class="btn btn-outline" href="../news.html?project={esc(p['id'])}">{t(l,"Alle Änderungen","All changes")}</a></div></div>{preview}</div>
 <nav class="project-nav" aria-label="{t(l,"Auf dieser Seite","On this page")}">{jumps}</nav></section>
 {installation(p,l)}

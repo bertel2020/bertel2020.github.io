@@ -375,3 +375,35 @@ function showChanges(select) {
       : ' The available summaries list no manual steps.';
   }
 }
+
+const viewer = document.querySelector('.screenshot-viewer');
+if (viewer && typeof viewer.showModal === 'function') {
+  const title = viewer.querySelector('h2');
+  const viewport = viewer.querySelector('.viewer-image');
+  const image = viewport.querySelector('img');
+  const size = viewer.querySelector('.viewer-size');
+  const german = document.documentElement.lang === 'de';
+
+  function setFit(fit) {
+    viewport.classList.toggle('fit', fit);
+    size.textContent = fit ? '100 %' : german ? 'Anpassen' : 'Fit to screen';
+    viewport.scrollTo(0, 0);
+  }
+
+  for (const link of document.querySelectorAll('.screenshot-open')) {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const original = link.closest('figure').querySelector('img');
+      title.textContent = original.alt;
+      image.alt = original.alt;
+      image.src = original.src;
+      viewer.showModal();
+      setFit(false);
+    });
+  }
+
+  size.addEventListener('click', () => setFit(!viewport.classList.contains('fit')));
+  viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('close', () => image.removeAttribute('src'));
+}
