@@ -256,6 +256,51 @@ def installation(project, lang):
 </div></section>"""
 
 
+def update_check(project, lang):
+    checks = []
+    for repo in project['repos']:
+        history = news.update_history(repo, lang, REPOS)
+        component = 'App' if repo == 'HA-Apps' or project['kind'] == 'app' else 'Integration'
+        heading = f'{name(project, lang)} · {component}' if project['kind'] == 'bundle' else name(project, lang)
+        if not history:
+            message = t(lang, 'Keine aktuelle Version verfügbar.', 'No current version available.')
+            checks.append(f'<div><h3>{esc(heading)}</h3><p>{message}</p></div>')
+            continue
+        latest = history[0][0]
+        options = ''.join(f'<option value="{i}">{esc(entry[0])}</option>' for i, entry in enumerate(history))
+        options += f'<option value="{len(history)}">{t(lang, "Älter als", "Earlier than")} {esc(history[-1][0])}</option>'
+        steps, releases = [], []
+        for index, (tag, summary, update, url) in enumerate(history):
+            if update:
+                steps.append(f'<li data-index="{index}"><strong>{esc(tag)}</strong> {esc(update)}</li>')
+            link = f'<a href="{esc(url)}">{esc(tag)} · {t(lang,"Versionshinweise","Release notes")} ↗</a>'
+            releases.append(f'<li data-index="{index}">{link}<p>{esc(summary)}</p></li>' if summary
+                            else f'<li data-index="{index}">{link}</li>')
+        steps.reverse()
+        checks.append(f"""<div class="update-check">
+<h3>{esc(heading)}</h3>
+<p>{t(lang, 'Aktuelle Version', 'Current version')} <strong>{esc(latest)}</strong></p>
+<label>{t(lang, 'Installierte Version', 'Installed version')}
+<select autocomplete="off">
+<option value="">{t(lang, 'Version auswählen', 'Select a version')}</option>
+{options}
+</select></label>
+<p class="update-status" role="status"></p>
+<div class="update-results" hidden>
+<div class="release-update" hidden>
+<h4>{t(lang,'Manuelle Schritte und Hinweise','Manual steps and notes')}</h4>
+<ul>{''.join(steps)}</ul>
+</div>
+<p class="update-coverage">{t(lang, 'Der Check zeigt die bekannten Hinweise. Prüfe auch die Originalhinweise aller aufgeführten Versionen.', 'This check shows known instructions. Review the original notes for each version listed below.')}</p>
+<ol>{''.join(releases)}</ol>
+</div></div>""")
+    return f"""<section class="wrap update-section">
+<div class="panel">
+<h2 id="update-check">Update-Check</h2>
+<div class="update-checks">{''.join(checks)}</div>
+</div></section>"""
+
+
 def details(p,l):
     root='../../' if l=='en' else '../'
     path=folder(l)+f"projects/{p['id']}.html"
@@ -277,7 +322,7 @@ def details(p,l):
         rows+=f'<div class="repo-row"><a href="{GH}/{r}">{r} ↗</a><div class="info"><a href="{GH}/{r}{'/tree/main/zeitarchiv' if r=='HA-Apps' else ''}#readme">README ↗</a>{stats}{link}</div></div>'
     med=media(p,l,root)
     demos = p[l].get('demo', [])
-    links = [('installation', 'Installation')]
+    links = [('installation', 'Installation'), ('update-check', 'Update-Check')]
     links.extend((demo['id'], demo['label']) for demo in demos)
     links.extend([
         ('features', t(l, 'Funktionen', 'Features')),
@@ -290,6 +335,7 @@ def details(p,l):
     body=f'''<section class="detail-top wrap"><div class="breadcrumbs"><a href="../index.html">{t(l,"Projekte","Projects")}</a> / {esc(name(p,l))}</div><div class="detail-grid {"" if src else "no-image"}"><div><div class="kicker">{esc(kind(p,l))} · {esc(name(p,l))}</div><h1>{esc(p[l]['headline'])}</h1><p class="lead">{esc(p[l]['description'])}</p><div class="actions"><a class="btn" href="#installation">Installation ↓</a><a class="btn btn-outline" href="{esc(primary)}">GitHub ↗</a><a class="btn btn-outline" href="../news.html?project={esc(p['id'])}">{t(l,"Alle Änderungen","All changes")}</a></div></div>{preview}</div>
 <nav class="project-nav" aria-label="{t(l,"Auf dieser Seite","On this page")}">{jumps}</nav></section>
 {installation(p,l)}
+{update_check(p,l)}
 {demo_panel}
 <section class="wrap detail-body"><article class="panel"><h2 id="features">{t(l,"Funktionen","Features")}</h2><ul>{fts}</ul></article><aside class="panel"><h2 id="github">GitHub</h2>{rows}<p class="note">{t(l,"Downloadzahlen zählen Release-Dateien, nicht eindeutige Installationen.","Download counts refer to release assets, not unique installations.")}</p><p><a class="button-link" href="{GH}/{repo}/issues">{t(l,"Feedback und Fehlermeldungen","Feedback and issues")} ↗</a></p></aside></section>
 {('<section class="wrap section"><div class="section-title"><h2 id="media">'+t(l,"Videos & Berichte","Videos & coverage")+'</h2></div><div class="media-grid">'+med+'</div></section>') if med else ''}

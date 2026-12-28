@@ -9,6 +9,52 @@ from xml.etree import ElementTree as ET
 DATA = Path(__file__).resolve().parents[1] / 'data'
 
 
+def release_archive(repos):
+    archive = DATA / 'releases.json'
+    releases = json.loads(archive.read_text()) if archive.exists() else {}
+    for repo in repos:
+        rel = repos.get(repo, {}).get('release')
+        if rel:
+            releases[rel['html_url']] = dict(repo=repo, tag=rel['tag_name'], published=rel['published_at'])
+    return releases
+
+
+def update_history(repo, lang, repos):
+    """Use the same editorial notes as News, including older versions in local builds."""
+    data = repos.get(repo, {})
+    if repo == 'HA-Apps':
+        changelog = 'CHANGELOG.de.md' if lang == 'de' else 'CHANGELOG.md'
+        url = f'https://github.com/bertel2020/HA-Apps/blob/main/zeitarchiv/{changelog}'
+        versions = {
+            story['version']: (story[lang][1], story.get('update', {}).get(lang, ''),
+                               f'{url}#{story["version"].replace(".", "")}---{story["published"][:10]}')
+            for story in json.loads((DATA / 'news.json').read_text())
+            if story.get('component') == 'app' and story.get('version')
+        }
+        latest = data.get('app_version')
+    else:
+        notes = json.loads((DATA / 'release-notes.json').read_text()).get(repo, {})
+        urls = {entry['tag']: url for url, entry in release_archive(repos).items() if entry['repo'] == repo}
+        for tag in notes:
+            urls.setdefault(tag, f'https://github.com/bertel2020/{repo}/releases/tag/{tag}')
+        versions = {
+            tag: (notes.get(tag, {}).get(lang, ''), notes.get(tag, {}).get('update', {}).get(lang, ''), url)
+            for tag, url in urls.items()
+        }
+        latest = data.get('release', {}).get('tag_name')
+    if not latest:
+        return []
+    if latest not in versions:
+        versions[latest] = ('', '', url if repo == 'HA-Apps' else data['release']['html_url'])
+
+    def number(tag):
+        parts = tag.removeprefix('v').split('.')
+        return tuple(map(int, parts)) if len(parts) == 3 and all(p.isdecimal() for p in parts) else ()
+
+    return [(tag, *versions[tag]) for tag in sorted(versions, key=number, reverse=True)
+            if number(tag) and number(tag) <= number(latest)]
+
+
 def entries(lang, projects, repos):
     items = []
     notes_file = DATA / 'release-notes.json'
@@ -18,13 +64,8 @@ def entries(lang, projects, repos):
         update = story.get('update', {}).get(lang, '')
         items.append((story['published'], story['id'], title, summary, story['path'],
                       update, story.get('project', ''), story.get('component', '')))
-    archive = DATA / 'releases.json'
-    releases = json.loads(archive.read_text()) if archive.exists() else {}
     by_repo = {r: p for p in projects for r in p['repos']}
-    for repo in by_repo:
-        rel = repos.get(repo, {}).get('release')
-        if rel:
-            releases[rel['html_url']] = dict(repo=repo, tag=rel['tag_name'], published=rel['published_at'])
+    releases = release_archive(repos)
     for url, rel in releases.items():
         repo = rel['repo']
         if repo not in by_repo:

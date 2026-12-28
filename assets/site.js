@@ -232,3 +232,42 @@ if (compatibility) {
   });
   updateCompatibility();
 }
+
+for (const check of document.querySelectorAll('.update-check')) {
+  const select = check.querySelector('select');
+  const results = check.querySelector('.update-results');
+  const steps = check.querySelector('.release-update');
+  const status = check.querySelector('.update-status');
+  const german = document.documentElement.lang === 'de';
+
+  function showChanges() {
+    const selected = select.value;
+    const count = Number(selected);
+    results.hidden = count === 0;
+    status.textContent = '';
+    if (!selected) return;
+    if (!count) {
+      status.textContent = german ? 'Du hast die aktuelle Version.' : 'You have the current version.';
+      return;
+    }
+    for (const item of results.querySelectorAll('[data-index]')) {
+      item.hidden = Number(item.dataset.index) >= count;
+    }
+    steps.hidden = !steps.querySelector('li:not([hidden])');
+    const latest = select.options[1].textContent;
+    status.textContent = german ? 'Update auf ' + latest + ' verfügbar.' : 'Update to ' + latest + ' available.';
+    if (count === select.options.length - 2) {
+      status.textContent += german
+        ? ' Die Übersicht beginnt bei ' + select.options[count].textContent + '.'
+        : ' The list starts at ' + select.options[count].textContent + '.';
+    }
+    if (steps.hidden) {
+      status.textContent += german
+        ? ' Keine manuellen Schritte in den vorliegenden Zusammenfassungen.'
+        : ' The available summaries list no manual steps.';
+    }
+  }
+
+  select.addEventListener('change', showChanges);
+  showChanges();
+}
