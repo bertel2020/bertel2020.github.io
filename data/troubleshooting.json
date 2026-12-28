@@ -1,0 +1,132 @@
+{
+  "HA-Housekeeper": [
+    {
+      "de": ["Automation meldet einen kaputten Verweis", "Öffne den Fund und verfolge den Abhängigkeitspfad bis zur betroffenen Automation.", "Vergleiche die Entity-ID mit der aktuellen ID unter Einstellungen → Geräte & Dienste → Entitäten. Prüfe die Automation nach der Korrektur erneut."],
+      "en": ["Automation has a broken reference", "Open the finding and follow the dependency path to the affected automation.", "Compare the entity ID with the current ID under Settings → Devices & services → Entities. Check the automation again after correcting it."]
+    },
+    {
+      "de": ["Aufräumen ist gesperrt", "Prüfe, ob du als Administrator angemeldet bist.", "Öffne den Fund und prüfe die Abhängigkeiten sowie die angezeigten Voraussetzungen für die Bereinigung."],
+      "en": ["Cleanup is blocked", "Check that you are signed in as an administrator.", "Open the finding and review its dependencies and the listed cleanup requirements."]
+    }
+  ],
+  "HA-Apps": [
+    {
+      "de": ["Diagramm bleibt leer", "Prüfe, ob der gewählte Zeitraum Messwerte enthält. Öffne dieselbe Entität in der Tabelle.", "Fehlen auch dort Daten, prüfe unter Einstellungen → Verbindung, ob die Integration mit der App verbunden ist."],
+      "en": ["Chart is empty", "Check whether the selected period contains readings. Open the same entity in the table.", "If the table is also empty, check the integration connection under Settings → Connection."]
+    },
+    {
+      "de": ["App öffnet sich nicht", "Prüfe im App-Store, ob Zeitarchiv läuft. Öffne das App-Protokoll und suche nach dem ersten Startfehler.", "Öffne die App direkt aus Home Assistant und prüfe, ob die Oberfläche dort lädt."],
+      "en": ["App does not open", "Check whether Zeitarchiv is running in the app store. Look for the first startup error in the app log.", "Open the app directly from Home Assistant and see whether the interface loads there."]
+    }
+  ],
+  "HA-Zeitarchiv": [
+    {
+      "de": ["Verbindung zur App scheitert", "Prüfe, ob die App läuft und der eingetragene Host aus Home Assistant erreichbar ist. Der Standardport ist 8127.", "Vergleiche den API-Token mit dem Wert unter Einstellungen → Verbindung in der App."],
+      "en": ["Cannot connect to the app", "Check that the app is running and Home Assistant can reach the configured host. The default port is 8127.", "Compare the API token with the value under Settings → Connection in the app."]
+    },
+    {
+      "de": ["Entität fehlt im Archiv", "Prüfe, ob die Entität in der Integration zur Erfassung ausgewählt ist.", "Vergleiche den letzten Zustandswechsel in Home Assistant mit dem Zeitraum in der App. Prüfe nach dem nächsten Messwert erneut."],
+      "en": ["Entity missing from the archive", "Check that the integration is configured to collect the entity.", "Compare its last state change in Home Assistant with the period in the app. Check again after the next reading."]
+    }
+  ],
+  "HA-Device-Proxy": [
+    {
+      "de": ["USB-Gerät fehlt", "Prüfe unter Einstellungen → System → Hardware, ob Home Assistant den Adapter erkennt.", "Vergleiche den Gerätepfad mit der Verbindung im Device Proxy. Prüfe, ob eine andere App den Port belegt."],
+      "en": ["USB device is missing", "Check whether Home Assistant detects the adapter under Settings → System → Hardware.", "Compare the device path with the Device Proxy connection. Check whether another app is using the port."]
+    },
+    {
+      "de": ["Client erhält keine Daten", "Vergleiche Host und Port des Clients mit der eingerichteten Verbindung.", "Prüfe im Mitschnitt, ob Anfragen ankommen und das Gerät antwortet."],
+      "en": ["Client receives no data", "Compare the client host and port with the configured connection.", "Check the capture for incoming requests and replies from the device."]
+    }
+  ],
+  "HA-Enocean-Eltako": [
+    {
+      "de": ["Keine Telegramme", "Prüfe den Gateway-Typ und die Verbindung über USB oder Netzwerk.", "Betätige einen Sender in der Nähe und beobachte den Telegrammmonitor. Prüfe bei USB, ob der Port belegt ist."],
+      "en": ["No telegrams", "Check the gateway type and the USB or network connection.", "Trigger a nearby transmitter and watch the telegram monitor. For USB, check whether the port is in use."]
+    },
+    {
+      "de": ["Sensor zeigt falsche Werte", "Vergleiche die Sender-ID im Telegramm mit der Gerätezuordnung.", "Prüfe das EnOcean-Profil anhand der Herstellerangaben und vergleiche einen neuen Messwert."],
+      "en": ["Sensor readings are incorrect", "Compare the sender ID in the telegram with the configured device.", "Verify the EnOcean profile against the manufacturer’s documentation and compare a fresh reading."]
+    }
+  ],
+  "HA-fritzbox_network": [
+    {
+      "de": ["Geräte fehlen", "Prüfe, ob TR-064 in der FRITZ!Box aktiv ist und der Benutzer Zugriff auf die FRITZ!Box-Einstellungen hat.", "Vergleiche die MAC-Adresse in der Heimnetzübersicht mit dem Gerät in Home Assistant. Prüfe, ob das Gerät eine private WLAN-Adresse verwendet."],
+      "en": ["Devices are missing", "Check that TR-064 is enabled and the user has permission to access FRITZ!Box settings.", "Compare the MAC address in the home network list with the device in Home Assistant. Check whether it uses a private Wi-Fi address."]
+    },
+    {
+      "de": ["Keine Verbindung zur FRITZ!Box", "Prüfe, ob Home Assistant die eingetragene Adresse im Heimnetz erreicht.", "Vergleiche den Benutzernamen mit dem Konto auf der Box und prüfe das Integrationsprotokoll auf Anmeldefehler."],
+      "en": ["Cannot reach the FRITZ!Box", "Check that Home Assistant can reach the configured address on your home network.", "Compare the username with the account on the router and check the integration log for login errors."]
+    }
+  ],
+  "HA-audi_connect": [
+    {
+      "de": ["Anmeldung fehlgeschlagen", "Prüfe, ob dein Fahrzeug im myAudi-Konto sichtbar ist und die Region stimmt.", "Öffne die Aufforderung zur erneuten Anmeldung in Home Assistant und melde dich mit demselben myAudi-Konto an."],
+      "en": ["Sign-in failed", "Check that your car appears in your myAudi account and that the region is correct.", "Open the reauthentication prompt in Home Assistant and sign in with the same myAudi account."]
+    },
+    {
+      "de": ["Fahrzeug reagiert nicht", "Prüfe, ob die Aktion in myAudi für dein Fahrzeug verfügbar ist. Kontrolliere bei geschützten Aktionen die S-PIN in der Konfiguration.", "Warte auf die Rückmeldung des Fahrzeugs und prüfe das Protokoll auf eine Ablehnung oder eine Wartezeit von Audi."],
+      "en": ["Vehicle does not respond", "Check that myAudi supports the action for your vehicle. For protected actions, verify the S-PIN in the configuration.", "Wait for the vehicle to respond and check the log for a rejection or a retry delay from Audi."]
+    }
+  ],
+  "HA-fritzbox_phone": [
+    {
+      "de": ["Anrufe erscheinen nicht live", "Aktiviere den Anrufmonitor mit #96*5* an einem angeschlossenen Telefon.", "Prüfe, ob Home Assistant die FRITZ!Box auf TCP-Port 1012 erreicht. Teste mit einem neuen Anruf."],
+      "en": ["Calls do not appear live", "Enable the call monitor by dialing #96*5* on a connected phone.", "Check that Home Assistant can reach the FRITZ!Box on TCP port 1012. Test with a new call."]
+    },
+    {
+      "de": ["Telefonbuch fehlt", "Prüfe TR-064 und die Berechtigung für die FRITZ!Box-Einstellungen.", "Vergleiche das ausgewählte Telefonbuch mit der Liste unter Telefonie → Telefonbuch auf der Box."],
+      "en": ["Phone book is missing", "Check TR-064 and the user’s permission to access FRITZ!Box settings.", "Compare the selected phone book with the list under Telephony → Telephone book on the router."]
+    }
+  ],
+  "HA-Proxon_FWT": [
+    {
+      "de": ["Modbus-Verbindung scheitert", "Prüfe, ob das Modbus-Modul der FWT 1.0 angeschlossen ist und die konfigurierte Verbindung TCP oder RTU entspricht.", "Vergleiche bei TCP Host und Port, bei RTU Gerätepfad und Baudrate mit dem Gateway."],
+      "en": ["Modbus connection fails", "Check that the FWT 1.0 Modbus module is connected and that the configured connection matches TCP or RTU.", "For TCP, compare the host and port with the gateway. For RTU, compare the device path and baud rate."]
+    },
+    {
+      "de": ["Messwerte bleiben stehen", "Vergleiche die Modbus-Geräteadresse mit der Einstellung am Modul.", "Prüfe das Protokoll auf Zeitüberschreitungen und ob ein weiterer Client dieselbe serielle Schnittstelle belegt."],
+      "en": ["Readings stop updating", "Compare the Modbus device address with the module settings.", "Check the log for timeouts and whether another client is using the same serial port."]
+    }
+  ],
+  "HA-kostal_piko": [
+    {
+      "de": ["Wechselrichter wird nicht erkannt", "Prüfe das Modell. Unterstützt werden PIKO 3.0 bis 10.1 der ersten Generation.", "Öffne /index.fhtml am Wechselrichter im lokalen Netz und prüfe die eingetragene Adresse."],
+      "en": ["Inverter is not detected", "Check the model. Supported devices are first-generation PIKO 3.0 through 10.1.", "Open /index.fhtml on the inverter over your local network and verify the configured address."]
+    },
+    {
+      "de": ["Energiedaten fehlen", "Vergleiche den Ertragszähler auf der Weboberfläche mit dem Sensor in Home Assistant.", "Prüfe unter Einstellungen → Dashboards → Energie, ob der passende Energiezähler ausgewählt ist."],
+      "en": ["Energy data is missing", "Compare the yield counter in the web interface with the sensor in Home Assistant.", "Check that the correct energy counter is selected under Settings → Dashboards → Energy."]
+    }
+  ],
+  "HA-EDL21": [
+    {
+      "de": ["Keine Zählerdaten", "Prüfe, ob der Zähler SML ausgibt und der Lesekopf korrekt auf der optischen Schnittstelle sitzt.", "Prüfe 9600 Baud und den USB-Gerätepfad oder die ser2net-Adresse."],
+      "en": ["No meter readings", "Check that the meter outputs SML and the reading head is aligned with the optical interface.", "Verify 9600 baud and the USB device path or ser2net address."]
+    },
+    {
+      "de": ["Leistungswert fehlt", "Prüfe, ob der Zähler die aktuelle Leistung im erweiterten Datensatz ausgibt.", "Vergleiche die verfügbaren Werte mit der Diagnose der Integration. Prüfe die Anleitung des Zählers zur Freischaltung."],
+      "en": ["Power reading is missing", "Check whether the meter reports current power in its extended data set.", "Compare the available readings with integration diagnostics. Consult the meter manual for enabling extended data."]
+    }
+  ],
+  "HA-bwt_aqa_perla": [
+    {
+      "de": ["Keine Verbindung zur Anlage", "Prüfe den seriellen Anschluss und ob der USB- oder UART-Adapter erkannt wird.", "Vergleiche den Gerätepfad oder die TCP-Adresse und den Port mit der Konfiguration."],
+      "en": ["Cannot connect to the unit", "Check the serial connection and whether the USB or UART adapter is detected.", "Compare the device path or TCP address and port with the configuration."]
+    },
+    {
+      "de": ["Daten kommen unvollständig an", "Prüfe, ob die TCP-Bridge die seriellen Daten unverändert weiterleitet.", "Vergleiche die seriellen Einstellungen an beiden Enden und prüfe das Protokoll auf Verbindungsabbrüche."],
+      "en": ["Data is incomplete", "Check that the TCP bridge passes serial data through unchanged.", "Compare serial settings at both ends and check the log for dropped connections."]
+    }
+  ],
+  "HA-TPLink_Switch": [
+    {
+      "de": ["Switch antwortet nicht", "Prüfe, ob SNMP aktiviert ist und Home Assistant den Switch auf UDP-Port 161 erreicht.", "Vergleiche die SNMP-Version und die Community bei v1/v2c oder die Zugangsdaten bei v3."],
+      "en": ["Switch does not respond", "Check that SNMP is enabled and Home Assistant can reach the switch on UDP port 161.", "Compare the SNMP version and community for v1/v2c or credentials for v3."]
+    },
+    {
+      "de": ["Portdaten fehlen", "Vergleiche die Portnummer und den Verbindungsstatus mit der Weboberfläche des Switches.", "Prüfe, ob der SNMP-Benutzer die Schnittstellentabelle lesen darf und die Entität in Home Assistant aktiviert ist."],
+      "en": ["Port data is missing", "Compare the port number and link status with the switch web interface.", "Check that the SNMP user can read the interface table and that the entity is enabled in Home Assistant."]
+    }
+  ]
+}

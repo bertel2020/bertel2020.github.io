@@ -236,6 +236,7 @@ if (compatibility) {
 const updateHeading = document.querySelector('.update-heading');
 if (updateHeading) {
   const fields = document.querySelectorAll('.update-check select');
+  const help = document.querySelectorAll('.troubleshooting');
   const languageLink = document.querySelector('.navlinks .lang');
   const languagePath = languageLink.getAttribute('href');
   const copy = updateHeading.querySelector('button');
@@ -245,6 +246,39 @@ if (updateHeading) {
   function updateLinks() {
     languageLink.setAttribute('href', languagePath + location.search + location.hash);
     feedback.textContent = '';
+    for (const section of help) updateReport(section);
+  }
+
+  function updateReport(section) {
+    const symptom = section.querySelector('select');
+    const report = section.querySelector('.report');
+    report.hidden = !symptom.value;
+    section.querySelectorAll('ol').forEach((list, index) => {
+      list.hidden = index + 1 !== symptom.selectedIndex;
+    });
+    if (report.hidden) return;
+
+    const field = Array.from(fields).find(item => item.name === section.dataset.versionKey);
+    const version = field?.value ? field.selectedOptions[0].textContent : '';
+    const label = german ? 'Installierte Version' : 'Installed version';
+    const versionText = version ? label + ' ' + version : '';
+    report.querySelector('span').textContent = versionText ||
+      (german ? 'Wähle die Version im Update-Check oder ergänze sie auf GitHub.'
+        : 'Select a version in the update check or enter it on GitHub.');
+
+    const project = section.querySelector('h3').textContent;
+    const problem = symptom.selectedOptions[0].textContent;
+    const link = report.querySelector('a');
+    const url = new URL(link.href);
+    const { versionField, problemField } = section.dataset;
+    url.searchParams.set('title', '[' + project + '] ' + problem);
+    if (versionField) {
+      if (version) url.searchParams.set(versionField, version);
+      else url.searchParams.delete(versionField);
+    }
+    const details = [project, versionText, problem].filter(Boolean);
+    url.searchParams.set(problemField, details.join('\n\n'));
+    link.href = url.href;
   }
 
   function restoreVersions() {
@@ -272,6 +306,9 @@ if (updateHeading) {
 
   for (const field of fields) {
     field.addEventListener('change', changeVersion);
+  }
+  for (const section of help) {
+    section.querySelector('select').addEventListener('change', () => updateReport(section));
   }
   window.addEventListener('popstate', restoreVersions);
   window.addEventListener('hashchange', updateLinks);

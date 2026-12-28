@@ -7,6 +7,7 @@ OUT=ROOT/'dist'
 JS_VERSION = hashlib.sha256((ROOT/'assets/site.js').read_bytes()).hexdigest()[:12]
 CSS_VERSION = hashlib.sha256((ROOT/'assets/style.css').read_bytes()).hexdigest()[:12]
 PROJECTS=json.loads((ROOT/'data/projects.json').read_text())
+TROUBLESHOOTING=json.loads((ROOT/'data/troubleshooting.json').read_text())
 SNAP=json.loads((ROOT/'data/snapshot.json').read_text())
 REPOS=SNAP['repos']
 BASE=os.getenv('SITE_URL','https://bertel2020.github.io').rstrip('/')
@@ -29,16 +30,16 @@ def image(p,l):
 def nav(l,root,other):
     home=root+folder(l)+'index.html'
     return f'<header class="site-header"><div class="wrap nav"><a class="brand" href="{home}"><span class="brand-mark" aria-hidden="true">b</span><span>bertel2020<small>Home Assistant Projects</small></span></a><nav class="navlinks" aria-label="{t(l,"Navigation","Navigation")}"><a class="desktop" href="{home}#projects">{t(l,"Projekte","Projects")}</a><a class="desktop" href="{home}#releases">Releases</a><a href="{root+folder(l)}news.html">News</a><a class="insight-nav" href="{root+folder(l)}insights.html">Insights</a><a class="desktop" href="{GH}" target="_blank" rel="noopener">GitHub ↗</a><a class="lang" href="{other}" hreflang="{t(l,"en","de")}" aria-label="{t(l,"English","Deutsch")}">{t(l,"EN","DE")}</a></nav></div></header>'
-def support(l):
+def support(l, root):
     title = t(l, 'Projekte unterstützen', 'Support the projects')
     message = t(l, 'Wenn dir eine meiner Apps oder Integrationen im Alltag hilft, kannst du die Weiterentwicklung mit einer freiwilligen Spende unterstützen.',
                 'If you find one of my apps or integrations useful, you can support its development with a voluntary donation.')
     return f"""<section class="support wrap" id="support" aria-labelledby="support-title">
 <div><h2 id="support-title">{title}</h2><p>{message}</p></div>
 <div class="support-links">
-<a href="https://buymeacoffee.com/bertel2020">Buy Me a Coffee ↗</a>
-<a href="https://ko-fi.com/bertel2020">Ko-fi ↗</a>
-<a href="https://paypal.me/RobertoMartins">PayPal ↗</a>
+<a href="https://buymeacoffee.com/bertel2020"><img src="{root}assets/support/buymeacoffee.svg" width="20" height="20" alt="">Buy Me a Coffee ↗</a>
+<a href="https://ko-fi.com/bertel2020"><img src="{root}assets/support/kofi.svg" width="20" height="20" alt="">Ko-fi ↗</a>
+<a href="https://paypal.me/RobertoMartins"><img src="{root}assets/support/paypal.svg" width="20" height="20" alt="">PayPal ↗</a>
 </div></section>"""
 
 def footer(l,root):
@@ -64,7 +65,7 @@ def page(l,title,desc,path,otherpath,root,body,og_image=None):
 <meta property="og:locale" content="{t(l,'de_DE','en_GB')}"><meta property="og:site_name" content="Roberto Martins · Home Assistant"><meta name="twitter:card" content="{'summary_large_image' if og_image else 'summary'}">
 <script type="application/ld+json">{structured}</script>
 <link rel="icon" href="{root}favicon.ico" sizes="any">
-<link rel="stylesheet" href="{root}assets/style.css?v={CSS_VERSION}"><script defer src="{root}assets/site.js?v={JS_VERSION}"></script></head><body><a class="skip" href="#main">{t(l,"Zum Inhalt","Skip to content")}</a>{nav(l,root,root+otherpath)}<main id="main">{body}{support(l)}</main>{footer(l,root)}</body></html>'''
+<link rel="stylesheet" href="{root}assets/style.css?v={CSS_VERSION}"><script defer src="{root}assets/site.js?v={JS_VERSION}"></script></head><body><a class="skip" href="#main">{t(l,"Zum Inhalt","Skip to content")}</a>{nav(l,root,root+otherpath)}<main id="main">{body}{support(l,root)}</main>{footer(l,root)}</body></html>'''
 def compatibility(project):
     info = project['installation']
     integration = REPOS.get(project['repos'][-1], {}).get('requirements', {})
@@ -266,6 +267,60 @@ def installation(project, lang):
 </div></section>"""
 
 
+def troubleshooting(project, lang):
+    # GitHub issue forms use the field IDs from each repository's bug template.
+    forms = {
+        'HA-Housekeeper': ('bug_report.yml', 'details', 'what'),
+        'HA-Device-Proxy': ('bug_report.yml', 'version', 'what'),
+        'HA-Enocean-Eltako': ('bug_report.yml', 'version', 'what'),
+        'HA-fritzbox_network': ('bug_report.yml', 'details', 'what'),
+        'HA-kostal_piko': ('bug.yml', 'versions', 'problem'),
+        'HA-TPLink_Switch': ('bug_report.yml', 'details', 'what'),
+        'HA-audi_connect': ('bug_report.md', '', 'body'),
+    }
+    sections = []
+    for repo in project['repos']:
+        component = 'app' if repo == 'HA-Apps' else 'integration'
+        key = component if project['kind'] == 'bundle' else 'version'
+        title = name(project, lang)
+        if key != 'version':
+            title += ' · ' + component.title()
+        template, version_field, problem_field = forms.get(repo, ('', '', 'body'))
+        url = f'{GH}/{repo}/issues/new'
+        if template:
+            url += '?template=' + template
+        options, checks = [], []
+        for index, symptom in enumerate(TROUBLESHOOTING[repo]):
+            label, *steps = symptom[lang]
+            options.append(f'<option value="{index}">{esc(label)}</option>')
+            items = ''.join(f'<li>{esc(step)}</li>' for step in steps)
+            checks.append(f'<ol hidden>{items}</ol>')
+        sections.append(f"""<div class="troubleshooting" data-version-key="{key}"
+data-version-field="{version_field}" data-problem-field="{problem_field}">
+<h3>{esc(title)}</h3>
+<label>{t(lang, 'Symptom', 'Symptom')}
+<select autocomplete="off">
+<option value="">{t(lang, 'Symptom auswählen', 'Select a symptom')}</option>
+{''.join(options)}
+<option value="other">{t(lang, 'Anderes Problem', 'Other issue')}</option>
+</select></label>
+{''.join(checks)}
+<ol hidden>
+<li>{t(lang, 'Prüfe das Protokoll zum Zeitpunkt des Problems und notiere die erste Fehlermeldung.', 'Check the log at the time of the issue and note the first error message.')}</li>
+<li>{t(lang, 'Notiere die Schritte, mit denen sich das Problem wiederholen lässt.', 'Note the steps that reproduce the issue.')}</li>
+</ol>
+<div class="report" hidden>
+<p>{t(lang, 'Problem bleibt bestehen?', 'Still having trouble?')} <span></span></p>
+<a class="btn btn-outline" href="{esc(url)}">{t(lang, 'Problem auf GitHub melden', 'Report an issue on GitHub')} ↗</a>
+<p class="note">{t(lang, 'Die Meldung ist öffentlich. Entferne persönliche Daten, Passwörter und Tokens vor dem Absenden.', 'Reports are public. Remove personal data, passwords and tokens before submitting.')}</p>
+</div></div>""")
+    return f"""<section class="wrap update-section">
+<div class="panel">
+<h2 id="troubleshooting">{t(lang, 'Hilfe bei Problemen', 'Troubleshooting')}</h2>
+<div class="update-checks">{''.join(sections)}</div>
+</div></section>"""
+
+
 def update_check(project, lang):
     checks = []
     for repo in project['repos']:
@@ -341,6 +396,7 @@ def details(p,l):
     med=media(p,l,root)
     demos = p[l].get('demo', [])
     links = [('installation', 'Installation'), ('update-check', t(l, 'Update-Check', 'Update check'))]
+    links.append(('troubleshooting', t(l, 'Hilfe bei Problemen', 'Troubleshooting')))
     links.extend((demo['id'], demo['label']) for demo in demos)
     links.extend([
         ('features', t(l, 'Funktionen', 'Features')),
@@ -354,6 +410,7 @@ def details(p,l):
 <nav class="project-nav" aria-label="{t(l,"Auf dieser Seite","On this page")}">{jumps}</nav></section>
 {installation(p,l)}
 {update_check(p,l)}
+{troubleshooting(p,l)}
 {demo_panel}
 <section class="wrap detail-body"><article class="panel"><h2 id="features">{t(l,"Funktionen","Features")}</h2><ul>{fts}</ul></article><aside class="panel"><h2 id="github">GitHub</h2>{rows}<p class="note">{t(l,"Downloadzahlen zählen Release-Dateien, nicht eindeutige Installationen.","Download counts refer to release assets, not unique installations.")}</p><p><a class="button-link" href="{GH}/{repo}/issues">{t(l,"Feedback und Fehlermeldungen","Feedback and issues")} ↗</a></p></aside></section>
 {('<section class="wrap section"><div class="section-title"><h2 id="media">'+t(l,"Videos & Berichte","Videos & coverage")+'</h2></div><div class="media-grid">'+med+'</div></section>') if med else ''}
