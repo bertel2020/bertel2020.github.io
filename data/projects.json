@@ -199,6 +199,20 @@
         "Monitor batteries, recorder and integration health"
       ]
     },
+    "demo_sources": {
+      "findings": {"de": "screenshots/showcase/findings-desktop-light.png", "en": "screenshots/showcase-en/findings-desktop-light.png"},
+      "graph": {"de": "screenshots/showcase/graph-desktop-light.png", "en": "screenshots/showcase-en/graph-desktop-light.png"},
+      "repair": {"de": "screenshots/showcase/repair-desktop-light.png", "en": "screenshots/showcase-en/repair-desktop-light.png"},
+      "cleanup": {"de": "screenshots/showcase/cleanup-desktop-light.png", "en": "screenshots/showcase-en/cleanup-desktop-light.png"},
+      "runs": {"de": "screenshots/showcase/runs-desktop-light.png", "en": "screenshots/showcase-en/runs-desktop-light.png"},
+      "reliability": {"de": "screenshots/showcase/reliability-desktop-light.png", "en": "screenshots/showcase-en/reliability-desktop-light.png"},
+      "recorder": {"de": "screenshots/showcase/recorder-desktop-light.png", "en": "screenshots/showcase-en/recorder-desktop-light.png"},
+      "exposure": {"de": "screenshots/showcase/exposure-desktop-light.png", "en": "screenshots/showcase-en/exposure-desktop-light.png"},
+      "missing": {"de": "screenshots/showcase/repair/missing.png", "en": "screenshots/showcase-en/repair/missing.png"},
+      "select": {"de": "screenshots/showcase/repair/select.png", "en": "screenshots/showcase-en/repair/select.png"},
+      "preview": {"de": "screenshots/showcase/repair/preview.png", "en": "screenshots/showcase-en/repair/preview.png"},
+      "done": {"de": "screenshots/showcase/repair/done.png", "en": "screenshots/showcase-en/repair/done.png"}
+    },
     "images": {
       "de": [
         "HA-Housekeeper",
@@ -389,6 +403,18 @@
         "CSV export and data maintenance",
         "The integration streams selected entity states to the app"
       ]
+    },
+    "demo_sources": {
+      "overview": {"de": "zeitarchiv/docs/img/startseite-light.png", "en": "zeitarchiv/docs/img/en/overview.png"},
+      "entities": {"de": "zeitarchiv/docs/img/entitaeten.png", "en": "zeitarchiv/docs/img/en/entities.png"},
+      "charts": {"de": "zeitarchiv/docs/img/charts-overview.png", "en": "zeitarchiv/docs/img/en/charts.png"},
+      "tables": {"de": "zeitarchiv/docs/img/tabelle.png", "en": "zeitarchiv/docs/img/en/table-1.png"},
+      "dashboards": {"de": "zeitarchiv/docs/img/dashboards-overview.png", "en": "zeitarchiv/docs/img/en/energy-dashboard-scheme-ha.png"},
+      "housekeeping": {"de": "zeitarchiv/docs/img/datenqualitaet-light.png", "en": "zeitarchiv/docs/img/en/housekeeping.png"},
+      "statistics": {"de": "zeitarchiv/docs/img/statistik.png", "en": "zeitarchiv/docs/img/en/statistics.png"},
+      "energy": {"de": "zeitarchiv/docs/img/energie-langzeit-light.png", "en": "zeitarchiv/docs/img/en/energy-long-term.png"},
+      "compare": {"de": "zeitarchiv/docs/img/langzeit-vergleich-light.png", "en": "zeitarchiv/docs/img/en/long-term-comparison.png"},
+      "weather": {"de": "zeitarchiv/docs/img/wetterdashboard-light.png", "en": "zeitarchiv/docs/img/en/weather-dashboard.png"}
     },
     "images": {
       "de": [

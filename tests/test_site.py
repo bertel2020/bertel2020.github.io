@@ -38,6 +38,50 @@ class Page(HTMLParser):
 
 
 class Website(unittest.TestCase):
+    def test_demo_sources_cover_all_views(self):
+        expected = {
+            f"{project['id']}-{view['image']}-{lang}"
+            for project in refresh.CONFIG for lang in ('de', 'en')
+            for demo in project[lang].get('demo', []) for view in demo['views']
+        }
+        sources = list(refresh.demo_sources())
+        self.assertEqual({key for key, _, _ in sources}, expected)
+        self.assertEqual(len(sources), len(expected))
+
+    def test_demo_refresh_preserves_last_good_pair(self):
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as tmp, patch.object(refresh, 'ROOT', Path(tmp)):
+            assets = Path(tmp) / 'assets'
+            assets.mkdir()
+            png = assets / 'images/demo.png'
+            jpg = assets / 'thumbnails/demo.jpg'
+            job = ('demo', 'HA-Apps', 'demo.png', 'main')
+            stream = io.BytesIO()
+            Image.new('RGB', (800, 400), 'blue').save(stream, 'PNG')
+            data = stream.getvalue()
+            with patch.object(refresh, 'request', return_value=data):
+                refresh.refresh_demo(*job)
+                self.assertEqual(png.read_bytes(), data)
+                with Image.open(jpg) as preview:
+                    self.assertEqual(preview.size, (384, 192))
+                with patch.object(Image.Image, 'save') as save:
+                    refresh.refresh_demo(*job)
+                    save.assert_not_called()
+            previous = (png.read_bytes(), jpg.read_bytes())
+            for bad in (b'HTML', data[:80], TimeoutError()):
+                with patch.object(refresh, 'request', side_effect=[bad]):
+                    refresh.refresh_demo(*job)
+                self.assertEqual((png.read_bytes(), jpg.read_bytes()), previous)
+            stream = io.BytesIO()
+            Image.new('RGB', (800, 400), 'red').save(stream, 'PNG')
+            with patch.object(refresh, 'request', return_value=stream.getvalue()):
+                with patch.object(Image.Image, 'save', side_effect=OSError):
+                    refresh.refresh_demo(*job)
+                self.assertEqual((png.read_bytes(), jpg.read_bytes()), previous)
+                refresh.refresh_demo(*job)
+                self.assertNotEqual(png.read_bytes(), previous[0])
+                self.assertNotEqual(jpg.read_bytes(), previous[1])
+
     def test_installation_requirements(self):
         old = {'minimum_ha': '2025.10.0', 'checked_at': '2025-12-01'}
         with patch.object(refresh, 'request', return_value=b'{"homeassistant":"2026.8.0"}'):

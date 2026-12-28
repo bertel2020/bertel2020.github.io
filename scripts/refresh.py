@@ -1,5 +1,5 @@
 """Refresh a public project snapshot and download the author's approved screenshots."""
-import concurrent.futures, datetime, json, os, pathlib, re, urllib.request, urllib.error
+import concurrent.futures, datetime, io, json, os, pathlib, re, tempfile, urllib.request, urllib.error
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CONFIG = json.loads((ROOT/'data/projects.json').read_text())
 DATA = ROOT/'data/snapshot.json'
@@ -82,6 +82,59 @@ def repo_data(name, metadata):
             print('Zeitarchiv app version refresh failed:',e)
             if 'app_version' in OLD['repos'].get(name,{}): result['app_version']=OLD['repos'][name]['app_version']
     return name,result
+def demo_sources():
+    for project in CONFIG:
+        for key, sources in project.get('demo_sources', {}).items():
+            for lang, path in sources.items():
+                repo = project['images'][lang][0]
+                yield f"{project['id']}-{key}-{lang}", repo, path
+
+
+def refresh_demo(image_id, repo, path, branch):
+    """Validate and stage both files before replacing the last working pair."""
+    from PIL import Image
+    assets = ROOT / 'assets'
+    original = assets / 'images' / f'{image_id}.png'
+    thumb = assets / 'thumbnails' / f'{image_id}.jpg'
+    try:
+        data = request(f'https://raw.githubusercontent.com/bertel2020/{repo}/{branch}/{path}')
+        if len(data) > 12_000_000:
+            raise ValueError('PNG too large')
+        previous = original.read_bytes() if original.exists() else None
+        if data == previous and thumb.is_file():
+            return
+        with Image.open(io.BytesIO(data)) as source:
+            if source.format != 'PNG' or source.width * source.height > 32_000_000:
+                raise ValueError('Invalid screenshot')
+            source.verify()
+        with Image.open(io.BytesIO(data)) as source:
+            source.load()
+            source.thumbnail((384, 512), Image.Resampling.LANCZOS)
+            preview = Image.new('RGB', source.size, 'white')
+            rgba = source.convert('RGBA')
+            preview.paste(rgba, mask=rgba.getchannel('A'))
+        with tempfile.TemporaryDirectory(dir=assets) as temp:
+            staged = pathlib.Path(temp)
+            png, jpg = staged / 'image.png', staged / 'thumb.jpg'
+            png.write_bytes(data)
+            preview.save(jpg, quality=86, optimize=True)
+            thumb.parent.mkdir(parents=True, exist_ok=True)
+            original.parent.mkdir(parents=True, exist_ok=True)
+            png.replace(original)
+            try:
+                jpg.replace(thumb)
+            except OSError:
+                if previous is None:
+                    original.unlink()
+                else:
+                    png.write_bytes(previous)
+                    png.replace(original)
+                raise
+        print('Updated screenshot:', image_id)
+    except Exception as error:
+        print('Retained screenshot:', image_id, error)
+
+
 def image(project,lang):
     src=project.get('images',{}).get(lang)
     if not src: return
@@ -110,3 +163,6 @@ if __name__ == '__main__':
     # Screenshots are optional and only come from the paths curated in projects.json.
     with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
         list(pool.map(lambda pair:image(*pair),[(p,l) for p in CONFIG for l in ('de','en')]))
+        jobs = [(key, repo, path, repos.get(repo, {}).get('branch', 'main'))
+                for key, repo, path in demo_sources()]
+        list(pool.map(lambda job: refresh_demo(*job), jobs))

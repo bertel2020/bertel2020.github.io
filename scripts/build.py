@@ -179,14 +179,17 @@ def screenshot_demo(project, lang, root, demo):
         if section == 'repair':
             title = f"{t(lang, 'Schritt', 'Step')} {number} · {title}"
         thumb = f'thumbnails/{image_id}.jpg'
-        if not (ROOT / 'assets' / thumb).is_file():
+        image_bytes = (ROOT / 'assets' / path).read_bytes()
+        width, height = struct.unpack('>II', image_bytes[16:24])
+        path += '?v=' + hashlib.sha256(image_bytes).hexdigest()[:12]
+        thumb_file = ROOT / 'assets' / thumb
+        if thumb_file.is_file():
+            thumb += '?v=' + hashlib.sha256(thumb_file.read_bytes()).hexdigest()[:12]
+        else:
             thumb = path
         links.append(f"""<a href="#{target}">
 <img src="{root}assets/{thumb}" alt="" loading="lazy">
 <span>{title}</span></a>""")
-        with (ROOT / 'assets' / path).open('rb') as image_file:
-            image_file.seek(16)
-            width, height = struct.unpack('>II', image_file.read(8))
         figures.append(f"""<figure class="panel" id="{target}">
 <a class="screenshot-open" href="{root}assets/{path}" aria-label="{t(lang, 'Vergrößern', 'Enlarge')} · {title}">
 <img src="{root}assets/{path}" alt="{title}" width="{width}" height="{height}" loading="lazy">

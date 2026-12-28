@@ -17,6 +17,9 @@ case "$1" in
           git show "FETCH_HEAD:$file" > "$file"
         fi
       done
+      if git cat-file -e FETCH_HEAD:assets/thumbnails 2>/dev/null; then
+        git archive FETCH_HEAD assets/images assets/thumbnails | tar -xf -
+      fi
     fi
     ;;
   save)
@@ -24,8 +27,9 @@ case "$1" in
     export GIT_INDEX_FILE="$RUNNER_TEMP/history-index"
     git read-tree --empty
     git add -f -- "${files[@]}"
+    git add -f -- assets/thumbnails assets/images/housekeeper-*-*.png assets/images/zeitarchiv-*-*.png
     tree=$(git write-tree)
-    args=(-m "Update public project metrics and releases")
+    args=(-m "Update public project metrics, releases and screenshots")
     if [[ -n "$parent" ]]; then
       args+=(-p "$parent")
       [[ "$tree" != "$(git rev-parse "$parent^{tree}")" ]] || exit 0
