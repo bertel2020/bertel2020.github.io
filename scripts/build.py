@@ -120,11 +120,14 @@ def card(p,l,root,featured=False):
     if not featured:
         minimum, architectures = compatibility(p)
         attributes = f'data-project="" data-category="{p["category"]}" data-minimum="{esc(minimum)}" data-architectures="{esc(" ".join(architectures))}" data-kind="{p["kind"]}"'
+        other = t(l, 'en', 'de')
+        alternate = ' '.join((name(p, other), kind(p, other), p[other]['description']))
+        attributes += f' data-alternate="{esc(alternate)}"'
         entries = p[l].get('search', []) + [{'text': feature} for feature in p[l]['features']]
-        matches = ''.join(
-            f'<p class="search-match" data-keywords="{esc(entry.get("keywords", ""))}" hidden>{esc(entry["text"])}</p>'
-            for entry in entries
-        )
+        translations = p[other].get('search', []) + [{'text': feature} for feature in p[other]['features']]
+        for entry, translated in zip(entries, translations, strict=True):
+            keywords = ' '.join((entry.get('keywords', ''), translated['text'], translated.get('keywords', '')))
+            matches += f'<p class="search-match" data-keywords="{esc(keywords)}" hidden>{esc(entry["text"])}</p>'
         matches += '<div class="compatibility-result" hidden></div>'
     return f'''<article class="card" {attributes}>{cover}<div class="card-body">{mark}<div class="kicker">{esc(kind(p,l))}</div><h3><a href="{detail}">{esc(name(p,l))}</a></h3><p>{esc(p[l]['description'])}</p>{matches}<div class="card-footer"><span class="meta">{esc(meta(p,l))}</span><span class="card-action">{t(l,"Projekt ansehen","View project")} →</span></div></div></article>'''
 def media(p,l,root):
@@ -159,7 +162,7 @@ def home(l):
     press = ''.join(media(p,l,root) for p in media_projects)
     body=f'''<section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">{t(l,"Home Assistant · Open Source","Home Assistant · open source")}</div><h1>{title}.</h1><p>{t(l,"Lokale Lösungen für Wartung, Energie, Daten, Netzwerk und Gebäudetechnik. Entwickelt für den Alltag mit Home Assistant.","Local tools for maintenance, energy, data, networking and building automation. Built for everyday use with Home Assistant.")}</p><a class="btn btn-light" href="#projects">{t(l,"Projekte entdecken","Explore projects")} ↓</a></div><aside class="hero-side"><h2>{t(l,"Auf GitHub","On GitHub")}</h2><p>{t(l,"Öffentliche Repositories von bertel2020","Public repositories by bertel2020")}</p><div class="hero-metrics"><div><strong>{len(PROJECTS)}</strong><span>{t(l,"Projekte","Projects")}</span></div><div><strong>{stars}</strong><span>{t(l,"GitHub-Stars gesamt","Combined GitHub stars")}</span></div></div><p class="updated">{t(l,"GitHub-Datenstand","GitHub data as of")}: {date(SNAP["updated_at"],l)} · <a href="insights.html" style="color:#e2f5ee;text-decoration:underline">Project Insights →</a></p></aside></div></section>
 <section class="section wrap"><div class="section-title"><h2>{t(l,"Im Fokus","Featured projects")}</h2></div><div class="featured">{featured}</div></section>
-<section class="section wrap" id="projects"><div class="section-title"><h2>{t(l,"Alle Projekte","All projects")}</h2><p>{t(l,"Finde die passende Lösung für dein Zuhause.","Find the right tool for your home.")}</p></div><div class="filters" aria-label="{t(l,"Projekte filtern","Filter projects")}"><input id="project-search" type="search" class="search" placeholder="{t(l,"Projekt oder Funktion suchen…","Search projects or features…")}" aria-label="{t(l,"Projekt oder Funktion suchen","Search projects or features")}">{buttons}</div>{compatibility_form(l)}<div class="catalog">{catalog}</div><p id="empty-state" class="empty" role="status" hidden>{t(l,"Keine passenden Projekte gefunden.","No matching projects.")}</p></section>
+<section class="section wrap" id="projects"><div class="section-title"><h2>{t(l,"Alle Projekte","All projects")}</h2><div class="catalog-share" hidden><button type="button" class="btn btn-outline">{t(l,"Link kopieren","Copy link")}</button><span role="status"></span></div></div><div class="filters" aria-label="{t(l,"Projekte filtern","Filter projects")}"><input id="project-search" type="search" class="search" placeholder="{t(l,"Projekt oder Funktion suchen…","Search projects or features…")}" aria-label="{t(l,"Projekt oder Funktion suchen","Search projects or features")}">{buttons}</div>{compatibility_form(l)}<div class="catalog">{catalog}</div><p id="empty-state" class="empty" role="status" hidden>{t(l,"Keine passenden Projekte gefunden.","No matching projects.")}</p></section>
 <section class="section wrap" id="releases"><div class="section-title"><h2>{t(l,"Aktuelle Releases","Latest releases")}</h2><p>{t(l,"Stabile Veröffentlichungen aus GitHub","Stable releases from GitHub")}</p></div><div class="release-list">{rels}</div><a class="back" href="news.html">{t(l,"Alle Meldungen und Releases","All news and releases")} →</a></section>
 <section class="section wrap" id="media"><div class="section-title"><h2>{t(l,"Videos & Berichte","Videos & coverage")}</h2></div><div class="media-grid">{press}</div></section>'''
     return page(l,f'{title} | Roberto Martins',t(l,'Open-Source-Integrationen und Apps für Home Assistant von Roberto Martins.','Open-source integrations and apps for Home Assistant by Roberto Martins.'),folder(l)+'index.html',other,root,body)
@@ -475,7 +478,7 @@ def details(p,l):
     demo_panel = ''.join(screenshot_demo(p, l, root, demo) for demo in demos)
     if demos:
         demo_panel += screenshot_viewer(l)
-    body=f'''<section class="detail-top wrap"><div class="breadcrumbs"><a href="../index.html">{t(l,"Projekte","Projects")}</a> / {esc(name(p,l))}</div><div class="detail-grid {"" if src else "no-image"}"><div><div class="project-identity">{project_mark(p, root, detail=True)}<div class="kicker">{esc(kind(p,l))} · {esc(name(p,l))}</div></div><h1>{esc(p[l]['headline'])}</h1><p class="lead">{esc(p[l]['description'])}</p><div class="actions"><a class="btn" href="#installation">Installation ↓</a><a class="btn btn-outline" href="{esc(primary)}">GitHub ↗</a><a class="btn btn-outline" href="../news.html?project={esc(p['id'])}">{t(l,"Alle Änderungen","All changes")}</a></div></div>{preview}</div>
+    body=f'''<section class="detail-top wrap"><div class="breadcrumbs"><a class="results-link" href="../index.html#projects">{t(l,"Zurück zu den Ergebnissen","Back to results")}</a> / {esc(name(p,l))}</div><div class="detail-grid {"" if src else "no-image"}"><div><div class="project-identity">{project_mark(p, root, detail=True)}<div class="kicker">{esc(kind(p,l))} · {esc(name(p,l))}</div></div><h1>{esc(p[l]['headline'])}</h1><p class="lead">{esc(p[l]['description'])}</p><div class="actions"><a class="btn" href="#installation">Installation ↓</a><a class="btn btn-outline" href="{esc(primary)}">GitHub ↗</a><a class="btn btn-outline" href="../news.html?project={esc(p['id'])}">{t(l,"Alle Änderungen","All changes")}</a></div></div>{preview}</div>
 <nav class="project-nav" aria-label="{t(l,"Auf dieser Seite","On this page")}">{jumps}</nav></section>
 {installation(p,l)}
 {update_check(p,l,histories)}
@@ -483,7 +486,7 @@ def details(p,l):
 {demo_panel}
 <section class="wrap detail-body"><article class="panel"><h2 id="features">{t(l,"Funktionen","Features")}</h2><ul>{fts}</ul></article><aside class="panel"><h2 id="github">GitHub</h2>{rows}<p class="note">{t(l,"Downloadzahlen zählen Release-Dateien, nicht eindeutige Installationen.","Download counts refer to release assets, not unique installations.")}</p><p><a class="button-link" href="{GH}/{repo}/issues">{t(l,"Feedback und Fehlermeldungen","Feedback and issues")} ↗</a></p></aside></section>
 {('<section class="wrap section"><div class="section-title"><h2 id="media">'+t(l,"Videos & Berichte","Videos & coverage")+'</h2></div><div class="media-grid">'+med+'</div></section>') if med else ''}
-<section class="wrap section"><div class="section-title"><h2>{t(l,"Weitere Projekte","More projects")}</h2></div><div class="catalog">{''.join(card(q,l,root).replace('href="projects/','href="') for q in PROJECTS if q!=p and q.get('featured'))}</div><a class="back" href="../index.html#projects">← {t(l,"Alle Projekte","All projects")}</a></section>'''
+<section class="wrap section"><div class="section-title"><h2>{t(l,"Weitere Projekte","More projects")}</h2></div><div class="catalog">{''.join(card(q,l,root).replace('href="projects/','href="') for q in PROJECTS if q!=p and q.get('featured'))}</div><a class="back results-link" href="../index.html#projects">← {t(l,"Zurück zu den Ergebnissen","Back to results")}</a></section>'''
     return path,page(l,f'{name(p,l)} | Roberto Martins',p[l]['description'],path,other,root,body,src)
 if OUT.exists():shutil.rmtree(OUT)
 OUT.mkdir()

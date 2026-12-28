@@ -1,7 +1,6 @@
-document.addEventListener('DOMContentLoaded', () => {
-  const search = document.querySelector('#project-search');
-  if (!search) return;
-
+const catalogKeys = ['q', 'category', 'ha', 'installation', 'architecture'];
+const search = document.querySelector('#project-search');
+if (search) {
   const filters = document.querySelectorAll('[data-filter]');
   const empty = document.querySelector('#empty-state');
   let category = 'all';
@@ -17,8 +16,8 @@ document.addEventListener('DOMContentLoaded', () => {
       element,
       text: normalize(element.textContent + ' ' + element.dataset.keywords)
     }));
-    const summary = normalize(Array.from(card.querySelectorAll('h3, .kicker, p:not(.search-match), .meta'),
-      element => element.textContent).join(' '));
+    const summary = normalize(card.dataset.alternate + ' ' + Array.from(
+      card.querySelectorAll('h3, .kicker, p:not(.search-match), .meta'), element => element.textContent).join(' '));
     return { card, summary, matches };
   });
 
@@ -41,20 +40,209 @@ document.addEventListener('DOMContentLoaded', () => {
     empty.hidden = count !== 0;
   }
 
+  const compatibility = document.querySelector('#compatibility');
+  const { version, installation, architecture } = compatibility.elements;
+  const status = document.querySelector('#compatibility-status');
+  const storageKey = 'ha-project-compatibility';
+  const german = document.documentElement.lang === 'de';
+  const tr = (de, en) => german ? de : en;
+
+  function parseVersion(text) {
+    const match = text.trim().match(/^v?(\d{4})\.(0?[1-9]|1[0-2])(?:\.(\d+))?((?:b|a|rc|dev)\d+)?$/i);
+    if (!match) return null;
+    return [Number(match[1]), Number(match[2]), Number(match[3] || 0), match[4] ? -1 : 0];
+  }
+
+  function meetsMinimum(current, minimum) {
+    const required = parseVersion(minimum);
+    for (let i = 0; i < required.length; i++) {
+      if (current[i] !== required[i]) return current[i] > required[i];
+    }
+    return true;
+  }
+
+  function evaluate(card, current) {
+    const { minimum, architectures, kind } = card.dataset;
+    const missing = [];
+    const conflicts = [];
+    const passed = [];
+    if (minimum) {
+      const requirement = tr('Home Assistant ab ' + minimum, 'Home Assistant ' + minimum + ' or later');
+      if (!current) missing.push(requirement);
+      else if (!meetsMinimum(current, minimum)) conflicts.push(requirement);
+      else passed.push(requirement);
+    }
+    if (kind !== 'integration') {
+      const needsOS = kind === 'app';
+      const installRequirement = needsOS ? 'Home Assistant OS'
+        : tr('App-Store mit Supervisor', 'App store with Supervisor');
+      if (!installation.value) missing.push(installRequirement);
+      else if (installation.value === 'os' || (!needsOS && installation.value === 'supervised')) {
+        passed.push(installRequirement);
+      } else conflicts.push(installRequirement);
+      const supported = architectures.split(' ');
+      if (!architecture.value) missing.push(tr('Architektur', 'Architecture') + ': ' + supported.join(', '));
+      else if (!supported.includes(architecture.value)) {
+        conflicts.push(tr('Unterstützt: ', 'Supported: ') + supported.join(', '));
+      } else passed.push(architecture.value);
+    }
+    if (conflicts.length) return ['blocked', tr('Voraussetzung fehlt', 'Requirement unmet'), conflicts];
+    if (missing.length) return ['pending', tr('Noch zu prüfen', 'Still to check'), missing];
+    return ['matched', tr('Angaben passen', 'Requirements met'), passed];
+  }
+
+  function updateCompatibility() {
+    const current = parseVersion(version.value);
+    const invalid = version.value.trim() && !current;
+    version.setAttribute('aria-invalid', String(Boolean(invalid)));
+    const active = Boolean(version.value.trim() || installation.value || architecture.value);
+    let matched = 0;
+    for (const {card} of cards) {
+      const result = card.querySelector('.compatibility-result');
+      result.hidden = !active;
+      if (!active) continue;
+      const [state, heading, reasons] = evaluate(card, current);
+      result.dataset.state = state;
+      const label = document.createElement('strong');
+      label.textContent = heading;
+      result.replaceChildren(label, document.createTextNode(reasons.join(' · ')));
+      if (state === 'matched') matched++;
+    }
+    status.hidden = !active;
+    status.textContent = invalid
+      ? tr('Gib die Version im Format 2026.12.0 ein.', 'Enter a version such as 2026.12.0.')
+      : tr(matched + ' von ' + cards.length + ' Projekten erfüllen die geprüften Voraussetzungen.',
+           matched + ' of ' + cards.length + ' projects meet the checked requirements.');
+  }
+
+  const fields = { ha: version, installation, architecture };
+  const languageLink = document.querySelector('.navlinks .lang');
+  const languagePath = languageLink.getAttribute('href');
+  const share = document.querySelector('.catalog-share');
+  const feedback = share.querySelector('[role="status"]');
+  let shared = false;
+  let typing = null;
+
+  function selection() {
+    const params = new URLSearchParams();
+    if (search.value.trim()) params.set('q', search.value);
+    if (category !== 'all') params.set('category', category);
+    for (const [key, field] of Object.entries(fields)) {
+      if (field.value.trim()) params.set(key, field.value.trim());
+    }
+    if (shared && !params.size) params.set('ha', '');
+    return params;
+  }
+
+  function renderCatalog() {
+    for (const button of filters) {
+      const active = button.dataset.filter === category;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+    }
+    filter();
+    updateCompatibility();
+    const params = selection();
+    const query = params.size ? '?' + params : '';
+    for (const {card} of cards) {
+      const link = card.querySelector('h3 a');
+      link.search = query;
+    }
+    languageLink.setAttribute('href', languagePath + query + location.hash);
+    feedback.textContent = '';
+  }
+
+  function restoreCatalog() {
+    const params = new URLSearchParams(location.search);
+    const supplied = catalogKeys.some(key => params.has(key));
+    shared = history.state?.catalogShared ?? supplied;
+    typing = null;
+    search.value = params.get('q') || '';
+    const requested = params.get('category');
+    category = Array.from(filters).some(button => button.dataset.filter === requested) ? requested : 'all';
+    let saved = {};
+    if (!supplied && !shared) {
+      try {
+        saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+      } catch {
+        // Storage is optional.
+      }
+    }
+    for (const [key, field] of Object.entries(fields)) {
+      const value = supplied ? params.get(key) : saved?.[field.name];
+      field.value = typeof value === 'string' ? value.slice(0, 24) : '';
+      if (field.selectedIndex === -1) field.value = '';
+    }
+    renderCatalog();
+  }
+
+  function changeCatalog(input) {
+    const url = new URL(location.href);
+    const params = selection();
+    for (const key of catalogKeys) url.searchParams.delete(key);
+    for (const [key, value] of params) url.searchParams.set(key, value);
+    url.hash = 'projects';
+    if (url.href !== location.href) {
+      const state = { catalogShared: shared };
+      if (typing && typing === input) history.replaceState(state, '', url);
+      else history.pushState(state, '', url);
+    }
+    typing = input;
+    renderCatalog();
+  }
+
+  function saveCompatibility(event) {
+    changeCatalog(event.target === version ? version : null);
+    if (shared) return;
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(Object.fromEntries(new FormData(compatibility))));
+    } catch {
+      status.hidden = false;
+      status.textContent = tr('Die Auswahl bleibt nur auf dieser Seite erhalten.', 'Your choices are only available on this page.');
+    }
+  }
+
   for (const button of filters) {
     button.addEventListener('click', () => {
       category = button.dataset.filter;
-      for (const filterButton of filters) {
-        const active = filterButton === button;
-        filterButton.classList.toggle('active', active);
-        filterButton.setAttribute('aria-pressed', String(active));
-      }
-      filter();
+      changeCatalog(null);
     });
   }
-  search.addEventListener('input', filter);
-  filter();
-});
+  search.addEventListener('input', () => changeCatalog(search));
+  for (const field of [search, version]) {
+    field.addEventListener('blur', () => { typing = null; });
+  }
+  compatibility.closest('details').hidden = false;
+  compatibility.addEventListener('input', saveCompatibility);
+  compatibility.addEventListener('submit', event => event.preventDefault());
+  compatibility.addEventListener('reset', event => {
+    event.preventDefault();
+    for (const field of Object.values(fields)) field.value = '';
+    changeCatalog(null);
+    if (!shared) {
+      try {
+        localStorage.removeItem(storageKey);
+      } catch {
+        // The visible fields are already reset.
+      }
+    }
+  });
+  share.hidden = false;
+  share.querySelector('button').addEventListener('click', async () => {
+    const url = new URL(location.href);
+    url.search = selection();
+    url.hash = 'projects';
+    try {
+      await navigator.clipboard.writeText(url.href);
+      feedback.textContent = tr('Link kopiert', 'Link copied');
+    } catch {
+      window.prompt(tr('Link kopieren', 'Copy link'), url.href);
+    }
+  });
+  window.addEventListener('popstate', restoreCatalog);
+  window.addEventListener('hashchange', renderCatalog);
+  restoreCatalog();
+}
 
 const newsFilters = document.querySelector('#news-filters');
 if (newsFilters) {
@@ -122,117 +310,6 @@ if (newsFilters) {
   restoreFilters();
 }
 
-const compatibility = document.querySelector('#compatibility');
-if (compatibility) {
-  const { version, installation, architecture } = compatibility.elements;
-  const cards = document.querySelectorAll('.catalog [data-project]');
-  const status = document.querySelector('#compatibility-status');
-  const storageKey = 'ha-project-compatibility';
-  const german = document.documentElement.lang === 'de';
-  const tr = (de, en) => german ? de : en;
-
-  function parseVersion(text) {
-    const match = text.trim().match(/^v?(\d{4})\.(0?[1-9]|1[0-2])(?:\.(\d+))?((?:b|a|rc|dev)\d+)?$/i);
-    if (!match) return null;
-    return [Number(match[1]), Number(match[2]), Number(match[3] || 0), match[4] ? -1 : 0];
-  }
-
-  function meetsMinimum(current, minimum) {
-    const required = parseVersion(minimum);
-    for (let i = 0; i < required.length; i++) {
-      if (current[i] !== required[i]) return current[i] > required[i];
-    }
-    return true;
-  }
-
-  function evaluate(card, current) {
-    const { minimum, architectures, kind } = card.dataset;
-    const missing = [];
-    const conflicts = [];
-    const passed = [];
-    if (minimum) {
-      const requirement = tr('Home Assistant ab ' + minimum, 'Home Assistant ' + minimum + ' or later');
-      if (!current) missing.push(requirement);
-      else if (!meetsMinimum(current, minimum)) conflicts.push(requirement);
-      else passed.push(requirement);
-    }
-    if (kind !== 'integration') {
-      const needsOS = kind === 'app';
-      const installRequirement = needsOS ? 'Home Assistant OS'
-        : tr('App-Store mit Supervisor', 'App store with Supervisor');
-      if (!installation.value) missing.push(installRequirement);
-      else if (installation.value === 'os' || (!needsOS && installation.value === 'supervised')) {
-        passed.push(installRequirement);
-      } else conflicts.push(installRequirement);
-      const supported = architectures.split(' ');
-      if (!architecture.value) missing.push(tr('Architektur', 'Architecture') + ': ' + supported.join(', '));
-      else if (!supported.includes(architecture.value)) {
-        conflicts.push(tr('Unterstützt: ', 'Supported: ') + supported.join(', '));
-      } else passed.push(architecture.value);
-    }
-    if (conflicts.length) return ['blocked', tr('Voraussetzung fehlt', 'Requirement unmet'), conflicts];
-    if (missing.length) return ['pending', tr('Noch zu prüfen', 'Still to check'), missing];
-    return ['matched', tr('Angaben passen', 'Requirements met'), passed];
-  }
-
-  function updateCompatibility() {
-    const current = parseVersion(version.value);
-    const invalid = version.value.trim() && !current;
-    version.setAttribute('aria-invalid', String(Boolean(invalid)));
-    const active = Boolean(version.value.trim() || installation.value || architecture.value);
-    let matched = 0;
-    for (const card of cards) {
-      const result = card.querySelector('.compatibility-result');
-      result.hidden = !active;
-      if (!active) continue;
-      const [state, heading, reasons] = evaluate(card, current);
-      result.dataset.state = state;
-      const label = document.createElement('strong');
-      label.textContent = heading;
-      result.replaceChildren(label, document.createTextNode(reasons.join(' · ')));
-      if (state === 'matched') matched++;
-    }
-    status.hidden = !active;
-    status.textContent = invalid
-      ? tr('Gib die Version im Format 2026.12.0 ein.', 'Enter a version such as 2026.12.0.')
-      : tr(matched + ' von ' + cards.length + ' Projekten erfüllen die geprüften Voraussetzungen.',
-           matched + ' of ' + cards.length + ' projects meet the checked requirements.');
-  }
-
-  function saveCompatibility() {
-    updateCompatibility();
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(Object.fromEntries(new FormData(compatibility))));
-    } catch {
-      status.hidden = false;
-      status.textContent = tr('Die Auswahl bleibt nur auf dieser Seite erhalten.', 'Your choices are only available on this page.');
-    }
-  }
-
-  try {
-    const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
-    for (const field of [version, installation, architecture]) {
-      if (typeof saved?.[field.name] === 'string') field.value = saved[field.name];
-    }
-  } catch {
-    // The check also works when browser storage is unavailable.
-  }
-  compatibility.closest('details').hidden = false;
-  compatibility.addEventListener('input', saveCompatibility);
-  compatibility.addEventListener('submit', event => event.preventDefault());
-  compatibility.addEventListener('reset', event => {
-    event.preventDefault();
-    for (const field of [version, installation, architecture]) field.value = '';
-    try {
-      localStorage.removeItem(storageKey);
-    } catch {
-      // Reset the visible fields even if storage is blocked.
-    }
-    updateCompatibility();
-  });
-  updateCompatibility();
-}
-
 const updateHeading = document.querySelector('.update-heading');
 if (updateHeading) {
   const fields = document.querySelectorAll('.update-check select');
@@ -298,6 +375,13 @@ if (updateHeading) {
 
   function restoreVersions() {
     const params = new URLSearchParams(location.search);
+    const catalog = new URLSearchParams();
+    for (const key of catalogKeys) {
+      if (params.has(key)) catalog.set(key, params.get(key));
+    }
+    for (const link of document.querySelectorAll('.results-link, .catalog .card h3 a')) {
+      link.search = catalog;
+    }
     for (const field of fields) {
       const version = params.get(field.name);
       const option = Array.from(field.options).find(item => item.dataset.version === version);

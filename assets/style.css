@@ -124,6 +124,16 @@ main{overflow-wrap:break-word}
 .card:hover .card-action, .card:focus-within .card-action { text-decoration: underline; text-underline-offset: 4px; }
 .filter, .search { min-height: 44px; }
 .filter:hover { border-color: var(--teal); }
+.catalog-share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  color: var(--teal);
+  font-size: 14px;
+}
+.catalog-share button { min-height: 44px; }
+.results-link { color: var(--teal); font-weight: 600; }
 #projects .search {
   flex: 1 1 270px;
   margin-left: 0;
