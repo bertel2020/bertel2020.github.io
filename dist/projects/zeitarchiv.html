@@ -6,7 +6,7 @@
 <meta property="og:locale" content="de_DE"><meta property="og:site_name" content="Roberto Martins · Home Assistant"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Zeitarchiv | Roberto Martins", "description": "Langzeitarchiv, Energie- und Wetterauswertungen sowie individuelle Zeitvergleiche – direkt in Home Assistant, ohne separaten InfluxDB/Grafana-Stack.", "url": "https://bertel2020.github.io/projects/zeitarchiv.html", "inLanguage": "de", "author": {"@type": "Person", "name": "Roberto Martins", "url": "https://github.com/bertel2020"}, "mainEntity": {"@type": "SoftwareSourceCode", "name": "Zeitarchiv", "codeRepository": ["https://github.com/bertel2020/HA-Apps", "https://github.com/bertel2020/HA-Zeitarchiv"]}}</script>
 <link rel="icon" href="../favicon.ico" sizes="any">
-<link rel="stylesheet" href="../assets/style.css?v=8e5e66e2e194"><script defer src="../assets/site.js?v=231284c220bb"></script></head><body><a class="skip" href="#main">Zum Inhalt</a><header class="site-header"><div class="wrap nav"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">b</span><span>bertel2020<small>Home Assistant Projects</small></span></a><nav class="navlinks" aria-label="Navigation"><a class="desktop" href="../index.html#projects">Projekte</a><a class="desktop" href="../index.html#releases">Releases</a><a href="../news.html">News</a><a class="insight-nav" href="../insights.html">Insights</a><a class="desktop" href="https://github.com/bertel2020" target="_blank" rel="noopener">GitHub ↗</a><a class="lang" href="../en/projects/zeitarchiv.html" hreflang="en" aria-label="English">EN</a></nav></div></header><main id="main"><section class="detail-top wrap"><div class="breadcrumbs"><a href="../index.html">Projekte</a> / Zeitarchiv</div><div class="detail-grid "><div><div class="project-identity"><img class="project-icon" src="../assets/brands/zeitarchiv-icon.png" alt=""><div class="kicker">App + Integration · Zeitarchiv</div></div><h1>Deine Daten. Über Jahre.</h1><p class="lead">Langzeitarchiv, Energie- und Wetterauswertungen sowie individuelle Zeitvergleiche – direkt in Home Assistant, ohne separaten InfluxDB/Grafana-Stack.</p><div class="actions"><a class="btn" href="#installation">Installation ↓</a><a class="btn btn-outline" href="https://github.com/bertel2020/HA-Apps/tree/main/zeitarchiv">GitHub ↗</a><a class="btn btn-outline" href="../news.html?project=zeitarchiv">Alle Änderungen</a></div></div><img class="preview" src="../assets/images/zeitarchiv-de.png" alt="Zeitarchiv – Original-Screenshot"></div>
+<link rel="stylesheet" href="../assets/style.css?v=9cb3cb2848d5"><script defer src="../assets/site.js?v=68f3dd96092c"></script></head><body><a class="skip" href="#main">Zum Inhalt</a><header class="site-header"><div class="wrap nav"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">b</span><span>bertel2020<small>Home Assistant Projects</small></span></a><nav class="navlinks" aria-label="Navigation"><a class="desktop" href="../index.html#projects">Projekte</a><a class="desktop" href="../index.html#releases">Releases</a><a href="../news.html">News</a><a class="insight-nav" href="../insights.html">Insights</a><a class="desktop" href="https://github.com/bertel2020" target="_blank" rel="noopener">GitHub ↗</a><a class="lang" href="../en/projects/zeitarchiv.html" hreflang="en" aria-label="English">EN</a></nav></div></header><main id="main"><section class="detail-top wrap"><div class="breadcrumbs"><a href="../index.html">Projekte</a> / Zeitarchiv</div><div class="detail-grid "><div><div class="project-identity"><img class="project-icon" src="../assets/brands/zeitarchiv-icon.png" alt=""><div class="kicker">App + Integration · Zeitarchiv</div></div><h1>Deine Daten. Über Jahre.</h1><p class="lead">Langzeitarchiv, Energie- und Wetterauswertungen sowie individuelle Zeitvergleiche – direkt in Home Assistant, ohne separaten InfluxDB/Grafana-Stack.</p><div class="actions"><a class="btn" href="#installation">Installation ↓</a><a class="btn btn-outline" href="https://github.com/bertel2020/HA-Apps/tree/main/zeitarchiv">GitHub ↗</a><a class="btn btn-outline" href="../news.html?project=zeitarchiv">Alle Änderungen</a></div></div><img class="preview" src="../assets/images/zeitarchiv-de.png" alt="Zeitarchiv – Original-Screenshot"></div>
 <nav class="project-nav" aria-label="Auf dieser Seite"><a href="#installation">Installation</a><a href="#update-check">Update-Check</a><a href="#troubleshooting">Hilfe bei Problemen</a><a href="#screenshots">App-Ansichten</a><a href="#features">Funktionen</a><a href="#github">GitHub</a><a href="#media">Videos &amp; Berichte</a></nav></section>
 <section class="wrap install-section">
 <div class="panel">
@@ -74,12 +74,11 @@
 <div class="update-checks"><div class="troubleshooting" data-version-key="app"
 data-version-field="" data-problem-field="body">
 <h3>Zeitarchiv · App</h3>
-<label>Symptom
-<select autocomplete="off">
-<option value="">Symptom auswählen</option>
-<option value="0">Regenminuten stehen nach Mitternacht auf null</option><option value="1">Diagramm bleibt leer</option><option value="2">App öffnet sich nicht</option>
-<option value="other">Anderes Problem</option>
-</select></label>
+<fieldset class="symptoms">
+<legend>Symptom auswählen</legend>
+<label><input type="radio" name="symptom-app" value="0"><span>Regenminuten stehen nach Mitternacht auf null</span></label><label><input type="radio" name="symptom-app" value="1"><span>Diagramm bleibt leer</span></label><label><input type="radio" name="symptom-app" value="2"><span>App öffnet sich nicht</span></label>
+<label><input type="radio" name="symptom-app" value="other"><span>Anderes Problem</span></label>
+</fieldset>
 <ol hidden><li>Prüfe im Verlauf, ob der Regensensor vor Mitternacht eingeschaltet war und seitdem seinen Zustand nicht geändert hat.</li></ol><ol hidden><li>Prüfe, ob der gewählte Zeitraum Messwerte enthält. Öffne dieselbe Entität in der Tabelle.</li><li>Fehlen auch dort Daten, prüfe unter Einstellungen → Verbindung, ob die Integration mit der App verbunden ist.</li></ol><ol hidden><li>Prüfe im App-Store, ob Zeitarchiv läuft. Öffne das App-Protokoll und suche nach dem ersten Startfehler.</li><li>Öffne die App direkt aus Home Assistant und prüfe, ob die Oberfläche dort lädt.</li></ol>
 <ol hidden>
 <li>Prüfe das Protokoll zum Zeitpunkt des Problems und notiere die erste Fehlermeldung.</li>
@@ -104,12 +103,11 @@ data-version-field="" data-problem-field="body">
 </div></div><div class="troubleshooting" data-version-key="integration"
 data-version-field="" data-problem-field="body">
 <h3>Zeitarchiv · Integration</h3>
-<label>Symptom
-<select autocomplete="off">
-<option value="">Symptom auswählen</option>
-<option value="0">Thermostat fehlt bei Auswahl über Label, Gerät oder Bereich</option><option value="1">Verbindung zur App scheitert</option><option value="2">Entität fehlt im Archiv</option>
-<option value="other">Anderes Problem</option>
-</select></label>
+<fieldset class="symptoms">
+<legend>Symptom auswählen</legend>
+<label><input type="radio" name="symptom-integration" value="0"><span>Thermostat fehlt bei Auswahl über Label, Gerät oder Bereich</span></label><label><input type="radio" name="symptom-integration" value="1"><span>Verbindung zur App scheitert</span></label><label><input type="radio" name="symptom-integration" value="2"><span>Entität fehlt im Archiv</span></label>
+<label><input type="radio" name="symptom-integration" value="other"><span>Anderes Problem</span></label>
+</fieldset>
 <ol hidden><li>Prüfe, ob die climate-Entität dem ausgewählten Label, Gerät oder Bereich zugeordnet ist.</li></ol><ol hidden><li>Prüfe, ob die App läuft und der eingetragene Host aus Home Assistant erreichbar ist. Der Standardport ist 8127.</li><li>Vergleiche den API-Token mit dem Wert unter Einstellungen → Verbindung in der App.</li></ol><ol hidden><li>Prüfe, ob die Entität in der Integration zur Erfassung ausgewählt ist.</li><li>Vergleiche den letzten Zustandswechsel in Home Assistant mit dem Zeitraum in der App. Prüfe nach dem nächsten Messwert erneut.</li></ol>
 <ol hidden>
 <li>Prüfe das Protokoll zum Zeitpunkt des Problems und notiere die erste Fehlermeldung.</li>

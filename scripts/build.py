@@ -76,8 +76,9 @@ def compatibility(project):
 
 
 def compatibility_form(lang):
-    return f"""<form id="compatibility" class="panel" hidden>
-<h3>{t(lang, 'Kompatibilität prüfen', 'Check compatibility')}</h3>
+    return f"""<details class="compatibility panel" hidden>
+<summary>{t(lang, 'Kompatibilität prüfen', 'Check compatibility')}<span id="compatibility-status" role="status" hidden></span></summary>
+<form id="compatibility">
 <div class="compatibility-fields">
 <label>{t(lang, 'Home-Assistant-Version', 'Home Assistant version')}
 <input name="version" placeholder="2026.12.0" maxlength="24" autocomplete="off" spellcheck="false" aria-describedby="compatibility-help"></label>
@@ -97,8 +98,7 @@ def compatibility_form(lang):
 <button type="reset" class="btn btn-outline">{t(lang, 'Zurücksetzen', 'Reset')}</button>
 </div>
 <p id="compatibility-help">{t(lang, 'Die Auswahl bleibt in diesem Browser. Prüfe die passende Hardware auf der Projektseite.', 'Your choices stay in this browser. Check hardware requirements on the project page.')}</p>
-<p id="compatibility-status" role="status" hidden></p>
-</form>"""
+</form></details>"""
 
 
 def project_mark(project, root, detail=False):
@@ -159,7 +159,7 @@ def home(l):
     press = ''.join(media(p,l,root) for p in media_projects)
     body=f'''<section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">{t(l,"Home Assistant · Open Source","Home Assistant · open source")}</div><h1>{title}.</h1><p>{t(l,"Lokale Lösungen für Wartung, Energie, Daten, Netzwerk und Gebäudetechnik. Entwickelt für den Alltag mit Home Assistant.","Local tools for maintenance, energy, data, networking and building automation. Built for everyday use with Home Assistant.")}</p><a class="btn btn-light" href="#projects">{t(l,"Projekte entdecken","Explore projects")} ↓</a></div><aside class="hero-side"><h2>{t(l,"Auf GitHub","On GitHub")}</h2><p>{t(l,"Öffentliche Repositories von bertel2020","Public repositories by bertel2020")}</p><div class="hero-metrics"><div><strong>{len(PROJECTS)}</strong><span>{t(l,"Projekte","Projects")}</span></div><div><strong>{stars}</strong><span>{t(l,"GitHub-Stars gesamt","Combined GitHub stars")}</span></div></div><p class="updated">{t(l,"GitHub-Datenstand","GitHub data as of")}: {date(SNAP["updated_at"],l)} · <a href="insights.html" style="color:#e2f5ee;text-decoration:underline">Project Insights →</a></p></aside></div></section>
 <section class="section wrap"><div class="section-title"><h2>{t(l,"Im Fokus","Featured projects")}</h2></div><div class="featured">{featured}</div></section>
-<section class="section wrap" id="projects"><div class="section-title"><h2>{t(l,"Alle Projekte","All projects")}</h2><p>{t(l,"Finde die passende Lösung für dein Zuhause.","Find the right tool for your home.")}</p></div>{compatibility_form(l)}<div class="filters" aria-label="{t(l,"Projekte filtern","Filter projects")}">{buttons}<input id="project-search" type="search" class="search" placeholder="{t(l,"Projekt oder Funktion suchen…","Search projects or features…")}" aria-label="{t(l,"Projekt oder Funktion suchen","Search projects or features")}"></div><div class="catalog">{catalog}</div><p id="empty-state" class="empty" role="status" hidden>{t(l,"Keine passenden Projekte gefunden.","No matching projects.")}</p></section>
+<section class="section wrap" id="projects"><div class="section-title"><h2>{t(l,"Alle Projekte","All projects")}</h2><p>{t(l,"Finde die passende Lösung für dein Zuhause.","Find the right tool for your home.")}</p></div><div class="filters" aria-label="{t(l,"Projekte filtern","Filter projects")}"><input id="project-search" type="search" class="search" placeholder="{t(l,"Projekt oder Funktion suchen…","Search projects or features…")}" aria-label="{t(l,"Projekt oder Funktion suchen","Search projects or features")}">{buttons}</div>{compatibility_form(l)}<div class="catalog">{catalog}</div><p id="empty-state" class="empty" role="status" hidden>{t(l,"Keine passenden Projekte gefunden.","No matching projects.")}</p></section>
 <section class="section wrap" id="releases"><div class="section-title"><h2>{t(l,"Aktuelle Releases","Latest releases")}</h2><p>{t(l,"Stabile Veröffentlichungen aus GitHub","Stable releases from GitHub")}</p></div><div class="release-list">{rels}</div><a class="back" href="news.html">{t(l,"Alle Meldungen und Releases","All news and releases")} →</a></section>
 <section class="section wrap" id="media"><div class="section-title"><h2>{t(l,"Videos & Berichte","Videos & coverage")}</h2></div><div class="media-grid">{press}</div></section>'''
     return page(l,f'{title} | Roberto Martins',t(l,'Open-Source-Integrationen und Apps für Home Assistant von Roberto Martins.','Open-source integrations and apps for Home Assistant by Roberto Martins.'),folder(l)+'index.html',other,root,body)
@@ -303,7 +303,7 @@ def troubleshooting(project, lang, histories):
         target = 'update-check' if key == 'version' else 'update-check-' + key
         for index, symptom in enumerate(TROUBLESHOOTING[repo]):
             label, *steps = symptom[lang]
-            options.append(f'<option value="{index}">{esc(label)}</option>')
+            options.append(f'<label><input type="radio" name="symptom-{key}" value="{index}"><span>{esc(label)}</span></label>')
             items = ''.join(f'<li>{esc(step)}</li>' for step in steps)
             checks.append(f'<ol hidden>{items}</ol>')
             if 'fix' not in symptom or not history:
@@ -334,12 +334,11 @@ def troubleshooting(project, lang, histories):
         sections.append(f"""<div class="troubleshooting" data-version-key="{key}"
 data-version-field="{version_field}" data-problem-field="{problem_field}">
 <h3>{esc(title)}</h3>
-<label>{t(lang, 'Symptom', 'Symptom')}
-<select autocomplete="off">
-<option value="">{t(lang, 'Symptom auswählen', 'Select a symptom')}</option>
+<fieldset class="symptoms">
+<legend>{t(lang, 'Symptom auswählen', 'Select a symptom')}</legend>
 {''.join(options)}
-<option value="other">{t(lang, 'Anderes Problem', 'Other issue')}</option>
-</select></label>
+<label><input type="radio" name="symptom-{key}" value="other"><span>{t(lang, 'Anderes Problem', 'Other issue')}</span></label>
+</fieldset>
 {''.join(checks)}
 <ol hidden>
 <li>{t(lang, 'Prüfe das Protokoll zum Zeitpunkt des Problems und notiere die erste Fehlermeldung.', 'Check the log at the time of the issue and note the first error message.')}</li>

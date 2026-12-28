@@ -217,7 +217,7 @@ if (compatibility) {
   } catch {
     // The check also works when browser storage is unavailable.
   }
-  compatibility.hidden = false;
+  compatibility.closest('details').hidden = false;
   compatibility.addEventListener('input', saveCompatibility);
   compatibility.addEventListener('submit', event => event.preventDefault());
   compatibility.addEventListener('reset', event => {
@@ -250,11 +250,11 @@ if (updateHeading) {
   }
 
   function updateReport(section) {
-    const symptom = section.querySelector('select');
+    const symptom = section.querySelector('input:checked');
     const report = section.querySelector('.report');
     const field = Array.from(fields).find(item => item.name === section.dataset.versionKey);
     for (const fix of section.querySelectorAll('.confirmed-fix')) {
-      fix.hidden = fix.dataset.symptom !== symptom.value || !field?.value
+      fix.hidden = fix.dataset.symptom !== symptom?.value || !field?.value
         || Number(field.value) <= Number(fix.dataset.fixIndex);
       if (fix.hidden) continue;
       const manual = fix.querySelector('.fix-steps');
@@ -262,9 +262,10 @@ if (updateHeading) {
       manual.hidden = !steps.length;
       manual.querySelector('ul').replaceChildren(...Array.from(steps, step => step.cloneNode(true)));
     }
-    report.hidden = !symptom.value;
-    section.querySelectorAll('ol').forEach((list, index) => {
-      list.hidden = index + 1 !== symptom.selectedIndex;
+    report.hidden = !symptom;
+    const lists = section.querySelectorAll('ol');
+    lists.forEach((list, index) => {
+      list.hidden = symptom?.value !== (index === lists.length - 1 ? 'other' : String(index));
     });
     if (report.hidden) return;
 
@@ -281,8 +282,8 @@ if (updateHeading) {
     }
 
     const project = section.querySelector('h3').textContent;
-    const problem = symptom.selectedOptions[0].textContent;
-    const link = report.querySelector('a');
+    const problem = symptom.nextElementSibling.textContent;
+    const link = report.querySelector('.btn');
     const url = new URL(link.href);
     const { versionField, problemField } = section.dataset;
     url.searchParams.set('title', '[' + project + '] ' + problem);
@@ -322,7 +323,7 @@ if (updateHeading) {
     field.addEventListener('change', changeVersion);
   }
   for (const section of help) {
-    section.querySelector('select').addEventListener('change', () => updateReport(section));
+    section.querySelector('.symptoms').addEventListener('change', () => updateReport(section));
   }
   window.addEventListener('popstate', restoreVersions);
   window.addEventListener('hashchange', updateLinks);
