@@ -554,6 +554,11 @@
     "repo": "HA-Housekeeper",
     "tag": "v2.6.0"
   },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v2.7.0": {
+    "published": "2026-12-28T16:46:21Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v2.7.0"
+  },
   "https://github.com/bertel2020/HA-Proxon_FWT/releases/tag/v1.0.0": {
     "published": "2026-09-05T10:29:51Z",
     "repo": "HA-Proxon_FWT",

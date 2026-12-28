@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T16:29:27.030571+00:00",
+  "updated_at": "2026-12-28T17:02:51.834970+00:00",
   "repos": {
     "HA-Apps": {
       "stars": 66,
@@ -72,7 +72,7 @@
         "name": "v1.20.0",
         "html_url": "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v1.20.0",
         "published_at": "2026-12-23T17:44:25Z",
-        "downloads": 44,
+        "downloads": 46,
         "asset_count": 1
       }
     },
@@ -81,17 +81,17 @@
       "forks": 17,
       "url": "https://github.com/bertel2020/HA-Housekeeper",
       "branch": "main",
-      "pushed_at": "2026-12-27T22:59:00Z",
+      "pushed_at": "2026-12-28T16:42:23Z",
       "requirements": {
         "minimum_ha": "2026.8.0",
         "checked_at": "2026-12-28"
       },
       "release": {
-        "tag_name": "v2.6.0",
-        "name": "v2.6.0",
-        "html_url": "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v2.6.0",
-        "published_at": "2026-12-17T08:25:29Z",
-        "downloads": 4927,
+        "tag_name": "v2.7.0",
+        "name": "v2.7.0",
+        "html_url": "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v2.7.0",
+        "published_at": "2026-12-28T16:46:21Z",
+        "downloads": 2,
         "asset_count": 1
       }
     },
@@ -110,7 +110,7 @@
         "name": "v2.7.0",
         "html_url": "https://github.com/bertel2020/HA-Proxon_FWT/releases/tag/v2.7.0",
         "published_at": "2026-12-23T17:31:55Z",
-        "downloads": 5,
+        "downloads": 6,
         "asset_count": 1
       }
     },
@@ -144,7 +144,7 @@
         "name": "Zeitarchiv Integration 1.14.0",
         "html_url": "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.14.0",
         "published_at": "2026-12-26T18:58:46Z",
-        "downloads": 1086,
+        "downloads": 1088,
         "asset_count": 1
       }
     },
@@ -182,7 +182,7 @@
         "name": "v1.5.0",
         "html_url": "https://github.com/bertel2020/HA-bwt_aqa_perla/releases/tag/v1.5.0",
         "published_at": "2026-12-01T15:36:23Z",
-        "downloads": 21,
+        "downloads": 22,
         "asset_count": 1
       }
     },
@@ -239,7 +239,7 @@
         "name": "v2.8.3",
         "html_url": "https://github.com/bertel2020/HA-kostal_piko/releases/tag/v2.8.3",
         "published_at": "2026-12-03T16:44:50Z",
-        "downloads": 96,
+        "downloads": 97,
         "asset_count": 1
       }
     }
