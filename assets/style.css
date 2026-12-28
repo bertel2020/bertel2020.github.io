@@ -505,6 +505,20 @@ main{overflow-wrap:break-word}
 #insight-trend:focus { outline: none; }
 
 .update-section { margin-bottom: 22px; }
+.story-actions, .update-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.story-actions { flex-direction: column; align-items: flex-start; }
+.story-actions a { color: var(--teal); font-weight: 620; padding: 6px 0; }
+.story-actions a:first-child { padding-top: 0; }
+.update-heading { margin-bottom: 16px; }
+.update-heading h2 { margin: 0; }
+.update-heading button { color: var(--teal); min-height: 44px; }
+.update-heading span { font-size: 14px; color: var(--muted); }
+.update-check:target h3 { color: var(--teal); }
 .update-checks {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));

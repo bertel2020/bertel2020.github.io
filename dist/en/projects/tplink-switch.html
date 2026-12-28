@@ -6,8 +6,8 @@
 <meta property="og:locale" content="en_GB"><meta property="og:site_name" content="Roberto Martins · Home Assistant"><meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "TP-Link Switch | Roberto Martins", "description": "Monitor TP-Link JetStream switches via SNMP: ports, throughput, errors and learned devices.", "url": "https://bertel2020.github.io/en/projects/tplink-switch.html", "inLanguage": "en", "author": {"@type": "Person", "name": "Roberto Martins", "url": "https://github.com/bertel2020"}, "mainEntity": {"@type": "SoftwareSourceCode", "name": "TP-Link Switch", "codeRepository": ["https://github.com/bertel2020/HA-TPLink_Switch"]}}</script>
 <link rel="icon" href="../../favicon.ico" sizes="any">
-<link rel="stylesheet" href="../../assets/style.css?v=d4428cb73a0b"><script defer src="../../assets/site.js?v=99f1c97ecd52"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="wrap nav"><a class="brand" href="../../en/index.html"><span class="brand-mark" aria-hidden="true">b</span><span>bertel2020<small>Home Assistant Projects</small></span></a><nav class="navlinks" aria-label="Navigation"><a class="desktop" href="../../en/index.html#projects">Projects</a><a class="desktop" href="../../en/index.html#releases">Releases</a><a href="../../en/news.html">News</a><a class="insight-nav" href="../../en/insights.html">Insights</a><a class="desktop" href="https://github.com/bertel2020" target="_blank" rel="noopener">GitHub ↗</a><a class="lang" href="../../projects/tplink-switch.html" hreflang="de" aria-label="Deutsch">DE</a></nav></div></header><main id="main"><section class="detail-top wrap"><div class="breadcrumbs"><a href="../index.html">Projects</a> / TP-Link Switch</div><div class="detail-grid no-image"><div><div class="kicker">Integration · TP-Link Switch</div><h1>Monitor switches locally.</h1><p class="lead">Monitor TP-Link JetStream switches via SNMP: ports, throughput, errors and learned devices.</p><div class="actions"><a class="btn" href="#installation">Installation ↓</a><a class="btn btn-outline" href="https://github.com/bertel2020/HA-TPLink_Switch">GitHub ↗</a><a class="btn btn-outline" href="../news.html?project=tplink-switch">All changes</a></div></div></div>
-<nav class="project-nav" aria-label="On this page"><a href="#installation">Installation</a><a href="#update-check">Update-Check</a><a href="#features">Features</a><a href="#github">GitHub</a></nav></section>
+<link rel="stylesheet" href="../../assets/style.css?v=4d8250806916"><script defer src="../../assets/site.js?v=698e9e744fe2"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="wrap nav"><a class="brand" href="../../en/index.html"><span class="brand-mark" aria-hidden="true">b</span><span>bertel2020<small>Home Assistant Projects</small></span></a><nav class="navlinks" aria-label="Navigation"><a class="desktop" href="../../en/index.html#projects">Projects</a><a class="desktop" href="../../en/index.html#releases">Releases</a><a href="../../en/news.html">News</a><a class="insight-nav" href="../../en/insights.html">Insights</a><a class="desktop" href="https://github.com/bertel2020" target="_blank" rel="noopener">GitHub ↗</a><a class="lang" href="../../projects/tplink-switch.html" hreflang="de" aria-label="Deutsch">DE</a></nav></div></header><main id="main"><section class="detail-top wrap"><div class="breadcrumbs"><a href="../index.html">Projects</a> / TP-Link Switch</div><div class="detail-grid no-image"><div><div class="kicker">Integration · TP-Link Switch</div><h1>Monitor switches locally.</h1><p class="lead">Monitor TP-Link JetStream switches via SNMP: ports, throughput, errors and learned devices.</p><div class="actions"><a class="btn" href="#installation">Installation ↓</a><a class="btn btn-outline" href="https://github.com/bertel2020/HA-TPLink_Switch">GitHub ↗</a><a class="btn btn-outline" href="../news.html?project=tplink-switch">All changes</a></div></div></div>
+<nav class="project-nav" aria-label="On this page"><a href="#installation">Installation</a><a href="#update-check">Update check</a><a href="#features">Features</a><a href="#github">GitHub</a></nav></section>
 <section class="wrap install-section">
 <div class="panel">
 <h2 id="installation">Installation</h2>
@@ -24,14 +24,18 @@
 </div></section>
 <section class="wrap update-section">
 <div class="panel">
-<h2 id="update-check">Update-Check</h2>
+<div class="update-heading" id="update-check">
+<h2>Update check</h2>
+<button type="button" class="btn btn-outline" hidden>Copy link</button>
+<span role="status"></span>
+</div>
 <div class="update-checks"><div class="update-check">
 <h3>TP-Link Switch</h3>
 <p>Current version <strong>v0.11.1</strong></p>
 <label>Installed version
-<select autocomplete="off">
+<select name="version" autocomplete="off">
 <option value="">Select a version</option>
-<option value="0">v0.11.1</option><option value="1">v0.11.0</option><option value="2">v0.10.0</option><option value="3">v0.9.0</option><option value="4">v0.8.0</option><option value="5">Earlier than v0.8.0</option>
+<option value="0" data-version="v0.11.1">v0.11.1</option><option value="1" data-version="v0.11.0">v0.11.0</option><option value="2" data-version="v0.10.0">v0.10.0</option><option value="3" data-version="v0.9.0">v0.9.0</option><option value="4" data-version="v0.8.0">v0.8.0</option><option value="5" data-version="before-v0.8.0">Earlier than v0.8.0</option>
 </select></label>
 <p class="update-status" role="status"></p>
 <div class="update-results" hidden>

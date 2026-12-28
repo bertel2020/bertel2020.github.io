@@ -233,41 +233,93 @@ if (compatibility) {
   updateCompatibility();
 }
 
-for (const check of document.querySelectorAll('.update-check')) {
-  const select = check.querySelector('select');
+const updateHeading = document.querySelector('.update-heading');
+if (updateHeading) {
+  const fields = document.querySelectorAll('.update-check select');
+  const languageLink = document.querySelector('.navlinks .lang');
+  const languagePath = languageLink.getAttribute('href');
+  const copy = updateHeading.querySelector('button');
+  const feedback = updateHeading.querySelector('[role="status"]');
+  const german = document.documentElement.lang === 'de';
+
+  function updateLinks() {
+    languageLink.setAttribute('href', languagePath + location.search + location.hash);
+    feedback.textContent = '';
+  }
+
+  function restoreVersions() {
+    const params = new URLSearchParams(location.search);
+    for (const field of fields) {
+      const version = params.get(field.name);
+      const option = Array.from(field.options).find(item => item.dataset.version === version);
+      field.value = option?.value ?? '';
+      showChanges(field);
+    }
+    updateLinks();
+  }
+
+  function changeVersion(event) {
+    const field = event.target;
+    showChanges(field);
+    const url = new URL(location.href);
+    const version = field.selectedOptions[0].dataset.version;
+    if (version) url.searchParams.set(field.name, version);
+    else url.searchParams.delete(field.name);
+    url.hash = field.closest('.update-check').id || 'update-check';
+    if (url.href !== location.href) history.pushState(null, '', url);
+    updateLinks();
+  }
+
+  for (const field of fields) {
+    field.addEventListener('change', changeVersion);
+  }
+  window.addEventListener('popstate', restoreVersions);
+  window.addEventListener('hashchange', updateLinks);
+  restoreVersions();
+
+  copy.hidden = !fields.length;
+  copy.addEventListener('click', async () => {
+    const url = new URL(location.href);
+    if (!url.hash.startsWith('#update-check')) url.hash = 'update-check';
+    try {
+      await navigator.clipboard.writeText(url.href);
+      feedback.textContent = german ? 'Link kopiert' : 'Link copied';
+    } catch {
+      window.prompt(german ? 'Link kopieren' : 'Copy link', url.href);
+    }
+  });
+}
+
+function showChanges(select) {
+  const check = select.closest('.update-check');
   const results = check.querySelector('.update-results');
   const steps = check.querySelector('.release-update');
   const status = check.querySelector('.update-status');
   const german = document.documentElement.lang === 'de';
 
-  function showChanges() {
-    const selected = select.value;
-    const count = Number(selected);
-    results.hidden = count === 0;
-    status.textContent = '';
-    if (!selected) return;
-    if (!count) {
-      status.textContent = german ? 'Du hast die aktuelle Version.' : 'You have the current version.';
-      return;
-    }
-    for (const item of results.querySelectorAll('[data-index]')) {
-      item.hidden = Number(item.dataset.index) >= count;
-    }
-    steps.hidden = !steps.querySelector('li:not([hidden])');
-    const latest = select.options[1].textContent;
-    status.textContent = german ? 'Update auf ' + latest + ' verfügbar.' : 'Update to ' + latest + ' available.';
-    if (count === select.options.length - 2) {
-      status.textContent += german
-        ? ' Die Übersicht beginnt bei ' + select.options[count].textContent + '.'
-        : ' The list starts at ' + select.options[count].textContent + '.';
-    }
-    if (steps.hidden) {
-      status.textContent += german
-        ? ' Keine manuellen Schritte in den vorliegenden Zusammenfassungen.'
-        : ' The available summaries list no manual steps.';
-    }
+  const selected = select.value;
+  const count = Number(selected);
+  results.hidden = count === 0;
+  status.textContent = '';
+  if (!selected) return;
+  if (!count) {
+    status.textContent = german ? 'Du hast die aktuelle Version.' : 'You have the current version.';
+    return;
   }
-
-  select.addEventListener('change', showChanges);
-  showChanges();
+  for (const item of results.querySelectorAll('[data-index]')) {
+    item.hidden = Number(item.dataset.index) >= count;
+  }
+  steps.hidden = !steps.querySelector('li:not([hidden])');
+  const latest = select.options[1].textContent;
+  status.textContent = german ? 'Update auf ' + latest + ' verfügbar.' : 'Update to ' + latest + ' available.';
+  if (count === select.options.length - 2) {
+    status.textContent += german
+      ? ' Die Übersicht beginnt bei ' + select.options[count].textContent + '.'
+      : ' The list starts at ' + select.options[count].textContent + '.';
+  }
+  if (steps.hidden) {
+    status.textContent += german
+      ? ' Keine manuellen Schritte in den vorliegenden Zusammenfassungen.'
+      : ' The available summaries list no manual steps.';
+  }
 }

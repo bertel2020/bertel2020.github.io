@@ -121,6 +121,11 @@ def render(out, base, lang, projects, repos):
         if update:
             text += f'<p class="release-update"><strong>{update_label}</strong> {escape(update)}</p>'
         attributes = f' data-project="{escape(project)}" data-component="{component}"' if project else ''
+        if project and (release or component == 'app'):
+            target = 'update-check' + ('-' + component if component else '')
+            label = 'Update prüfen' if de else 'Check for updates'
+            check = f'<a href="{escape(path)}#{target}">{label}</a>'
+            action = f'<div class="story-actions">{check}{action}</div>'
         rows.append(f'''<article class="story"{anchor}{attributes}><time datetime="{escape(stamp)}">{day}</time>
 <div><h2><a href="{escape(path)}">{escape(headline)}</a></h2>{text}</div>{action}</article>''')
     ET.ElementTree(rss).write(out/'rss.xml', encoding='utf-8', xml_declaration=True)

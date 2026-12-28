@@ -267,8 +267,12 @@ def update_check(project, lang):
             checks.append(f'<div><h3>{esc(heading)}</h3><p>{message}</p></div>')
             continue
         latest = history[0][0]
-        options = ''.join(f'<option value="{i}">{esc(entry[0])}</option>' for i, entry in enumerate(history))
-        options += f'<option value="{len(history)}">{t(lang, "Älter als", "Earlier than")} {esc(history[-1][0])}</option>'
+        key = component.lower() if project['kind'] == 'bundle' else 'version'
+        anchor = f' id="update-check-{key}"' if key != 'version' else ''
+        options = ''.join(f'<option value="{i}" data-version="{esc(entry[0])}">{esc(entry[0])}</option>'
+                          for i, entry in enumerate(history))
+        oldest = esc(history[-1][0])
+        options += f'<option value="{len(history)}" data-version="before-{oldest}">{t(lang, "Älter als", "Earlier than")} {oldest}</option>'
         steps, releases = [], []
         for index, (tag, summary, update, url) in enumerate(history):
             if update:
@@ -277,11 +281,11 @@ def update_check(project, lang):
             releases.append(f'<li data-index="{index}">{link}<p>{esc(summary)}</p></li>' if summary
                             else f'<li data-index="{index}">{link}</li>')
         steps.reverse()
-        checks.append(f"""<div class="update-check">
+        checks.append(f"""<div class="update-check"{anchor}>
 <h3>{esc(heading)}</h3>
 <p>{t(lang, 'Aktuelle Version', 'Current version')} <strong>{esc(latest)}</strong></p>
 <label>{t(lang, 'Installierte Version', 'Installed version')}
-<select autocomplete="off">
+<select name="{key}" autocomplete="off">
 <option value="">{t(lang, 'Version auswählen', 'Select a version')}</option>
 {options}
 </select></label>
@@ -296,7 +300,11 @@ def update_check(project, lang):
 </div></div>""")
     return f"""<section class="wrap update-section">
 <div class="panel">
-<h2 id="update-check">Update-Check</h2>
+<div class="update-heading" id="update-check">
+<h2>{t(lang, 'Update-Check', 'Update check')}</h2>
+<button type="button" class="btn btn-outline" hidden>{t(lang, 'Link kopieren', 'Copy link')}</button>
+<span role="status"></span>
+</div>
 <div class="update-checks">{''.join(checks)}</div>
 </div></section>"""
 
@@ -322,7 +330,7 @@ def details(p,l):
         rows+=f'<div class="repo-row"><a href="{GH}/{r}">{r} ↗</a><div class="info"><a href="{GH}/{r}{'/tree/main/zeitarchiv' if r=='HA-Apps' else ''}#readme">README ↗</a>{stats}{link}</div></div>'
     med=media(p,l,root)
     demos = p[l].get('demo', [])
-    links = [('installation', 'Installation'), ('update-check', 'Update-Check')]
+    links = [('installation', 'Installation'), ('update-check', t(l, 'Update-Check', 'Update check'))]
     links.extend((demo['id'], demo['label']) for demo in demos)
     links.extend([
         ('features', t(l, 'Funktionen', 'Features')),
