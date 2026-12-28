@@ -522,8 +522,7 @@
   },
   {
     "id": "fritzbox-network",
-    "name": "FRITZ!Box Netzwerk",
-    "name_en": "FRITZ!Box Network",
+    "name": "FRITZ!Box Cockpit",
     "category": "connect",
     "kind": "integration",
     "installation": {
@@ -571,6 +570,50 @@
         "HA-fritzbox_network",
         "screenshots-en/overview-light.png"
       ]
+    }
+  },
+  {
+    "id": "audi-connect",
+    "name": "Audi Connect",
+    "category": "mobility",
+    "kind": "integration",
+    "installation": {
+      "minimum_ha": "2025.11.0",
+      "domain": "ha_audi_connect",
+      "de": "Du brauchst ein myAudi-Konto mit einem verknüpften Fahrzeug. Für Aktionen wie das Entriegeln benötigst du die S-PIN.",
+      "en": "You need a myAudi account with a linked vehicle. Actions such as unlocking require your S-PIN."
+    },
+    "repos": ["HA-audi_connect"],
+    "color": "#394650",
+    "de": {
+      "headline": "Dein Audi in Home Assistant.",
+      "description": "Sieh auf dem Dashboard, wie weit du noch fahren kannst, ob die Türen verriegelt sind und wann dein Audi fertig geladen ist.",
+      "search": [
+        {"text": "Reichweite und Ladestand prüfen", "keywords": "Auto Fahrzeug myAudi Batterie Tank Kilometerstand"},
+        {"text": "Klimatisierung starten", "keywords": "Standheizung Fernsteuerung"}
+      ],
+      "features": [
+        "Reichweite, Kilometerstand und Tankfüllstand oder Ladestand abrufen",
+        "Türen, Fenster und Warnmeldungen in der Dashboard-Karte prüfen",
+        "Fahrzeug verriegeln und Klimatisierung starten, sofern Audi die Funktionen für dein Fahrzeug freigibt"
+      ]
+    },
+    "en": {
+      "headline": "Your Audi in Home Assistant.",
+      "description": "Check your remaining range, door locks and estimated charging time on your dashboard.",
+      "search": [
+        {"text": "Check range and charge level", "keywords": "car vehicle myAudi battery fuel mileage"},
+        {"text": "Start climate control", "keywords": "auxiliary heater remote control"}
+      ],
+      "features": [
+        "Check range, mileage and fuel or battery level",
+        "Review doors, windows and warnings on the dashboard card",
+        "Lock your car and start climate control where Audi supports these features for your vehicle"
+      ]
+    },
+    "images": {
+      "de": ["HA-audi_connect", "assets/card-light.png"],
+      "en": ["HA-audi_connect", "assets/card-en.png"]
     }
   },
   {

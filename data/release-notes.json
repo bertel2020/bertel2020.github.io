@@ -133,6 +133,24 @@
       "en": "The card editor handles live readings without errors. Labels and values no longer overlap on narrow screens."
     }
   },
+  "HA-audi_connect": {
+    "v1.2.0": {
+      "de": "Neue Ladeprofile erscheinen beim nächsten Abruf. Die Integration prüft täglich, ob sich die Fahrzeugliste geändert hat.",
+      "en": "New charging profiles appear on the next refresh. The integration checks the vehicle list for changes daily.",
+      "update": {
+        "de": "Aktualisiere Home Assistant vorab auf mindestens 2025.11.0. Prüfe Automationen, die das entfallene Attribut position_age_minutes verwenden.",
+        "en": "Upgrade Home Assistant to at least 2025.11.0 first. Check automations that use the removed position_age_minutes attribute."
+      }
+    },
+    "v1.1.0": {
+      "de": "Die Fahrzeugkarte zeigt Warnmeldungen mit Symbolen in der Sprache des Kontos an.",
+      "en": "The vehicle card shows warnings with icons in the account language."
+    },
+    "v1.0.0": {
+      "de": "Die neue Dashboard-Karte zeigt Fahrzeugstatus, Fahrten, Klimatisierung sowie Türen und Fenster.",
+      "en": "The new dashboard card shows vehicle status, trips, climate controls, doors and windows."
+    }
+  },
   "HA-fritzbox_network": {
     "v1.31.0": {
       "de": "Der Internetzugang einzelner Geräte oder Gruppen lässt sich zeitlich begrenzen. Die Sperre endet automatisch zur gewählten Uhrzeit.",

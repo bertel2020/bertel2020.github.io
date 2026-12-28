@@ -136,7 +136,7 @@ def home(l):
     root='../' if l=='en' else ''
     other='index.html' if l=='en' else 'en/index.html'
     title=t(l,'Open Source für dein Smart Home','Open source for your smart home')
-    categories=[('all',t(l,'Alle','All')),('system',t(l,'System','System')),('energy',t(l,'Energie & Daten','Energy & data')),('connect',t(l,'Netzwerk & Gateways','Network & gateways')),('climate',t(l,'Klima & Wasser','Climate & water'))]
+    categories=[('all',t(l,'Alle','All')),('system',t(l,'System','System')),('energy',t(l,'Energie & Daten','Energy & data')),('connect',t(l,'Netzwerk & Gateways','Network & gateways')),('climate',t(l,'Klima & Wasser','Climate & water')),('mobility',t(l,'Mobilität','Mobility'))]
     buttons=''.join(f'<button class="filter {"active" if key=="all" else ""}" data-filter="{key}" aria-pressed="{str(key=="all").lower()}">{label}</button>' for key,label in categories)
     releases=sorted([(r['release'],repo,p) for p in PROJECTS for repo in p['repos'] for r in [REPOS.get(repo,{})] if r.get('release')],key=lambda x:x[0].get('published_at') or '',reverse=True)[:6]
     rels=''.join(f'<a class="release" href="{esc(rel["html_url"])}"><span><strong>{esc(name(p,l))}</strong><small>{esc(repo)} · {date(rel.get("published_at"),l)}</small></span><span class="version">{esc(rel["tag_name"])} ↗</span></a>' for rel,repo,p in releases)
@@ -208,10 +208,11 @@ def installation(project, lang):
     steps = []
     for repo in project['repos']:
         app = repo == project['repos'][0] and kind in ('app', 'bundle')
-        guide = f'{GH}/{repo}/blob/main/'
+        branch = REPOS.get(repo, {}).get('branch', 'main')
+        guide = f'{GH}/{repo}/blob/{branch}/'
         if bundle and app:
             guide += 'zeitarchiv/'
-        default_lang = 'de' if repo in ('HA-fritzbox_network', 'HA-fritzbox_phone', 'HA-Proxon_FWT', 'HA-kostal_piko', 'HA-bwt_aqa_perla') else 'en'
+        default_lang = 'de' if repo in ('HA-audi_connect', 'HA-fritzbox_network', 'HA-fritzbox_phone', 'HA-Proxon_FWT', 'HA-kostal_piko', 'HA-bwt_aqa_perla') else 'en'
         guide += 'README.md' if lang == default_lang else f'README.{lang}.md'
         if app:
             title = t(lang, 'App installieren', 'Install the app')

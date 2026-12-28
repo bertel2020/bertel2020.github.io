@@ -223,6 +223,25 @@
         "minimum_ha": "2025.8.0",
         "checked_at": "2026-12-27"
       }
+    },
+    "HA-audi_connect": {
+      "branch": "master",
+      "forks": 0,
+      "pushed_at": "2026-12-01T09:00:29Z",
+      "stars": 0,
+      "url": "https://github.com/bertel2020/HA-audi_connect",
+      "release": {
+        "asset_count": 1,
+        "downloads": 2,
+        "html_url": "https://github.com/bertel2020/HA-audi_connect/releases/tag/v1.2.0",
+        "name": "v1.2.0",
+        "published_at": "2026-12-01T09:00:30Z",
+        "tag_name": "v1.2.0"
+      },
+      "requirements": {
+        "minimum_ha": "2025.11.0",
+        "checked_at": "2026-12-28"
+      }
     }
   }
 }

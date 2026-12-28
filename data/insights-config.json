@@ -11,6 +11,7 @@
     "HA-Device-Proxy": {"source":"addons","key":"194d6409_device_proxy"},
     "HA-Enocean-Eltako": {"source":"custom_integrations","key":"enocean_eltako"},
     "HA-fritzbox_network": {"source":"custom_integrations","key":"fritzbox_network"},
+    "HA-audi_connect": {"source":"custom_integrations","key":"ha_audi_connect"},
     "HA-fritzbox_phone": {"source":"custom_integrations","key":"fritzbox_phone"},
     "HA-Proxon_FWT": {"source":"custom_integrations","key":"proxon_modbus"},
     "HA-kostal_piko": {"source":"custom_integrations","key":"kostal","shared_domain":true},
