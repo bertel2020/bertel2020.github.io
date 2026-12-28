@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T09:04:51.923180+00:00",
+  "updated_at": "2026-12-28T10:13:41.556416+00:00",
   "repos": {
     "HA-Apps": {
       "stars": 65,
@@ -72,7 +72,7 @@
         "name": "v1.20.0",
         "html_url": "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v1.20.0",
         "published_at": "2026-12-23T17:44:25Z",
-        "downloads": 38,
+        "downloads": 39,
         "asset_count": 1
       }
     },
@@ -91,7 +91,7 @@
         "name": "v2.6.0",
         "html_url": "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v2.6.0",
         "published_at": "2026-12-17T08:25:29Z",
-        "downloads": 4903,
+        "downloads": 4908,
         "asset_count": 1
       }
     },
@@ -144,7 +144,7 @@
         "name": "Zeitarchiv Integration 1.14.0",
         "html_url": "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.14.0",
         "published_at": "2026-12-26T18:58:46Z",
-        "downloads": 1028,
+        "downloads": 1039,
         "asset_count": 1
       }
     },
@@ -220,7 +220,7 @@
         "name": "v2.8.3",
         "html_url": "https://github.com/bertel2020/HA-kostal_piko/releases/tag/v2.8.3",
         "published_at": "2026-12-03T16:44:50Z",
-        "downloads": 92,
+        "downloads": 93,
         "asset_count": 1
       }
     }
