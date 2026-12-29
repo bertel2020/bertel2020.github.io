@@ -1,4 +1,10 @@
 {
+  "HA-Home-Energy-Center": {
+    "v1.0.0": {
+      "de": "Das Home Energy Center zeigt in der Home-Assistant-Seitenleiste, wie der Strom zwischen Netz, Solaranlage, Akku und Verbrauchern fließt. Du kannst das Laden deines Autos nach Abfahrtszeit, PV-Überschuss oder Strompreis planen.",
+      "en": "Home Energy Center shows how power flows between the grid, solar panels, battery and appliances in the Home Assistant sidebar. You can schedule EV charging by departure time, surplus solar power or electricity price."
+    }
+  },
   "HA-Zeitarchiv": {
     "v1.2.1": {
       "de": "Thermostate werden auch bei Auswahl über Label, Gerät oder Bereich archiviert.",
@@ -74,6 +80,10 @@
     }
   },
   "HA-Housekeeper": {
+    "v2.7.0": {
+      "de": "Housekeeper zeigt neben der Befundliste, was du bei einem ausgewählten Problem tun kannst. Fällt ein Rauchmelder, Wassersensor oder Türschloss aus, kann Housekeeper dich auf dem Handy benachrichtigen.",
+      "en": "Select a finding to see suggested fixes alongside the list. Housekeeper can notify your phone when a smoke detector, leak sensor or door lock goes offline."
+    },
     "v2.6.0": {
       "de": "Housekeeper erkennt fehlende Entitäten in Integrationseinstellungen, defekte Dashboard-Karten und fehlende YAML-Dateien. Nach einem Neustart während einer Reparatur lassen sich bereits ausgeführte Schritte rückgängig machen. Die Statistikprüfung meldet beim Kopieren keinen Fehler mehr, wenn die Datenbank noch schreibt.",
       "en": "Housekeeper detects missing entities in integration settings, broken dashboard cards and missing YAML files. If Home Assistant restarts during a repair, you can undo completed steps. The statistics check now waits for pending database writes when copying."
@@ -246,6 +256,10 @@
     }
   },
   "HA-Proxon_FWT": {
+    "v2.8.0": {
+      "de": "Für die Warmwasser-Wärmepumpe kannst du den Legionellenschutz aktivieren. Ein fälliger Heizzyklus wartet bis zu drei Tage auf PV-Überschuss. Die Glocke im Seitenpanel zeigt Hinweise zu System und Filter.",
+      "en": "You can enable legionella protection for the hot water heat pump. A scheduled heating cycle waits up to three days for surplus solar power. The bell in the side panel shows system and filter alerts."
+    },
     "v2.7.0": {
       "de": "Das Seitenpanel erhält eine neue Navigation und eine Übersicht mit Kacheln für Wärmepumpe, Zuluft, Räume, Warmwasser und Filter.",
       "en": "The side panel has new navigation and overview tiles for the heat pump, supply air, rooms, hot water and filters."
