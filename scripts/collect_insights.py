@@ -195,7 +195,8 @@ def main():
     entries=json.loads(archive.read_text()) if archive.exists() else {}
     for repo,_,stable in results:
         for release in stable:
-            entries[release['html_url']]={'repo':repo,'tag':release['tag_name'],'published':release['published_at']}
+            entry = entries.setdefault(release['html_url'], {})
+            entry.update(repo=repo, tag=release['tag_name'], published=release['published_at'])
     archive.write_text(json.dumps(entries,ensure_ascii=False,sort_keys=True,indent=2)+'\n')
     yt=videos()
     # Multiple runs on one UTC day replace that day's sample. Keep valid values from

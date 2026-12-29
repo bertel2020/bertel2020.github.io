@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT/'scripts'))
 import collect_insights as collector
 import insights
 import news
+import release_summaries
 import refresh
 
 
@@ -204,3 +205,30 @@ class Website(unittest.TestCase):
                 (root/'data/news.json').write_text('[]')
                 project = dict(id='demo',name='Demo',repos=['demo'],en=dict(description='Text'))
                 self.assertEqual(news.entries('en',[project],{})[0][2], 'Demo v1')
+
+    def test_release_summaries(self):
+        url = 'https://github.com/example/demo/releases/tag/v1.0.0'
+        release = dict(html_url=url, tag_name='v1.0.0', published_at='2026-01-01T00:00:00Z',
+                       body='The dashboard now shows battery levels.')
+        texts = {'de': 'Das Dashboard zeigt den Batteriestand.', 'en': release['body']}
+        with tempfile.TemporaryDirectory() as tmp, patch.object(news, 'DATA', Path(tmp)):
+            archive = news.DATA / 'releases.json'
+            archive.write_text(json.dumps({url: dict(repo='demo', tag='v1.0.0', published=release['published_at'])}))
+            (news.DATA / 'news.json').write_text('[]')
+            model = unittest.mock.Mock()
+            model.create_chat_completion.return_value = {'choices': [{'message': {'content': json.dumps(texts)}}]}
+            with patch.object(collector, 'releases', return_value=[release]), \
+                 patch.object(release_summaries, 'load_model', return_value=model):
+                release_summaries.main()
+                release_summaries.main()
+            model.create_chat_completion.assert_called_once()
+            project = dict(id='demo', name='Demo', repos=['demo'])
+            repos = {'demo': {'release': release}}
+            for lang in ('de', 'en'):
+                self.assertEqual(news.entries(lang, [project], repos)[0][3], texts[lang])
+                self.assertEqual(news.update_history('demo', lang, repos)[0][1], texts[lang])
+                news.render(news.DATA, 'https://example.org/', lang, [project], repos)
+                self.assertEqual(ET.parse(news.DATA / 'rss.xml').findtext('channel/item/description'), texts[lang])
+            (news.DATA / 'release-notes.json').write_text(json.dumps({'demo': {'v1.0.0': {'de': 'Redaktion'}}}))
+            self.assertEqual(news.entries('de', [project], repos)[0][3], 'Redaktion')
+            self.assertEqual(news.entries('en', [project], repos)[0][3], texts['en'])

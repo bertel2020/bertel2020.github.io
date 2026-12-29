@@ -15,8 +15,21 @@ def release_archive(repos):
     for repo in repos:
         rel = repos.get(repo, {}).get('release')
         if rel:
-            releases[rel['html_url']] = dict(repo=repo, tag=rel['tag_name'], published=rel['published_at'])
+            entry = releases.setdefault(rel['html_url'], {})
+            entry.update(repo=repo, tag=rel['tag_name'], published=rel['published_at'])
     return releases
+
+
+def release_notes(releases):
+    path = DATA / 'release-notes.json'
+    notes = json.loads(path.read_text()) if path.exists() else {}
+    for entry in releases.values():
+        if 'summary' in entry:
+            version = notes.setdefault(entry['repo'], {}).setdefault(entry['tag'], {})
+            for lang in ('de', 'en'):
+                if not version.get(lang):
+                    version[lang] = entry['summary'][lang]
+    return notes
 
 
 def update_history(repo, lang, repos):
@@ -33,8 +46,9 @@ def update_history(repo, lang, repos):
         }
         latest = data.get('app_version')
     else:
-        notes = json.loads((DATA / 'release-notes.json').read_text()).get(repo, {})
-        urls = {entry['tag']: url for url, entry in release_archive(repos).items() if entry['repo'] == repo}
+        releases = release_archive(repos)
+        notes = release_notes(releases).get(repo, {})
+        urls = {entry['tag']: url for url, entry in releases.items() if entry['repo'] == repo}
         for tag in notes:
             urls.setdefault(tag, f'https://github.com/bertel2020/{repo}/releases/tag/{tag}')
         versions = {
@@ -57,8 +71,6 @@ def update_history(repo, lang, repos):
 
 def entries(lang, projects, repos):
     items = []
-    notes_file = DATA / 'release-notes.json'
-    notes = json.loads(notes_file.read_text()) if notes_file.exists() else {}
     for story in json.loads((DATA / 'news.json').read_text()):
         title, summary = story[lang]
         update = story.get('update', {}).get(lang, '')
@@ -66,6 +78,7 @@ def entries(lang, projects, repos):
                       update, story.get('project', ''), story.get('component', '')))
     by_repo = {r: p for p in projects for r in p['repos']}
     releases = release_archive(repos)
+    notes = release_notes(releases)
     for url, rel in releases.items():
         repo = rel['repo']
         if repo not in by_repo:

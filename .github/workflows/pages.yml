@@ -36,6 +36,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: python3 scripts/collect_insights.py
+      - name: Summarize new GitHub releases in German and English
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$(python3 scripts/release_summaries.py --check)" == true ]]; then
+            python3 -m pip install 'https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.19/llama_cpp_python-0.3.19-cp312-cp312-linux_x86_64.whl#sha256=ca1b372a3f5b30dcd0a73179a33b0f675adbb805bc64f6f656f208a71ff631d4' &&
+              python3 scripts/release_summaries.py ||
+              echo '::warning::Release summaries unavailable. Retrying on the next run.'
+          fi
       - name: Build static pages
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
