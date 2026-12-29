@@ -4,6 +4,9 @@ set -euo pipefail
 branch=refs/heads/insights-data
 state="${RUNNER_TEMP:?}/history-parent"
 files=(data/insights-history.json data/releases.json data/snapshot.json)
+if [[ -f data/zeitarchiv-news.json ]]; then
+  files+=(data/zeitarchiv-news.json)
+fi
 case "$1" in
   load)
     remote=$(git ls-remote origin "$branch")
@@ -12,6 +15,9 @@ case "$1" in
       git fetch --no-tags origin "$branch"
       git rev-parse FETCH_HEAD > "$state"
       git show FETCH_HEAD:data/insights-history.json > data/insights-history.json
+      if git cat-file -e FETCH_HEAD:data/zeitarchiv-news.json 2>/dev/null; then
+        git show FETCH_HEAD:data/zeitarchiv-news.json > data/zeitarchiv-news.json
+      fi
       if git cat-file -e FETCH_HEAD:data/snapshot.json 2>/dev/null; then
         git show FETCH_HEAD:data/snapshot.json > data/snapshot.json
       fi

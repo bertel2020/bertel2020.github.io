@@ -3,3 +3,4 @@ __pycache__/
 .DS_Store
 /promotion/
 /data/releases.json
+/data/zeitarchiv-news.json

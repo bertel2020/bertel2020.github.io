@@ -9,6 +9,15 @@ from xml.etree import ElementTree as ET
 DATA = Path(__file__).resolve().parents[1] / 'data'
 
 
+def stories():
+    editorial = json.loads((DATA / 'news.json').read_text())
+    generated = DATA / 'zeitarchiv-news.json'
+    if not generated.exists():
+        return editorial
+    versions = {s.get('version') for s in editorial if s.get('component') == 'app'}
+    return editorial + [s for s in json.loads(generated.read_text()) if s['version'] not in versions]
+
+
 def release_archive(repos):
     archive = DATA / 'releases.json'
     releases = json.loads(archive.read_text()) if archive.exists() else {}
@@ -44,7 +53,7 @@ def update_history(repo, lang, repos):
         versions = {
             story['version']: (story[lang][1], story.get('update', {}).get(lang, ''),
                                f'{url}#{story["version"].replace(".", "")}---{story["published"][:10]}')
-            for story in json.loads((DATA / 'news.json').read_text())
+            for story in stories()
             if story.get('component') == 'app' and story.get('version')
         }
         latest = data.get('app_version')
@@ -74,7 +83,7 @@ def update_history(repo, lang, repos):
 
 def entries(lang, projects, repos):
     items = []
-    for story in json.loads((DATA / 'news.json').read_text()):
+    for story in stories():
         title, summary = story[lang]
         update = story.get('update', {}).get(lang, '')
         items.append((story['published'], story['id'], title, summary, story['path'],

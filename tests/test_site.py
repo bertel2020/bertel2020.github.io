@@ -245,3 +245,33 @@ class Website(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, patch.object(news, 'DATA', Path(tmp)):
             self.assertEqual(news.release_notes({'url': {'repo': 'demo', 'tag': 'v1.0.0',
                                                          'summary': {'de': 'Alt', 'en': 'Old'}}}), {})
+
+    def test_zeitarchiv_app_highlights(self):
+        app = {'app_version': '1.72.0', 'branch': 'main'}
+        project = {'id': 'zeitarchiv', 'name': 'Zeitarchiv', 'repos': ['HA-Apps', 'HA-Zeitarchiv']}
+        documents = {
+            'de': '## 1.72.0 - 2026-12-29\n### Das Wichtigste\n- **Daten**: Neue Ansicht für Zähler\n',
+            'en': '## 1.72.0 - 2026-12-29\n### Highlights\n- **Data**: New view for meters\n',
+        }
+        with tempfile.TemporaryDirectory() as tmp, patch.object(news, 'DATA', Path(tmp)):
+            (news.DATA / 'news.json').write_text('[]')
+            (news.DATA / 'snapshot.json').write_text(json.dumps({'repos': {'HA-Apps': app}}))
+            with patch.object(refresh, 'request', side_effect=[v.encode() for v in documents.values()]) as fetch:
+                release_summaries.update_app_news()
+                release_summaries.update_app_news()
+            self.assertEqual(fetch.call_count, 2)
+            for lang in ('de', 'en'):
+                entries = news.entries(lang, [project], {'HA-Apps': app})
+                self.assertEqual(len(entries), 1)
+                self.assertEqual(entries[0][1], 'zeitarchiv-app-1-72-0')
+                self.assertEqual(entries[0][3], news.update_history('HA-Apps', lang, {'HA-Apps': app})[0][1])
+                news.render(news.DATA, 'https://example.org/', lang, [project], {'HA-Apps': app})
+                self.assertEqual(ET.parse(news.DATA / 'rss.xml').findtext('channel/item/description'), entries[0][3])
+            editorial = news.stories()[0]
+            editorial['de'][1] = 'Redaktion'
+            (news.DATA / 'news.json').write_text(json.dumps([editorial]))
+            self.assertEqual([s['de'][1] for s in news.stories()], ['Redaktion'])
+        with self.assertRaises(ValueError):
+            release_summaries.app_story('1.72.0', dict(documents, en=''))
+        with self.assertRaises(ValueError):
+            release_summaries.app_story('1.72.0', dict(documents, en=documents['en'].replace('12-29', '12-28')))

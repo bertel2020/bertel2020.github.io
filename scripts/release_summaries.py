@@ -7,84 +7,37 @@ import collect_insights
 import news
 import refresh
 
-# Each repository publishes the other language alongside its default changelog.
-ENGLISH_DEFAULT = {'HA-Zeitarchiv', 'HA-Housekeeper', 'HA-Enocean-Eltako',
-                   'HA-TPLink_Switch', 'HA-Device-Proxy'}
-SECTIONS = {'neu': 'new', 'new': 'new', 'geändert': 'changed', 'changed': 'changed',
-            'behoben': 'fixed', 'korrigiert': 'fixed', 'fixed': 'fixed',
-            'wichtig': 'important', 'important': 'important'}
+from check_release import app_story, changelog_paths, select_excerpts, version_section
 
 
-def changelog_paths(repo):
-    prefix = 'device_proxy/' if repo == 'HA-Device-Proxy' else ''
-    default = prefix + 'CHANGELOG.md'
-    if repo in ENGLISH_DEFAULT:
-        return {'de': prefix + 'CHANGELOG.de.md', 'en': default}
-    return {'de': default, 'en': prefix + 'CHANGELOG.en.md'}
-
-
-def version_section(markdown, tag):
-    version = re.escape(tag.removeprefix('v'))
-    matches = re.findall(r'(?ms)^## +v?' + version + r'(?=\s|$)[^\n]*\n(.*?)(?=^## +|\Z)', markdown)
-    return matches[0] if len(matches) == 1 else ''
-
-
-def bullets(markdown):
-    """Match complete bullets by section, position and nesting. Never cut a sentence."""
-    section = ''
-    rows = []
-    for line in markdown.splitlines():
-        heading = re.fullmatch(r'#{3,4}\s+(.+)|\*\*(.+)\*\*', line.strip())
-        if heading:
-            label = next(value for value in heading.groups() if value)
-            section = SECTIONS.get(label.strip(' ⚠️:').casefold(), '')
+def update_app_news():
+    snapshot = news.DATA / 'snapshot.json'
+    archive = news.DATA / 'zeitarchiv-news.json'
+    if not snapshot.exists():
+        return
+    app = json.loads(snapshot.read_text())['repos'].get('HA-Apps', {})
+    latest = app.get('app_version', '')
+    if not re.fullmatch(r'\d+\.\d+\.\d+', latest):
+        return
+    existing = [s for s in news.stories() if s.get('component') == 'app' and s.get('version')]
+    known = {s['version'] for s in existing}
+    if latest in known:
+        return
+    base = f"https://raw.githubusercontent.com/{collect_insights.OWNER}/HA-Apps/{app.get('branch', 'main')}/"
+    documents = {lang: refresh.request(base + path).decode('utf-8')
+                 for lang, path in changelog_paths('HA-Apps').items()}
+    generated = json.loads(archive.read_text()) if archive.exists() else []
+    number = lambda value: tuple(map(int, value.split('.')))
+    floor = max((number(v) for v in known if number(v) <= number(latest)), default=number(latest))
+    for version in re.findall(r'(?m)^## +(\d+\.\d+\.\d+) +[-–] ', documents['de']):
+        if version in known or not floor <= number(version) <= number(latest):
             continue
-        item = re.match(r'^( *)[-*] +(.+)', line)
-        if item:
-            rows.append((section, len(item[1]), item[2]))
-        elif line.strip() and rows and line.startswith(' '):
-            key, depth, text = rows[-1]
-            rows[-1] = (key, depth, text + ' ' + line.strip())
-    return rows
-
-
-def plain(text):
-    text = re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', text)
-    return ' '.join(text.replace('**', '').replace('`', '').split())
-
-
-def select_excerpts(body, sections):
-    de, en = (bullets(sections[lang]) for lang in ('de', 'en'))
-    if not de or [(s, d) for s, d, _ in de] != [(s, d) for s, d, _ in en]:
-        return None
-    source = {plain(row[2]) for row in bullets(body)}
-    for index, (left, right) in enumerate(zip(de, en)):
-        if not left[0]:
-            continue
-        if index + 1 < len(de) and de[index + 1][1] > left[1]:
-            continue
-        german, english = plain(left[2]), plain(right[2])
-        if german not in source and english not in source:
-            continue
-        if german.casefold() == english.casefold() or re.findall(r'\d+', german) != re.findall(r'\d+', english):
-            continue
-        if any(not 45 <= len(text) <= 320 or re.search(r'[<>]|https?://|\[|\]|\*\*', text)
-               or re.match(r'(?i)^(auch|also|dazu|damit|this|that|it|sie|diese[rs]?|es)\b', text)
-               for text in (german, english)):
-            continue
-        if left[1] and index and de[index - 1][1] < left[1]:
-            headings = [re.match(r'^\*\*(.+?)\*\*', row[2]) for row in (de[index - 1], en[index - 1])]
-            labels = [heading[1].removeprefix('Panel: ').rstrip(':') if heading else ''
-                      for heading in headings]
-            if all(label and len(label) <= 55 and not re.search(r'[.!?()]', label) for label in labels) \
-                    and ':' not in german and ':' not in english:
-                labels = [label.rstrip(':') for label in labels]
-                german = labels[0] + ': ' + german
-                english = labels[1] + ': ' + english
-        if max(len(german), len(english)) > 320:
-            continue
-        return {'de': german, 'en': english}
-    return None
+        try:
+            generated.append(app_story(version, documents))
+            known.add(version)
+        except ValueError as error:
+            print(f'::warning::Zeitarchiv {version}: {error}')
+    archive.write_text(json.dumps(generated, ensure_ascii=False, indent=2) + '\n')
 
 
 def excerpts(repo, tag, body):
@@ -99,6 +52,10 @@ def excerpts(repo, tag, body):
 
 
 def main():
+    try:
+        update_app_news()
+    except (OSError, UnicodeError) as error:
+        print(f'::warning::Zeitarchiv changelogs unavailable ({type(error).__name__})')
     archive = news.DATA / 'releases.json'
     entries = json.loads(archive.read_text())
     notes = news.release_notes(entries)
