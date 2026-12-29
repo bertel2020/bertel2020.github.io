@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T11:54:25.342709+00:00",
+  "updated_at": "2026-12-29T12:27:41.859865+00:00",
   "repos": {
     "HA-Apps": {
       "stars": 66,
@@ -110,7 +110,7 @@
         "name": "v2.7.0",
         "html_url": "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v2.7.0",
         "published_at": "2026-12-28T16:46:21Z",
-        "downloads": 2252,
+        "downloads": 2312,
         "asset_count": 1
       }
     },
@@ -163,7 +163,7 @@
         "name": "Zeitarchiv Integration 1.14.0",
         "html_url": "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.14.0",
         "published_at": "2026-12-26T18:58:46Z",
-        "downloads": 1135,
+        "downloads": 1137,
         "asset_count": 1
       }
     },
@@ -201,7 +201,7 @@
         "name": "v1.5.0",
         "html_url": "https://github.com/bertel2020/HA-bwt_aqa_perla/releases/tag/v1.5.0",
         "published_at": "2026-12-01T15:36:23Z",
-        "downloads": 22,
+        "downloads": 23,
         "asset_count": 1
       }
     },
@@ -220,7 +220,7 @@
         "name": "Release 1.31.1",
         "html_url": "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.31.1",
         "published_at": "2026-12-29T07:15:43Z",
-        "downloads": 32,
+        "downloads": 36,
         "asset_count": 1
       }
     },
