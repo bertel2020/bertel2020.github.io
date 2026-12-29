@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T12:27:41.859865+00:00",
+  "updated_at": "2026-12-29T12:38:19.570998+00:00",
   "repos": {
     "HA-Apps": {
       "stars": 66,
@@ -100,7 +100,7 @@
       "forks": 18,
       "url": "https://github.com/bertel2020/HA-Housekeeper",
       "branch": "main",
-      "pushed_at": "2026-12-28T16:42:23Z",
+      "pushed_at": "2026-12-29T12:38:13Z",
       "requirements": {
         "minimum_ha": "2026.8.0",
         "checked_at": "2026-12-29"
@@ -110,7 +110,7 @@
         "name": "v2.7.0",
         "html_url": "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v2.7.0",
         "published_at": "2026-12-28T16:46:21Z",
-        "downloads": 2312,
+        "downloads": 2328,
         "asset_count": 1
       }
     },
@@ -129,7 +129,7 @@
         "name": "v2.8.0",
         "html_url": "https://github.com/bertel2020/HA-Proxon_FWT/releases/tag/v2.8.0",
         "published_at": "2026-12-28T19:08:04Z",
-        "downloads": 3,
+        "downloads": 4,
         "asset_count": 1
       }
     },
