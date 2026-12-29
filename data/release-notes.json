@@ -6,6 +6,82 @@
     }
   },
   "HA-Zeitarchiv": {
+    "v1.9.0": {
+      "de": "Tabellenzeilen unterstützen die Daueranzeige im Format TT hh:mm.",
+      "en": "Table rows support durations in DD hh:mm format."
+    },
+    "v1.8.0": {
+      "de": "Tabellen zeigen bei fehlenden Daten einen Strich statt einer Null.",
+      "en": "Tables display a dash for periods with no data."
+    },
+    "v1.7.0": {
+      "de": "Das Wetterdashboard bietet ein Diagramm für den Tagesverlauf.",
+      "en": "The weather dashboard adds a daily trend chart."
+    },
+    "v1.6.0": {
+      "de": "Balken lassen sich in mehreren Stapeln gruppieren.",
+      "en": "Group bars into multiple stacks."
+    },
+    "v1.5.0": {
+      "de": "Du kannst die Diagrammlegende ausblenden oder zwischen zwei Größen wählen.",
+      "en": "Hide the chart legend or choose between two sizes."
+    },
+    "v1.4.2": {
+      "de": "Die Karte übernimmt das gewählte Energiedatum auch nach einem Ansichtswechsel.",
+      "en": "The card follows the selected energy date after switching views."
+    },
+    "v1.4.1": {
+      "de": "Der Karteneditor benennt die Optionen für Dashboard-Bausteine verständlicher.",
+      "en": "The card editor uses clearer labels for dashboard module options."
+    },
+    "v1.4.0": {
+      "de": "Die Karte zeigt Zeitvergleiche aus dem Energie- und Wetterdashboard.",
+      "en": "The card displays period comparisons from the energy and weather dashboards."
+    },
+    "v1.3.3": {
+      "de": "Noch nicht übertragene Zustände bleiben beim Herunterfahren und Neuladen erhalten.",
+      "en": "Pending state updates survive shutdowns and reloads."
+    },
+    "v1.3.2": {
+      "de": "Die Karte erscheint zuverlässig im Kartenwähler von Home Assistant 2026.10.",
+      "en": "The card reliably appears in the Home Assistant 2026.10 card picker."
+    },
+    "v1.3.1": {
+      "de": "Die Karte zeigt Wh und kWh auf einer gemeinsamen Skala.",
+      "en": "The card plots Wh and kWh on a common scale."
+    },
+    "v1.3.0": {
+      "de": "Die neue Lovelace-Karte zeigt gespeicherte Diagramme und Tabellen.",
+      "en": "The new Lovelace card displays saved charts and tables."
+    },
+    "v1.2.0": {
+      "de": "Du kannst Entitäten direkt in der Zeitarchiv-App auswählen.",
+      "en": "Select entities directly in the Zeitarchiv app."
+    },
+    "v1.1.0": {
+      "de": "Der MCP-Server von Home Assistant kann auf Zeitarchiv zugreifen.",
+      "en": "Home Assistant’s MCP server can access Zeitarchiv."
+    },
+    "v1.0.0": {
+      "de": "Icon und Logo passen zum neuen Erscheinungsbild der App.",
+      "en": "The icon and logo match the app’s new design."
+    },
+    "v0.20.0": {
+      "de": "Der Sensor für das letzte Backup zeigt den Status der externen Kopie.",
+      "en": "The last backup sensor reports the status of the external copy."
+    },
+    "v0.19.0": {
+      "de": "Die App erhält die Spracheinstellung von Home Assistant für Fehlermeldungen.",
+      "en": "The app uses Home Assistant’s language setting for error messages."
+    },
+    "v0.18.2": {
+      "de": "Der Wartungshinweis erkennt viele Duplikate bei der Übertragung.",
+      "en": "Maintenance alerts flag high duplicate rates during transfer."
+    },
+    "v0.18.1": {
+      "de": "Der Wartungshinweis erkennt empfohlene Indexoptimierungen.",
+      "en": "Maintenance alerts flag recommended index optimisation."
+    },
     "v1.2.1": {
       "de": "Thermostate werden auch bei Auswahl über Label, Gerät oder Bereich archiviert.",
       "en": "Thermostats are archived when selected by label, device or area."
@@ -41,6 +117,54 @@
     }
   },
   "HA-Device-Proxy": {
+    "v1.16.0": {
+      "de": "Die Diagnose warnt, wenn die serielle Brücke jedes Byte unverändert zurücksendet.",
+      "en": "Diagnostics flag serial bridges that echo every byte."
+    },
+    "v1.15.0": {
+      "de": "Du kannst das Protokoll für den LINK-Master wählen.",
+      "en": "You can select the LINK master protocol."
+    },
+    "v1.14.0": {
+      "de": "Die owserver-Karte zeigt den Datenverkehr zum LINK-Master.",
+      "en": "The owserver card shows traffic sent to the LINK master."
+    },
+    "v1.13.0": {
+      "de": "1-Wire unterstützt LINK und Link45 im Netzwerk.",
+      "en": "1-Wire supports networked LINK and Link45 masters."
+    },
+    "v1.12.0": {
+      "de": "Du kannst Modbus-Probleme als gesehen markieren.",
+      "en": "You can mark Modbus issues as seen."
+    },
+    "v1.11.0": {
+      "de": "Die Modbus-Karte zeigt Anfragen mit Fehlerantworten.",
+      "en": "The Modbus card shows which requests triggered exceptions."
+    },
+    "v1.10.0": {
+      "de": "Du kannst die Reihenfolge der Verbindungsarten ändern.",
+      "en": "You can reorder connection types."
+    },
+    "v1.9.2": {
+      "de": "Auf dem Handy passt die Oberfläche ohne seitliches Scrollen auf den Bildschirm.",
+      "en": "The mobile layout fits without horizontal scrolling."
+    },
+    "v1.9.1": {
+      "de": "Der HTTP-Port für owhttpd lässt sich freigeben.",
+      "en": "You can expose the owhttpd HTTP port."
+    },
+    "v1.9.0": {
+      "de": "1-Wire unterstützt USB-Adapter am Home-Assistant-Rechner.",
+      "en": "1-Wire supports USB adapters connected to the Home Assistant host."
+    },
+    "v1.8.0": {
+      "de": "Ein owserver lässt sich über eine 1-Wire-Verbindung teilen.",
+      "en": "Share an owserver over a 1-Wire connection."
+    },
+    "v1.7.0": {
+      "de": "Die Oberfläche zeigt Probleme als Zähler an den Reitern.",
+      "en": "Tabs now show issue counts."
+    },
     "v1.6.2": {
       "de": "Beim Neustart einer Modbus-Verbindung erhalten offene Anfragen eine Antwort. Der Bus-Scan bleibt dabei nicht mehr hängen.",
       "en": "Pending Modbus requests receive a reply when a connection restarts, preventing the bus scan from hanging."
@@ -80,6 +204,162 @@
     }
   },
   "HA-Housekeeper": {
+    "v2.4.0": {
+      "de": "Ausnahmeregeln unterstützen Platzhalter in Gerätenamen und Entitäts-IDs.",
+      "en": "Exception rules support wildcards in device names and entity IDs."
+    },
+    "v2.3.0": {
+      "de": "Housekeeper erkennt Template-Helfer, die auf unbekannte Attribute zugreifen.",
+      "en": "Housekeeper flags template helpers that reference unknown attributes."
+    },
+    "v2.2.0": {
+      "de": "Verwaiste Statistiken erscheinen sofort mit einem Hinweis auf die Wartezeit.",
+      "en": "Orphaned statistics appear immediately with a waiting period indicator."
+    },
+    "v2.1.4": {
+      "de": "Die Befundliste und ihre Kacheln zeigen keine irreführende Fehlermeldung mehr.",
+      "en": "The findings list and its tiles no longer show a misleading error."
+    },
+    "v2.1.3": {
+      "de": "Die Scan-Einstellungen bieten Optionen für leistungsschwache Geräte.",
+      "en": "Scan settings include options for low-powered devices."
+    },
+    "v2.1.2": {
+      "de": "Kann Housekeeper die Statistikliste nicht lesen, beginnt die Wartezeit für verwaiste Statistiken nicht.",
+      "en": "A failed statistics lookup no longer starts the waiting period for orphaned statistics."
+    },
+    "v2.1.1": {
+      "de": "Der erste Scan wartet, bis Home Assistant gestartet ist.",
+      "en": "The first scan waits for Home Assistant to finish starting."
+    },
+    "v2.1.0": {
+      "de": "Zehn Lovelace-Karten zeigen den Zustand deines Hauses im Dashboard.",
+      "en": "Ten Lovelace cards show home health on your dashboard."
+    },
+    "v2.0.1": {
+      "de": "Alle Listen mit Mehrfachauswahl nutzen dieselbe Aktionsleiste.",
+      "en": "All multi-select lists share the same action bar."
+    },
+    "v2.0.0": {
+      "de": "Housekeeper gruppiert Befunde nach vier Themen und zeigt ihre Dringlichkeit.",
+      "en": "Housekeeper groups findings into four topics and shows their urgency."
+    },
+    "v1.14.3": {
+      "de": "Die Übersicht weist auf die Beta von Version 2.0 hin.",
+      "en": "The overview announces the version 2.0 beta."
+    },
+    "v1.14.2": {
+      "de": "Aus der Vorschau kannst du zur vorherigen Seite zurückkehren.",
+      "en": "Return to the previous page from a preview."
+    },
+    "v1.14.1": {
+      "de": "Das Panel zeigt Namen und Links aus Integrationsdaten sicher an.",
+      "en": "The panel safely displays names and links from integration data."
+    },
+    "v1.14.0": {
+      "de": "Eine Notiz kann automatisch enden, sobald das Objekt wieder Werte meldet.",
+      "en": "A note can expire automatically when the object reports again."
+    },
+    "v1.13.0": {
+      "de": "Housekeeper misst die Startzeit von Home Assistant.",
+      "en": "Housekeeper measures Home Assistant startup time."
+    },
+    "v1.12.1": {
+      "de": "Du kannst Konflikte und Schleifen als bekannt markieren.",
+      "en": "Mark conflicts and loops as known issues."
+    },
+    "v1.12.0": {
+      "de": "Die Recorder-Ansicht zeigt den Speicherbedarf einzelner Entitäten und Attribute.",
+      "en": "The Recorder view shows storage usage by entity and attribute."
+    },
+    "v1.11.0": {
+      "de": "Das Label housekeeper_keep schützt Geräte und Entitäten beim Aufräumen.",
+      "en": "The housekeeper_keep label protects devices and entities during cleanup."
+    },
+    "v1.10.2": {
+      "de": "Der erste Scan funktioniert auch bei numerischen Titeln von Konfigurationseinträgen.",
+      "en": "The first scan handles configuration entries with numeric titles."
+    },
+    "v1.10.1": {
+      "de": "Inventar und Detailansicht verarbeiten auch Werte, die Home Assistant nicht als JSON senden kann.",
+      "en": "Inventory and detail views handle values Home Assistant cannot send as JSON."
+    },
+    "v1.10.0": {
+      "de": "In den Einstellungen kannst du den KI-Zugriff aktivieren.",
+      "en": "Enable AI access in settings."
+    },
+    "v1.9.0": {
+      "de": "Der Reiter Backups vereint Schutz und Aufräumen.",
+      "en": "The Backups tab combines protection and cleanup."
+    },
+    "v1.8.2": {
+      "de": "Die Schaltfläche für die Vorschau zeigt die Anzahl der ausgewählten Einträge.",
+      "en": "The preview button shows how many items you selected."
+    },
+    "v1.8.1": {
+      "de": "Aus einem Befund kannst du den Entitätsdialog öffnen.",
+      "en": "Open the entity dialog directly from a finding."
+    },
+    "v1.8.0": {
+      "de": "Housekeeper hält den Zustand beim Start eines Systemupdates fest.",
+      "en": "Housekeeper records the system state when an update begins."
+    },
+    "v1.7.0": {
+      "de": "Du kannst wichtige Hausfunktionen aus Geräten, Entitäten und Automationen zusammenstellen.",
+      "en": "Group devices, entities and automations into essential home functions."
+    },
+    "v1.6.0": {
+      "de": "Aufklappbare Bereiche nutzen einheitliche Pfeile.",
+      "en": "Expandable sections use consistent arrows."
+    },
+    "v1.5.1": {
+      "de": "Die kompakte Menüleiste zeigt mehr Einträge direkt an.",
+      "en": "The compact menu bar keeps more items visible."
+    },
+    "v1.5.0": {
+      "de": "Die Menüleiste braucht weniger Platz auf schmalen Bildschirmen.",
+      "en": "The menu bar takes up less space on narrow screens."
+    },
+    "v1.4.0": {
+      "de": "Housekeeper gruppiert defekte Verweise in Dashboards.",
+      "en": "Housekeeper groups broken dashboard references."
+    },
+    "v1.3.0": {
+      "de": "Du kannst eigene Einträge im Logbuch anlegen.",
+      "en": "Add your own logbook entries."
+    },
+    "v1.2.0": {
+      "de": "Weitere Aufräumaktionen stehen direkt an der Entität bereit.",
+      "en": "More cleanup actions are available from the entity page."
+    },
+    "v1.1.0": {
+      "de": "Ein Assistent hilft beim Erstellen von Aufräumplänen.",
+      "en": "A wizard guides you through cleanup plans."
+    },
+    "v1.0.5": {
+      "de": "Zwei Fehler aus den vorherigen Versionen sind behoben und vier Wartungsziele kommen hinzu.",
+      "en": "This release fixes two issues and adds four maintenance targets."
+    },
+    "v1.0.4": {
+      "de": "Housekeeper erkennt Sensoren, die keine neuen Werte mehr melden.",
+      "en": "Housekeeper detects sensors that have stopped reporting."
+    },
+    "v1.0.3": {
+      "de": "Ein farbiges Banner zeigt das Ergebnis eines Wartungsplans.",
+      "en": "A coloured banner shows the result of a maintenance plan."
+    },
+    "v1.0.2": {
+      "de": "Navigationskacheln zeigen die Anzahl der Einträge.",
+      "en": "Navigation tiles show item counts."
+    },
+    "v1.0.1": {
+      "de": "Housekeeper sichert vor einem Wartungsplan weniger Daten.",
+      "en": "Housekeeper creates smaller backups before maintenance plans."
+    },
+    "v1.0.0": {
+      "de": "Die erste Version hilft beim Aufräumen in Home Assistant.",
+      "en": "The first release helps clean up Home Assistant."
+    },
     "v2.7.0": {
       "de": "Housekeeper zeigt neben der Befundliste, was du bei einem ausgewählten Problem tun kannst. Fällt ein Rauchmelder, Wassersensor oder Türschloss aus, kann Housekeeper dich auf dem Handy benachrichtigen.",
       "en": "Select a finding to see suggested fixes alongside the list. Housekeeper can notify your phone when a smoke detector, leak sensor or door lock goes offline."
@@ -103,6 +383,154 @@
     }
   },
   "HA-Enocean-Eltako": {
+    "v1.17.0": {
+      "de": "Generische EEPs unterscheiden Kürzel nach Groß- und Kleinschreibung.",
+      "en": "Generic EEPs distinguish shortcuts by letter case."
+    },
+    "v1.15.1": {
+      "de": "Die Integration filtert einzelne fehlerhafte Ausreißer bei Zählerständen.",
+      "en": "The integration filters isolated erroneous meter readings."
+    },
+    "v1.15.0": {
+      "de": "Ein optionaler Binärsensor erkennt anhand des Stromverbrauchs, ob ein Gerät läuft.",
+      "en": "An optional binary sensor uses power consumption to detect running appliances."
+    },
+    "v1.14.0": {
+      "de": "Beim Gateway-Wechsel kannst du die Verbindung über Device Proxy wählen.",
+      "en": "Choose Device Proxy when replacing a gateway."
+    },
+    "v1.13.0": {
+      "de": "Der Gerätekatalog umfasst die Schaltaktoren PEHA 451 und 452 FU-EBIM.",
+      "en": "The catalog includes PEHA 451 and 452 FU-EBIM switches."
+    },
+    "v1.12.1": {
+      "de": "Bei ausgeschaltetem Thermostat bleibt das Relais beim Neustart aus.",
+      "en": "The relay stays off during restart when the thermostat is off."
+    },
+    "v1.12.0": {
+      "de": "Die Gateway-Einrichtung weist auf die optionale App Device Proxy hin.",
+      "en": "Gateway setup explains the optional Device Proxy app."
+    },
+    "v1.11.0": {
+      "de": "Unbekannte Sender lassen sich im Panel als Taster oder ungenutzt vormerken.",
+      "en": "Mark unknown senders as push buttons or unused in the panel."
+    },
+    "v1.10.0": {
+      "de": "Die Spannung von Batterien und Solarzellen erscheint mit einer Nachkommastelle.",
+      "en": "Battery and solar cell voltages display one decimal place."
+    },
+    "v1.9.0": {
+      "de": "Die Karte für entdeckte Geräte zeigt die Sender nach Signalstärke sortiert.",
+      "en": "The discovery card sorts senders by signal strength."
+    },
+    "v1.8.0": {
+      "de": "Auf dem Handy wechselst du über die untere Symbolleiste zwischen den Monitoransichten.",
+      "en": "Use the bottom toolbar to switch monitor views on phones."
+    },
+    "v1.7.0": {
+      "de": "Jeder Schritt der Übernahme hat einen eigenen Knopf.",
+      "en": "Each migration step has its own button."
+    },
+    "v1.6.0": {
+      "de": "Die Eltako-Bus-Ansicht bietet eine experimentelle Lesefunktion.",
+      "en": "The Eltako bus view adds experimental read support."
+    },
+    "v1.5.0": {
+      "de": "Das Panel bietet die Farbschemata Ozean, Wald und Graphit.",
+      "en": "Choose Ocean, Forest or Graphite for the panel."
+    },
+    "v1.4.1": {
+      "de": "Die Installationsdokumentation ist über das Menü der Geräteansicht erreichbar.",
+      "en": "Access installation documentation from the device view menu."
+    },
+    "v1.4.0": {
+      "de": "Beim Sendertest für Dimmer wird die aktuelle Helligkeit erneut gesendet.",
+      "en": "Testing a dimmer sender repeats the current brightness setting."
+    },
+    "v1.3.0": {
+      "de": "Telegrammdetails zeigen die geänderten Bytes gegenüber dem vorherigen Telegramm.",
+      "en": "Telegram details highlight bytes that changed since the previous message."
+    },
+    "v1.2.0": {
+      "de": "Die Übernahme aus der alten Integration erfolgt in drei Schritten.",
+      "en": "Migration from the old integration takes three steps."
+    },
+    "v1.1.1": {
+      "de": "Der Dialog zählt die entdeckten Sender nach Typ.",
+      "en": "The discovery dialog counts senders by type."
+    },
+    "v1.1.0": {
+      "de": "Unbekannte Sender erscheinen auf einer Karte unter Geräte und Dienste.",
+      "en": "Unknown senders appear on a card under Devices & services."
+    },
+    "v1.0.2": {
+      "de": "PioTek MGW-ETH hinter Device Proxy wird über die Proxy-Adresse angesprochen.",
+      "en": "PioTek MGW-ETH behind Device Proxy uses the proxy address."
+    },
+    "v1.0.1": {
+      "de": "Die Einrichtung berücksichtigt ausbleibende Antworten beim Lesen der Base-ID über Device Proxy.",
+      "en": "Setup handles missing Base ID responses through Device Proxy."
+    },
+    "v1.0.0": {
+      "de": "Die Suche nach Sender-IDs unterstützt Gerätenamen, Profile und Dezimalwerte.",
+      "en": "Search sender IDs by device name, profile or decimal value."
+    },
+    "v0.1.13": {
+      "de": "Die Wetterstation zeigt, welche Hausseite am meisten Sonne bekommt.",
+      "en": "The weather station identifies the sunniest side of the house."
+    },
+    "v0.1.12": {
+      "de": "Die Geräteliste unterstützt die Mehrfachauswahl.",
+      "en": "Select multiple devices in the device list."
+    },
+    "v0.1.11": {
+      "de": "Für Rollläden kannst du den Automatikmodus morgens oder abends aktivieren.",
+      "en": "Select morning or evening automation for covers."
+    },
+    "v0.1.10": {
+      "de": "Aus einem Telegramm kannst du direkt zum Gerät im Panel wechseln.",
+      "en": "Jump from a telegram to its device in the panel."
+    },
+    "v0.1.9": {
+      "de": "Für Gerätearten mit mehreren Eltako-Modellen lässt sich das Modell festlegen.",
+      "en": "Select the specific Eltako model for shared device types."
+    },
+    "v0.1.8": {
+      "de": "Die Gateway-Karte zeigt den Status des Ausweich-Gateways.",
+      "en": "The gateway card shows the fallback gateway status."
+    },
+    "v0.1.7": {
+      "de": "Bei der Übernahme kannst du Bereiche und Labels einzeln auswählen.",
+      "en": "Choose which areas and labels to transfer during migration."
+    },
+    "v0.1.6": {
+      "de": "Geräte mit eigener Sender-ID lassen sich in der Geräteansicht einlernen.",
+      "en": "Teach in devices with their own sender ID from the device view."
+    },
+    "v0.1.5": {
+      "de": "Diagnosesensoren zeigen Sender-IDs auch als Dezimalzahl.",
+      "en": "Diagnostic sensors also expose sender IDs in decimal form."
+    },
+    "v0.1.4": {
+      "de": "Die Gateway-Ansicht listet Sender ohne zugeordnetes Gerät.",
+      "en": "The gateway view lists senders without an assigned device."
+    },
+    "v0.1.3": {
+      "de": "Die Integration erkennt EnOcean-Gateways der App Device Proxy.",
+      "en": "The integration discovers EnOcean gateways from Device Proxy."
+    },
+    "v0.1.2": {
+      "de": "Das Panel erhält eine Kopfzeile mit Reitern für die Ansichten.",
+      "en": "The panel header now has tabs for each view."
+    },
+    "v0.1.1": {
+      "de": "Die Geräteansicht bietet direkten Zugriff auf die Telegramme eines Senders.",
+      "en": "Open a sender’s telegrams directly from the device view."
+    },
+    "v0.1.0": {
+      "de": "Die Integration unterstützt Eltako-Gateways und findet PioTek MGW-ETH automatisch.",
+      "en": "The integration supports Eltako gateways and discovers PioTek MGW-ETH automatically."
+    },
     "v1.16.0": {
       "de": "Nach einem ungewöhnlich hohen Zählerstand übernimmt die Integration den Wert auch dann, wenn das nächste Telegramm einen etwas höheren Stand meldet.",
       "en": "After an unusually high meter reading, the integration accepts it when the next telegram reports a slightly higher value."
@@ -122,6 +550,18 @@
     }
   },
   "HA-EDL21": {
+    "v1.3.1": {
+      "de": "Die Integration unterstützt pysml ab Version 0.1.8.",
+      "en": "The integration accepts pysml 0.1.8 and later."
+    },
+    "v1.3.0": {
+      "de": "Du kannst den seriellen Anschluss bei der Einrichtung aus einer Liste wählen.",
+      "en": "Select the serial port from a list during setup."
+    },
+    "v1.2.1": {
+      "de": "Die erste eigene EDL21-Integration ersetzt die Core-Integration.",
+      "en": "The first custom EDL21 release replaces the core integration."
+    },
     "v1.4.2": {
       "de": "Netzfrequenz und Phasenwinkel fließen in die Langzeitstatistik ein. Ist der Lesekopf beim Start unerreichbar, versucht Home Assistant die Verbindung erneut.",
       "en": "Long-term statistics now include grid frequency and phase angle. Home Assistant retries the connection if the reading head is offline at startup."
@@ -137,12 +577,56 @@
     }
   },
   "HA-TPLink_Switch": {
+    "v0.11.0": {
+      "de": "Das Panel erhält nach dem Neuladen eines Switches wieder Live-Daten.",
+      "en": "Live updates resume after a switch reload."
+    },
+    "v0.10.0": {
+      "de": "Die Portübersicht bildet die Vorderseite des Switches nach.",
+      "en": "The port overview mirrors the switch front panel."
+    },
+    "v0.9.0": {
+      "de": "Das VLAN-Raster zeigt die Zuordnung jedes Ports.",
+      "en": "The VLAN grid shows each port’s membership."
+    },
+    "v0.8.0": {
+      "de": "Beim Überfahren eines Ports siehst du Verbindungsstatus und Geschwindigkeit.",
+      "en": "Hover over a port to see its link status and speed."
+    },
     "v0.11.1": {
       "de": "SNMP lädt MIB-Dateien außerhalb der Ereignisschleife. Die Warnungen über blockierende Dateizugriffe entfallen.",
       "en": "SNMP loads MIB files outside the event loop, preventing warnings about blocking file operations."
     }
   },
   "HA-bwt_aqa_perla": {
+    "v1.4.1": {
+      "de": "Die Baudrate lässt sich bei gleichbleibendem Anschluss ändern.",
+      "en": "Change the baud rate without switching ports."
+    },
+    "v1.4.0": {
+      "de": "Du kannst die Verbindung dauerhaft offen halten.",
+      "en": "You can keep the connection open continuously."
+    },
+    "v1.3.0": {
+      "de": "Ein Sensor zeigt, welche Säule gerade regeneriert.",
+      "en": "A sensor identifies the column currently regenerating."
+    },
+    "v1.2.0": {
+      "de": "Ein optionaler Diagnosesensor zeigt die Kalenderwoche des Geräts.",
+      "en": "An optional diagnostic sensor reports the device’s calendar week."
+    },
+    "v1.1.0": {
+      "de": "Die Einrichtung nutzt die Anschlussauswahl von Home Assistant ab Version 2026.10.",
+      "en": "Setup uses the port picker in Home Assistant 2026.10 or later."
+    },
+    "v1.0.0": {
+      "de": "Gerätetyp und Regenerationsschritt erscheinen als Sensoren mit festen Zustandswerten.",
+      "en": "Device type and regeneration stage use enumerated sensor states."
+    },
+    "v0.3.0": {
+      "de": "Die erste Veröffentlichung im Repository bindet die BWT AQA Perla in Home Assistant ein.",
+      "en": "The first repository release connects BWT AQA Perla to Home Assistant."
+    },
     "v1.5.0": {
       "de": "„Regeneration aktiv“ meldet nur noch die Schritte 1 bis 10. Der Zähler seit dem letzten Service berücksichtigt Rücksetzungen in der Langzeitstatistik. Gültige Antworten bleiben auch nach einem Störbyte oder fremden Telegramm erhalten.",
       "en": "The regeneration sensor now covers steps 1–10 only. Long-term statistics for the service counter now account for resets. Valid responses survive stray bytes or foreign telegrams.",
@@ -150,6 +634,46 @@
     }
   },
   "HA-kostal_piko": {
+    "v2.8.2": {
+      "de": "Bei fehlenden Energiewerten im Standby melden die Sensoren „unbekannt“ statt null.",
+      "en": "In standby, missing energy readings appear as unknown instead of zero."
+    },
+    "v2.8.1": {
+      "de": "Die Karte leitet die Farbe von Beschriftungen und Einheiten aus der Hauptschrift ab.",
+      "en": "The card derives label and unit colours from the main text colour."
+    },
+    "v2.8.0": {
+      "de": "Ein Binärsensor meldet, wenn der Wechselrichter 30 Minuten lang nicht antwortet.",
+      "en": "A binary sensor flags an inverter that has not responded for 30 minutes."
+    },
+    "v2.7.0": {
+      "de": "Nachts zeigt die Karte die Tageshöchstleistung und die letzte Aktivität.",
+      "en": "At night the card shows today’s peak power and the last activity."
+    },
+    "v2.6.1": {
+      "de": "Die Karte aktualisiert sich nur bei Änderungen ihrer eigenen Entitäten.",
+      "en": "The card refreshes only when its own entities change."
+    },
+    "v2.6.0": {
+      "de": "Ein visueller Editor erleichtert die Konfiguration der Lovelace-Karte.",
+      "en": "A visual editor simplifies Lovelace card setup."
+    },
+    "v2.5.0": {
+      "de": "Die neue Lovelace-Karte zeigt Kennzahlen, Verlauf, Strings und Phasen.",
+      "en": "The new Lovelace card displays metrics, history, strings and phases."
+    },
+    "v2.4.0": {
+      "de": "Bei der Einrichtung kannst du die installierte Anlagenleistung angeben.",
+      "en": "Enter the installed system capacity during setup."
+    },
+    "v2.3.0": {
+      "de": "Ein optionaler Sensor zeigt die mittlere Leistung der letzten 15 Minuten.",
+      "en": "An optional sensor shows average power over the last 15 minutes."
+    },
+    "v2.2.0": {
+      "de": "Ein eigener asynchroner HTTP-Client liest den Wechselrichter aus.",
+      "en": "A built-in asynchronous HTTP client reads inverter data."
+    },
     "v2.8.3": {
       "de": "Der Karteneditor verarbeitet neue Messwerte ohne Fehler. Auf schmalen Bildschirmen überlappen sich Beschriftungen und Werte nicht mehr.",
       "en": "The card editor handles live readings without errors. Labels and values no longer overlap on narrow screens."
@@ -174,6 +698,94 @@
     }
   },
   "HA-fritzbox_network": {
+    "v1.17.2": {
+      "de": "Die Integration sucht Geräte nur innerhalb ihres eigenen Konfigurationseintrags.",
+      "en": "Device lookups stay within the integration’s own configuration entry."
+    },
+    "v1.17.1": {
+      "de": "Die Kacheln zum Datenvolumen beschriften Download und Upload ausdrücklich.",
+      "en": "Data usage tiles label downloads and uploads explicitly."
+    },
+    "v1.17.0": {
+      "de": "Die Mitschnittliste zeigt Paketanzahl und Dauer je Datei.",
+      "en": "The capture list shows packet count and duration for each file."
+    },
+    "v1.16.0": {
+      "de": "Telefon-Schalter mit Zeitschaltung zeigen die verbleibende Zeit.",
+      "en": "Timed phone switches show the remaining time."
+    },
+    "v1.15.0": {
+      "de": "Das Telefonpanel nutzt die neuen Daten aus FRITZ!Box Telefon ab Version 2.4.",
+      "en": "The phone panel uses data from FRITZ!Box Telefon 2.4 and later."
+    },
+    "v1.14.0": {
+      "de": "Die Übersicht zeigt kleine Verlaufskurven für Internet, Geräte, WLAN und Box.",
+      "en": "Overview tiles show trends for internet, devices, Wi-Fi and the router."
+    },
+    "v1.13.0": {
+      "de": "Die mobile Geräteseite zeigt Name und Schalter kompakter an.",
+      "en": "The mobile device page displays names and switches in a compact layout."
+    },
+    "v1.12.0": {
+      "de": "Du kannst Telefonbuchkontakte anlegen, bearbeiten und löschen.",
+      "en": "Create, edit and delete phonebook contacts."
+    },
+    "v1.11.0": {
+      "de": "Die Adressliste nutzt eine feste Zeilenhöhe.",
+      "en": "The address list uses consistent row heights."
+    },
+    "v1.10.0": {
+      "de": "Optionale Diagnosesensoren zeigen CPU- und RAM-Auslastung der Box.",
+      "en": "Optional diagnostic sensors report CPU and RAM usage."
+    },
+    "v1.9.0": {
+      "de": "Du kannst Geräte direkt in der Geräteliste umbenennen.",
+      "en": "Rename devices directly in the device list."
+    },
+    "v1.8.0": {
+      "de": "Die Integration heißt jetzt FRITZ!Box Cockpit.",
+      "en": "The integration is now called FRITZ!Box Cockpit."
+    },
+    "v1.7.0": {
+      "de": "Mit FRITZ!Box Telefon erscheint ein eigener Telefonreiter im Panel.",
+      "en": "Installing FRITZ!Box Telefon adds a dedicated phone tab."
+    },
+    "v1.6.0": {
+      "de": "Bei der Übernahme aus FRITZ!Box Tools werden Portfreigaben den neuen Schaltern zugeordnet.",
+      "en": "Migration from FRITZ!Box Tools maps port forwards to the new switches."
+    },
+    "v1.5.0": {
+      "de": "Du kannst die Datenpunkte der Diagramme mit der Tastatur durchgehen.",
+      "en": "Use the keyboard to explore individual chart data points."
+    },
+    "v1.4.0": {
+      "de": "Eine neue Dashboard-Karte zeigt WireGuard-Verbindungen.",
+      "en": "A new dashboard card displays WireGuard connections."
+    },
+    "v1.3.0": {
+      "de": "Im Adressraum findest du eine neue Seite für Netzwerkrouten.",
+      "en": "The address view adds a network routes page."
+    },
+    "v1.2.0": {
+      "de": "Binärsensoren zeigen den Status einzelner WireGuard-Verbindungen.",
+      "en": "Binary sensors show each WireGuard connection’s status."
+    },
+    "v1.1.0": {
+      "de": "Der Funk-Check listet Auffälligkeiten und Access Points einzeln auf.",
+      "en": "The wireless check lists each issue and access point separately."
+    },
+    "v1.0.0": {
+      "de": "Über die Palette in der Kopfzeile kannst du das Farbschema wechseln.",
+      "en": "Switch colour themes from the header palette."
+    },
+    "v0.2.0": {
+      "de": "Das Seitenpanel bietet drei Farbthemen mit hellen und dunklen Varianten.",
+      "en": "The side panel offers three colour themes in light and dark variants."
+    },
+    "v1.31.1": {
+      "de": "Die Adressübersicht kennzeichnet IP-Adressen von WireGuard-Verbindungen auch dann als belegt, wenn die Verbindung getrennt ist.",
+      "en": "The address overview marks IP addresses assigned to WireGuard connections as occupied even when the connection is down."
+    },
     "v1.31.0": {
       "de": "Der Internetzugang einzelner Geräte oder Gruppen lässt sich zeitlich begrenzen. Die Sperre endet automatisch zur gewählten Uhrzeit.",
       "en": "Block internet access for individual devices or groups until a chosen time. Access resumes automatically."
@@ -228,6 +840,74 @@
     }
   },
   "HA-fritzbox_phone": {
+    "v2.7.0": {
+      "de": "Die Schalter für Anrufbeantworter, Rufumleitungen und Weckrufe zeigen die nächste Umschaltzeit.",
+      "en": "Voicemail, forwarding and alarm switches show the next scheduled change."
+    },
+    "v2.6.0": {
+      "de": "Du kannst separate Sensoren für deine eigenen Rufnummern aktivieren.",
+      "en": "Enable separate sensors for each of your phone numbers."
+    },
+    "v2.5.0": {
+      "de": "Ein Sensor zeigt die Anzahl und Liste der gesperrten Nummern.",
+      "en": "A sensor lists blocked numbers and shows their count."
+    },
+    "v2.4.0": {
+      "de": "Die Aktion dial kann unbeantwortete Anrufe nach 1 bis 300 Sekunden beenden.",
+      "en": "The dial action can end unanswered calls after 1 to 300 seconds."
+    },
+    "v2.3.3": {
+      "de": "Mit update_contact kannst du Telefonnummern und E-Mail-Adressen ändern.",
+      "en": "Use update_contact to edit phone numbers and email addresses."
+    },
+    "v2.3.2": {
+      "de": "Der Spamzähler zählt alte Anrufe nach einem Neustart nicht erneut.",
+      "en": "The spam counter no longer recounts old calls after a restart."
+    },
+    "v2.3.1": {
+      "de": "Die Aktion download_message entfällt.",
+      "en": "The download_message action has been removed."
+    },
+    "v2.3.0": {
+      "de": "Eine WebSocket-API stellt Administratoren Telefonbuchdaten für Panels bereit.",
+      "en": "A WebSocket API gives administrators access to phonebook data for panels."
+    },
+    "v2.2.0": {
+      "de": "Bei neuen Installationen sind die Diagnosesensoren für PhoneBlock und Rückwärtssuche standardmäßig deaktiviert.",
+      "en": "New installations disable PhoneBlock and reverse lookup diagnostics by default."
+    },
+    "v2.1.1": {
+      "de": "Der Anrufmonitor benötigt in der Abschnittsansicht nur eine Zeile.",
+      "en": "The call monitor takes up one row in Sections view."
+    },
+    "v2.1.0": {
+      "de": "Die Option show_manage blendet Verwaltungsaktionen in der Anrufliste ein.",
+      "en": "The show_manage option adds management actions to call history."
+    },
+    "v2.0.3": {
+      "de": "Die Karte zeigt auch Nachrichten ohne passenden Eintrag in der Anrufliste.",
+      "en": "The card shows voicemail without a matching call history entry."
+    },
+    "v2.0.2": {
+      "de": "Bei ausgehenden Anrufen heißt die Schaltfläche jetzt „Erneut anrufen“.",
+      "en": "Outgoing calls now have a “Call again” button."
+    },
+    "v2.0.1": {
+      "de": "Die automatische Erkennung filtert Geräte ohne Telefonfunktion heraus.",
+      "en": "Discovery filters out devices without telephony support."
+    },
+    "v2.0.0": {
+      "de": "Die Integration setzt Home Assistant 2025.10 voraus und entfernt drei URL-Attribute.",
+      "en": "The integration requires Home Assistant 2025.10 or later and removes three URL attributes."
+    },
+    "v1.15.1": {
+      "de": "Die Integration nutzt die von Home Assistant bereitgestellte Bibliothek requests.",
+      "en": "The integration uses the requests library bundled with Home Assistant."
+    },
+    "v1.15.0": {
+      "de": "Das Logbuch erklärt die Gründe für Aktivitäten im Klartext.",
+      "en": "The logbook explains activity reasons in plain language."
+    },
     "v2.9.1": {
       "de": "Telefonbuch und Rufsperre übertragen Umlaute, ß und Eurozeichen mit einer expliziten UTF-8-Deklaration.",
       "en": "Phonebook and call-blocking entries now declare UTF-8 explicitly to preserve accented characters, ß and euro signs.",
@@ -256,6 +936,98 @@
     }
   },
   "HA-Proxon_FWT": {
+    "v2.6.3": {
+      "de": "Die Warmwasser-Wärmepumpe nutzt die aktuelle Gerätezuordnung von Home Assistant.",
+      "en": "The hot water heat pump uses Home Assistant’s current device linking method."
+    },
+    "v2.6.2": {
+      "de": "Kartentitel zeigen Sonderzeichen wie < korrekt an.",
+      "en": "Card titles display special characters such as < correctly."
+    },
+    "v2.6.1": {
+      "de": "Die mobile Ansicht korrigiert die Darstellung der unteren Reiterleiste.",
+      "en": "The bottom tab bar now displays correctly on phones."
+    },
+    "v2.6.0": {
+      "de": "Ein farbiges Band im Verlauf markiert den Betrieb der PTC-Zusatzheizung.",
+      "en": "A coloured band highlights periods of auxiliary PTC heating."
+    },
+    "v2.5.0": {
+      "de": "Die Karte Regelung vereint Betriebszustand und Sollwerte für Warmwasser.",
+      "en": "The hot water control card combines operating status and setpoints."
+    },
+    "v2.4.3": {
+      "de": "Der Heizstatus der Warmwasser-Wärmepumpe aktualisiert sich im Ereigniszyklus von Home Assistant.",
+      "en": "The hot water heating status updates on the Home Assistant event loop."
+    },
+    "v2.4.2": {
+      "de": "Die Kennzahlen im Panel zeigen den Verlauf der letzten 24 Stunden.",
+      "en": "Panel metrics show the last 24 hours as sparklines."
+    },
+    "v2.4.1": {
+      "de": "Die normale Warmwasserregelung bleibt bei fehlenden Sensorwerten aktiv.",
+      "en": "Normal hot water control continues when sensor readings are missing."
+    },
+    "v2.4.0": {
+      "de": "Die Trinkwasser-Wärmepumpe lässt sich als Unterintegration hinzufügen.",
+      "en": "Add the domestic hot water heat pump as a subintegration."
+    },
+    "v2.3.0": {
+      "de": "Der Betriebsmodus des Raumthermostats zeigt den Zustand des lokalen PTC-Elements.",
+      "en": "The room thermostat mode reflects the local PTC heater."
+    },
+    "v2.2.2": {
+      "de": "Stoßlüften speichert Lüfterstufe 4 nicht mehr als Wunschstufe.",
+      "en": "Boost ventilation no longer saves fan speed 4 as the preferred setting."
+    },
+    "v2.2.0": {
+      "de": "Die Kopfzeile zeigt den Zustand der Wärmepumpe.",
+      "en": "The header shows the heat pump status."
+    },
+    "v2.1.0": {
+      "de": "Hinweise im Panel lassen sich für 24 Stunden ausblenden.",
+      "en": "Dismiss panel notices for 24 hours."
+    },
+    "v2.0.0": {
+      "de": "Die Integration nutzt das Modbus-Modell von Home Assistant.",
+      "en": "The integration uses Home Assistant’s Modbus connection model."
+    },
+    "v1.2.1": {
+      "de": "Du kannst angeben, ob die Anlage kühlen kann.",
+      "en": "Specify whether your system supports cooling."
+    },
+    "v1.2.0": {
+      "de": "Du kannst CO₂- und Feuchtesensoren einzelnen Räumen zuordnen.",
+      "en": "Assign CO₂ and humidity sensors to individual rooms."
+    },
+    "v1.1.1": {
+      "de": "Der PTC-Sensor zeigt den Zustand als An oder Aus.",
+      "en": "The PTC sensor displays On or Off."
+    },
+    "v1.1.0": {
+      "de": "Räume und Zentralfunktionen erscheinen als getrennte Geräte.",
+      "en": "Rooms and central functions appear as separate devices."
+    },
+    "v1.0.4": {
+      "de": "Die Integration verwendet die korrekte Bezeichnung Frischluftwärmetechnik.",
+      "en": "The integration uses the correct term for Proxon fresh air heating technology."
+    },
+    "v1.0.3": {
+      "de": "Ein Fehler beim Zugriff auf Modbus-Register ist behoben.",
+      "en": "This release fixes a Modbus register access error."
+    },
+    "v1.0.2": {
+      "de": "Das Protokoll nennt den Grund für einen fehlgeschlagenen Verbindungstest.",
+      "en": "The log records why a connection test failed."
+    },
+    "v1.0.1": {
+      "de": "Die Einrichtung zeigt bei Verbindungsfehlern eine gezielte Meldung.",
+      "en": "Setup shows a specific message when a connection fails."
+    },
+    "v1.0.0": {
+      "de": "Die erste Version unterstützt die Einrichtung über Modbus TCP und RTU.",
+      "en": "The first release supports setup over Modbus TCP and RTU."
+    },
     "v2.8.0": {
       "de": "Für die Warmwasser-Wärmepumpe kannst du den Legionellenschutz aktivieren. Ein fälliger Heizzyklus wartet bis zu drei Tage auf PV-Überschuss. Die Glocke im Seitenpanel zeigt Hinweise zu System und Filter.",
       "en": "You can enable legionella protection for the hot water heat pump. A scheduled heating cycle waits up to three days for surplus solar power. The bell in the side panel shows system and filter alerts."
