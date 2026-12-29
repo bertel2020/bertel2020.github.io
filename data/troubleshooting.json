@@ -1,4 +1,28 @@
 {
+  "HA-Home-Energy-Center": [
+    {
+      "de": [
+        "Der Energiefluss fehlt",
+        "Öffne das Zahnrad im Home Energy Center und prüfe die Zuordnung der Netzleistung.",
+        "Prüfe unter Entwicklerwerkzeuge → Zustände, ob der Sensor einen aktuellen Wert liefert."
+      ],
+      "en": [
+        "Energy flow is missing",
+        "Open the gear menu in Home Energy Center and check the grid power assignment.",
+        "Check Developer Tools → States for a current sensor reading."
+      ]
+    },
+    {
+      "de": [
+        "Der Verlauf ist leer",
+        "Prüfe, ob die Sensoren eine state_class haben und der Recorder ihre Werte speichert."
+      ],
+      "en": [
+        "History is empty",
+        "Check that the sensors have a state_class and that Recorder stores their readings."
+      ]
+    }
+  ],
   "HA-Housekeeper": [
     {
       "fix": "v2.6.0",

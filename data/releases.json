@@ -1,0 +1,1242 @@
+{
+  "https://github.com/bertel2020/HA-Device-Proxy/releases/tag/v1.10.0": {
+    "published": "2026-11-19T12:12:05Z",
+    "repo": "HA-Device-Proxy",
+    "tag": "v1.10.0"
+  },
+  "https://github.com/bertel2020/HA-Device-Proxy/releases/tag/v1.11.0": {
+    "published": "2026-11-23T12:24:01Z",
+    "repo": "HA-Device-Proxy",
+    "tag": "v1.11.0"
+  },
+  "https://github.com/bertel2020/HA-Device-Proxy/releases/tag/v1.12.0": {
+    "published": "2026-11-27T11:20:02Z",
+    "repo": "HA-Device-Proxy",
+    "tag": "v1.12.0"
+  },
+  "https://github.com/bertel2020/HA-Device-Proxy/releases/tag/v1.13.0": {
+    "published": "2026-11-29T11:03:21Z",
+    "repo": "HA-Device-Proxy",
+    "tag": "v1.13.0"
+  },
+  "https://github.com/bertel2020/HA-Device-Proxy/releases/tag/v1.14.0": {
+    "published": "2026-11-29T18:19:13Z",
+    "repo": "HA-Device-Proxy",
+    "tag": "v1.14.0"
+  },
+  "https://github.com/bertel2020/HA-Device-Proxy/releases/tag/v1.15.0": {
+    "published": "2026-11-30T07:51:42Z",
+    "repo": "HA-Device-Proxy",
+    "tag": "v1.15.0"
+  },
+  "https://github.com/bertel2020/HA-Device-Proxy/releases/tag/v1.16.0": {
+    "published": "2026-11-30T13:35:09Z",
+    "repo": "HA-Device-Proxy",
+    "tag": "v1.16.0"
+  },
+  "https://github.com/bertel2020/HA-Device-Proxy/releases/tag/v1.16.1": {
+    "published": "2026-12-01T13:51:01Z",
+    "repo": "HA-Device-Proxy",
+    "tag": "v1.16.1"
+  },
+  "https://github.com/bertel2020/HA-Device-Proxy/releases/tag/v1.17.0": {
+    "published": "2026-12-12T09:59:54Z",
+    "repo": "HA-Device-Proxy",
+    "tag": "v1.17.0"
+  },
+  "https://github.com/bertel2020/HA-Device-Proxy/releases/tag/v1.17.1": {
+    "published": "2026-12-16T11:40:13Z",
+    "repo": "HA-Device-Proxy",
+    "tag": "v1.17.1"
+  },
+  "https://github.com/bertel2020/HA-Device-Proxy/releases/tag/v1.18.0": {
+    "published": "2026-12-21T16:10:19Z",
+    "repo": "HA-Device-Proxy",
+    "tag": "v1.18.0"
+  },
+  "https://github.com/bertel2020/HA-Device-Proxy/releases/tag/v1.20.0": {
+    "published": "2026-12-22T23:51:15Z",
+    "repo": "HA-Device-Proxy",
+    "tag": "v1.20.0"
+  },
+  "https://github.com/bertel2020/HA-Device-Proxy/releases/tag/v1.21.0": {
+    "published": "2026-12-23T10:51:03Z",
+    "repo": "HA-Device-Proxy",
+    "tag": "v1.21.0"
+  },
+  "https://github.com/bertel2020/HA-Device-Proxy/releases/tag/v1.21.1": {
+    "published": "2026-12-23T18:33:06Z",
+    "repo": "HA-Device-Proxy",
+    "tag": "v1.21.1"
+  },
+  "https://github.com/bertel2020/HA-Device-Proxy/releases/tag/v1.22.0": {
+    "published": "2026-12-26T17:04:22Z",
+    "repo": "HA-Device-Proxy",
+    "tag": "v1.22.0"
+  },
+  "https://github.com/bertel2020/HA-Device-Proxy/releases/tag/v1.6.2": {
+    "published": "2026-11-14T21:47:36Z",
+    "repo": "HA-Device-Proxy",
+    "tag": "v1.6.2"
+  },
+  "https://github.com/bertel2020/HA-Device-Proxy/releases/tag/v1.7.0": {
+    "published": "2026-11-15T10:56:41Z",
+    "repo": "HA-Device-Proxy",
+    "tag": "v1.7.0"
+  },
+  "https://github.com/bertel2020/HA-Device-Proxy/releases/tag/v1.8.0": {
+    "published": "2026-11-18T17:02:12Z",
+    "repo": "HA-Device-Proxy",
+    "tag": "v1.8.0"
+  },
+  "https://github.com/bertel2020/HA-Device-Proxy/releases/tag/v1.9.0": {
+    "published": "2026-11-18T20:36:02Z",
+    "repo": "HA-Device-Proxy",
+    "tag": "v1.9.0"
+  },
+  "https://github.com/bertel2020/HA-Device-Proxy/releases/tag/v1.9.1": {
+    "published": "2026-11-18T21:15:06Z",
+    "repo": "HA-Device-Proxy",
+    "tag": "v1.9.1"
+  },
+  "https://github.com/bertel2020/HA-Device-Proxy/releases/tag/v1.9.2": {
+    "published": "2026-11-19T11:11:50Z",
+    "repo": "HA-Device-Proxy",
+    "tag": "v1.9.2"
+  },
+  "https://github.com/bertel2020/HA-EDL21/releases/tag/v1.2.1": {
+    "published": "2026-10-14T06:51:14Z",
+    "repo": "HA-EDL21",
+    "tag": "v1.2.1"
+  },
+  "https://github.com/bertel2020/HA-EDL21/releases/tag/v1.3.0": {
+    "published": "2026-10-14T07:24:46Z",
+    "repo": "HA-EDL21",
+    "tag": "v1.3.0"
+  },
+  "https://github.com/bertel2020/HA-EDL21/releases/tag/v1.3.1": {
+    "published": "2026-10-14T08:04:30Z",
+    "repo": "HA-EDL21",
+    "tag": "v1.3.1"
+  },
+  "https://github.com/bertel2020/HA-EDL21/releases/tag/v1.4.0": {
+    "published": "2026-12-03T12:18:18Z",
+    "repo": "HA-EDL21",
+    "tag": "v1.4.0"
+  },
+  "https://github.com/bertel2020/HA-EDL21/releases/tag/v1.4.1": {
+    "published": "2026-12-03T15:21:34Z",
+    "repo": "HA-EDL21",
+    "tag": "v1.4.1"
+  },
+  "https://github.com/bertel2020/HA-EDL21/releases/tag/v1.4.2": {
+    "published": "2026-12-06T15:31:24Z",
+    "repo": "HA-EDL21",
+    "tag": "v1.4.2"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v0.1.0": {
+    "published": "2026-10-21T16:13:48Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v0.1.0"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v0.1.1": {
+    "published": "2026-10-21T19:12:52Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v0.1.1"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v0.1.10": {
+    "published": "2026-10-23T08:19:44Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v0.1.10"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v0.1.11": {
+    "published": "2026-10-23T10:05:55Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v0.1.11"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v0.1.12": {
+    "published": "2026-10-23T10:41:23Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v0.1.12"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v0.1.13": {
+    "published": "2026-10-23T11:19:07Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v0.1.13"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v0.1.2": {
+    "published": "2026-10-21T20:41:27Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v0.1.2"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v0.1.3": {
+    "published": "2026-10-21T22:07:41Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v0.1.3"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v0.1.4": {
+    "published": "2026-10-22T09:10:02Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v0.1.4"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v0.1.5": {
+    "published": "2026-10-22T11:18:27Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v0.1.5"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v0.1.6": {
+    "published": "2026-10-22T11:57:27Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v0.1.6"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v0.1.7": {
+    "published": "2026-10-22T18:31:36Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v0.1.7"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v0.1.8": {
+    "published": "2026-10-22T19:04:49Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v0.1.8"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v0.1.9": {
+    "published": "2026-10-23T07:27:31Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v0.1.9"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v1.0.0": {
+    "published": "2026-10-23T15:30:16Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v1.0.0"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v1.0.1": {
+    "published": "2026-10-23T16:12:30Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v1.0.1"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v1.0.2": {
+    "published": "2026-10-23T17:30:51Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v1.0.2"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v1.1.0": {
+    "published": "2026-10-23T19:25:48Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v1.1.0"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v1.1.1": {
+    "published": "2026-10-23T23:11:27Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v1.1.1"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v1.10.0": {
+    "published": "2026-11-11T14:48:36Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v1.10.0"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v1.11.0": {
+    "published": "2026-11-12T19:11:20Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v1.11.0"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v1.12.0": {
+    "published": "2026-11-13T11:15:38Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v1.12.0"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v1.12.1": {
+    "published": "2026-11-13T22:05:50Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v1.12.1"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v1.13.0": {
+    "published": "2026-11-15T10:32:37Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v1.13.0"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v1.14.0": {
+    "published": "2026-11-19T12:11:55Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v1.14.0"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v1.15.0": {
+    "published": "2026-11-28T16:55:41Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v1.15.0"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v1.15.1": {
+    "published": "2026-11-29T15:43:06Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v1.15.1"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v1.16.0": {
+    "published": "2026-12-01T08:48:59Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v1.16.0"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v1.17.0": {
+    "published": "2026-12-01T12:55:06Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v1.17.0"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v1.18.0": {
+    "published": "2026-12-01T13:43:41Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v1.18.0"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v1.19.0": {
+    "published": "2026-12-04T20:23:31Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v1.19.0"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v1.2.0": {
+    "published": "2026-10-24T13:11:39Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v1.2.0"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v1.20.0": {
+    "published": "2026-12-23T17:44:25Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v1.20.0"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v1.3.0": {
+    "published": "2026-10-26T08:31:18Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v1.3.0"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v1.4.0": {
+    "published": "2026-11-01T16:00:48Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v1.4.0"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v1.4.1": {
+    "published": "2026-11-01T16:06:41Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v1.4.1"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v1.5.0": {
+    "published": "2026-11-02T15:49:15Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v1.5.0"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v1.6.0": {
+    "published": "2026-11-04T19:57:02Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v1.6.0"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v1.7.0": {
+    "published": "2026-11-05T18:06:28Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v1.7.0"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v1.8.0": {
+    "published": "2026-11-08T10:21:24Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v1.8.0"
+  },
+  "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v1.9.0": {
+    "published": "2026-11-09T12:37:11Z",
+    "repo": "HA-Enocean-Eltako",
+    "tag": "v1.9.0"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v1.0.0": {
+    "published": "2026-10-09T16:29:38Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v1.0.0"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v1.0.1": {
+    "published": "2026-10-09T19:33:37Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v1.0.1"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v1.0.2": {
+    "published": "2026-10-09T20:46:00Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v1.0.2"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v1.0.3": {
+    "published": "2026-10-09T21:28:14Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v1.0.3"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v1.0.4": {
+    "published": "2026-10-10T07:57:08Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v1.0.4"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v1.0.5": {
+    "published": "2026-10-10T08:29:40Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v1.0.5"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v1.1.0": {
+    "published": "2026-10-10T13:18:29Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v1.1.0"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v1.10.0": {
+    "published": "2026-10-18T22:02:12Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v1.10.0"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v1.10.1": {
+    "published": "2026-10-19T06:12:47Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v1.10.1"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v1.10.2": {
+    "published": "2026-10-19T09:22:29Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v1.10.2"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v1.11.0": {
+    "published": "2026-10-20T20:00:07Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v1.11.0"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v1.12.0": {
+    "published": "2026-10-22T12:29:59Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v1.12.0"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v1.12.1": {
+    "published": "2026-10-23T06:26:37Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v1.12.1"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v1.13.0": {
+    "published": "2026-10-26T11:49:36Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v1.13.0"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v1.14.0": {
+    "published": "2026-10-31T06:59:51Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v1.14.0"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v1.14.1": {
+    "published": "2026-11-04T07:06:30Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v1.14.1"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v1.14.2": {
+    "published": "2026-11-08T11:15:12Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v1.14.2"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v1.14.3": {
+    "published": "2026-11-08T11:18:43Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v1.14.3"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v1.2.0": {
+    "published": "2026-10-10T17:10:41Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v1.2.0"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v1.3.0": {
+    "published": "2026-10-11T13:53:50Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v1.3.0"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v1.4.0": {
+    "published": "2026-10-11T15:07:28Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v1.4.0"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v1.5.0": {
+    "published": "2026-10-12T21:48:19Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v1.5.0"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v1.5.1": {
+    "published": "2026-10-12T21:56:53Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v1.5.1"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v1.6.0": {
+    "published": "2026-10-13T13:31:08Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v1.6.0"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v1.7.0": {
+    "published": "2026-10-14T16:59:32Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v1.7.0"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v1.8.0": {
+    "published": "2026-10-15T18:52:43Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v1.8.0"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v1.8.1": {
+    "published": "2026-10-16T15:52:31Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v1.8.1"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v1.8.2": {
+    "published": "2026-10-16T17:36:48Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v1.8.2"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v1.9.0": {
+    "published": "2026-10-17T10:19:27Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v1.9.0"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v2.0.0": {
+    "published": "2026-11-11T17:01:12Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v2.0.0"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v2.0.1": {
+    "published": "2026-11-12T21:28:40Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v2.0.1"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v2.1.0": {
+    "published": "2026-11-13T12:12:18Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v2.1.0"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v2.1.1": {
+    "published": "2026-11-13T20:20:36Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v2.1.1"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v2.1.2": {
+    "published": "2026-11-14T21:56:59Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v2.1.2"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v2.1.3": {
+    "published": "2026-11-15T10:55:48Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v2.1.3"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v2.1.4": {
+    "published": "2026-11-15T11:00:08Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v2.1.4"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v2.2.0": {
+    "published": "2026-11-23T14:18:40Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v2.2.0"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v2.3.0": {
+    "published": "2026-11-24T17:49:25Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v2.3.0"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v2.4.0": {
+    "published": "2026-11-27T12:56:28Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v2.4.0"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v2.4.1": {
+    "published": "2026-12-01T15:39:26Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v2.4.1"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v2.4.2": {
+    "published": "2026-12-01T20:06:23Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v2.4.2"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v2.5.0": {
+    "published": "2026-12-12T21:46:47Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v2.5.0"
+  },
+  "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v2.6.0": {
+    "published": "2026-12-17T08:25:29Z",
+    "repo": "HA-Housekeeper",
+    "tag": "v2.6.0"
+  },
+  "https://github.com/bertel2020/HA-Proxon_FWT/releases/tag/v1.0.0": {
+    "published": "2026-09-05T10:29:51Z",
+    "repo": "HA-Proxon_FWT",
+    "tag": "v1.0.0"
+  },
+  "https://github.com/bertel2020/HA-Proxon_FWT/releases/tag/v1.0.1": {
+    "published": "2026-09-05T10:48:35Z",
+    "repo": "HA-Proxon_FWT",
+    "tag": "v1.0.1"
+  },
+  "https://github.com/bertel2020/HA-Proxon_FWT/releases/tag/v1.0.2": {
+    "published": "2026-09-05T11:09:12Z",
+    "repo": "HA-Proxon_FWT",
+    "tag": "v1.0.2"
+  },
+  "https://github.com/bertel2020/HA-Proxon_FWT/releases/tag/v1.0.3": {
+    "published": "2026-09-05T11:20:31Z",
+    "repo": "HA-Proxon_FWT",
+    "tag": "v1.0.3"
+  },
+  "https://github.com/bertel2020/HA-Proxon_FWT/releases/tag/v1.0.4": {
+    "published": "2026-09-05T11:22:41Z",
+    "repo": "HA-Proxon_FWT",
+    "tag": "v1.0.4"
+  },
+  "https://github.com/bertel2020/HA-Proxon_FWT/releases/tag/v1.1.0": {
+    "published": "2026-09-05T11:36:29Z",
+    "repo": "HA-Proxon_FWT",
+    "tag": "v1.1.0"
+  },
+  "https://github.com/bertel2020/HA-Proxon_FWT/releases/tag/v1.1.1": {
+    "published": "2026-09-05T12:09:16Z",
+    "repo": "HA-Proxon_FWT",
+    "tag": "v1.1.1"
+  },
+  "https://github.com/bertel2020/HA-Proxon_FWT/releases/tag/v1.2.0": {
+    "published": "2026-09-05T12:27:18Z",
+    "repo": "HA-Proxon_FWT",
+    "tag": "v1.2.0"
+  },
+  "https://github.com/bertel2020/HA-Proxon_FWT/releases/tag/v1.2.1": {
+    "published": "2026-09-05T15:25:56Z",
+    "repo": "HA-Proxon_FWT",
+    "tag": "v1.2.1"
+  },
+  "https://github.com/bertel2020/HA-Proxon_FWT/releases/tag/v2.0.0": {
+    "published": "2026-10-14T16:59:35Z",
+    "repo": "HA-Proxon_FWT",
+    "tag": "v2.0.0"
+  },
+  "https://github.com/bertel2020/HA-Proxon_FWT/releases/tag/v2.1.0": {
+    "published": "2026-11-02T15:49:25Z",
+    "repo": "HA-Proxon_FWT",
+    "tag": "v2.1.0"
+  },
+  "https://github.com/bertel2020/HA-Proxon_FWT/releases/tag/v2.2.0": {
+    "published": "2026-11-08T10:19:51Z",
+    "repo": "HA-Proxon_FWT",
+    "tag": "v2.2.0"
+  },
+  "https://github.com/bertel2020/HA-Proxon_FWT/releases/tag/v2.2.2": {
+    "published": "2026-11-13T22:19:36Z",
+    "repo": "HA-Proxon_FWT",
+    "tag": "v2.2.2"
+  },
+  "https://github.com/bertel2020/HA-Proxon_FWT/releases/tag/v2.3.0": {
+    "published": "2026-11-17T19:17:59Z",
+    "repo": "HA-Proxon_FWT",
+    "tag": "v2.3.0"
+  },
+  "https://github.com/bertel2020/HA-Proxon_FWT/releases/tag/v2.4.0": {
+    "published": "2026-11-18T15:51:04Z",
+    "repo": "HA-Proxon_FWT",
+    "tag": "v2.4.0"
+  },
+  "https://github.com/bertel2020/HA-Proxon_FWT/releases/tag/v2.4.1": {
+    "published": "2026-11-18T18:04:04Z",
+    "repo": "HA-Proxon_FWT",
+    "tag": "v2.4.1"
+  },
+  "https://github.com/bertel2020/HA-Proxon_FWT/releases/tag/v2.4.2": {
+    "published": "2026-11-18T22:11:46Z",
+    "repo": "HA-Proxon_FWT",
+    "tag": "v2.4.2"
+  },
+  "https://github.com/bertel2020/HA-Proxon_FWT/releases/tag/v2.4.3": {
+    "published": "2026-11-20T09:31:30Z",
+    "repo": "HA-Proxon_FWT",
+    "tag": "v2.4.3"
+  },
+  "https://github.com/bertel2020/HA-Proxon_FWT/releases/tag/v2.5.0": {
+    "published": "2026-11-22T20:55:16Z",
+    "repo": "HA-Proxon_FWT",
+    "tag": "v2.5.0"
+  },
+  "https://github.com/bertel2020/HA-Proxon_FWT/releases/tag/v2.6.0": {
+    "published": "2026-11-23T12:51:19Z",
+    "repo": "HA-Proxon_FWT",
+    "tag": "v2.6.0"
+  },
+  "https://github.com/bertel2020/HA-Proxon_FWT/releases/tag/v2.6.1": {
+    "published": "2026-11-26T08:35:08Z",
+    "repo": "HA-Proxon_FWT",
+    "tag": "v2.6.1"
+  },
+  "https://github.com/bertel2020/HA-Proxon_FWT/releases/tag/v2.6.2": {
+    "published": "2026-11-27T08:23:25Z",
+    "repo": "HA-Proxon_FWT",
+    "tag": "v2.6.2"
+  },
+  "https://github.com/bertel2020/HA-Proxon_FWT/releases/tag/v2.6.3": {
+    "published": "2026-11-30T12:32:07Z",
+    "repo": "HA-Proxon_FWT",
+    "tag": "v2.6.3"
+  },
+  "https://github.com/bertel2020/HA-Proxon_FWT/releases/tag/v2.6.4": {
+    "published": "2026-12-01T15:51:53Z",
+    "repo": "HA-Proxon_FWT",
+    "tag": "v2.6.4"
+  },
+  "https://github.com/bertel2020/HA-Proxon_FWT/releases/tag/v2.6.5": {
+    "published": "2026-12-06T15:51:58Z",
+    "repo": "HA-Proxon_FWT",
+    "tag": "v2.6.5"
+  },
+  "https://github.com/bertel2020/HA-Proxon_FWT/releases/tag/v2.6.6": {
+    "published": "2026-12-10T20:33:26Z",
+    "repo": "HA-Proxon_FWT",
+    "tag": "v2.6.6"
+  },
+  "https://github.com/bertel2020/HA-Proxon_FWT/releases/tag/v2.6.7": {
+    "published": "2026-12-14T07:56:55Z",
+    "repo": "HA-Proxon_FWT",
+    "tag": "v2.6.7"
+  },
+  "https://github.com/bertel2020/HA-Proxon_FWT/releases/tag/v2.7.0": {
+    "published": "2026-12-23T17:31:55Z",
+    "repo": "HA-Proxon_FWT",
+    "tag": "v2.7.0"
+  },
+  "https://github.com/bertel2020/HA-TPLink_Switch/releases/tag/v0.10.0": {
+    "published": "2026-11-08T10:11:02Z",
+    "repo": "HA-TPLink_Switch",
+    "tag": "v0.10.0"
+  },
+  "https://github.com/bertel2020/HA-TPLink_Switch/releases/tag/v0.11.0": {
+    "published": "2026-11-14T21:45:56Z",
+    "repo": "HA-TPLink_Switch",
+    "tag": "v0.11.0"
+  },
+  "https://github.com/bertel2020/HA-TPLink_Switch/releases/tag/v0.11.1": {
+    "published": "2026-11-30T12:33:02Z",
+    "repo": "HA-TPLink_Switch",
+    "tag": "v0.11.1"
+  },
+  "https://github.com/bertel2020/HA-TPLink_Switch/releases/tag/v0.8.0": {
+    "published": "2026-11-04T20:54:51Z",
+    "repo": "HA-TPLink_Switch",
+    "tag": "v0.8.0"
+  },
+  "https://github.com/bertel2020/HA-TPLink_Switch/releases/tag/v0.9.0": {
+    "published": "2026-11-05T18:11:36Z",
+    "repo": "HA-TPLink_Switch",
+    "tag": "v0.9.0"
+  },
+  "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v0.18.1": {
+    "published": "2026-09-11T07:06:25Z",
+    "repo": "HA-Zeitarchiv",
+    "tag": "v0.18.1"
+  },
+  "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v0.18.2": {
+    "published": "2026-09-15T12:06:37Z",
+    "repo": "HA-Zeitarchiv",
+    "tag": "v0.18.2"
+  },
+  "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v0.19.0": {
+    "published": "2026-10-07T14:38:58Z",
+    "repo": "HA-Zeitarchiv",
+    "tag": "v0.19.0"
+  },
+  "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v0.20.0": {
+    "published": "2026-10-11T13:03:54Z",
+    "repo": "HA-Zeitarchiv",
+    "tag": "v0.20.0"
+  },
+  "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.0.0": {
+    "published": "2026-10-19T16:23:02Z",
+    "repo": "HA-Zeitarchiv",
+    "tag": "v1.0.0"
+  },
+  "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.1.0": {
+    "published": "2026-10-22T20:02:19Z",
+    "repo": "HA-Zeitarchiv",
+    "tag": "v1.1.0"
+  },
+  "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.10.0": {
+    "published": "2026-12-01T22:37:37Z",
+    "repo": "HA-Zeitarchiv",
+    "tag": "v1.10.0"
+  },
+  "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.10.1": {
+    "published": "2026-12-03T17:09:40Z",
+    "repo": "HA-Zeitarchiv",
+    "tag": "v1.10.1"
+  },
+  "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.11.0": {
+    "published": "2026-12-06T15:34:18Z",
+    "repo": "HA-Zeitarchiv",
+    "tag": "v1.11.0"
+  },
+  "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.12.0": {
+    "published": "2026-12-12T10:06:39Z",
+    "repo": "HA-Zeitarchiv",
+    "tag": "v1.12.0"
+  },
+  "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.13.0": {
+    "published": "2026-12-18T18:33:13Z",
+    "repo": "HA-Zeitarchiv",
+    "tag": "v1.13.0"
+  },
+  "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.14.0": {
+    "published": "2026-12-26T18:58:46Z",
+    "repo": "HA-Zeitarchiv",
+    "tag": "v1.14.0"
+  },
+  "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.2.0": {
+    "published": "2026-10-25T20:00:17Z",
+    "repo": "HA-Zeitarchiv",
+    "tag": "v1.2.0"
+  },
+  "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.2.1": {
+    "published": "2026-10-25T20:10:47Z",
+    "repo": "HA-Zeitarchiv",
+    "tag": "v1.2.1"
+  },
+  "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.3.0": {
+    "published": "2026-10-31T06:36:44Z",
+    "repo": "HA-Zeitarchiv",
+    "tag": "v1.3.0"
+  },
+  "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.3.1": {
+    "published": "2026-11-01T15:44:54Z",
+    "repo": "HA-Zeitarchiv",
+    "tag": "v1.3.1"
+  },
+  "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.3.2": {
+    "published": "2026-11-01T18:56:18Z",
+    "repo": "HA-Zeitarchiv",
+    "tag": "v1.3.2"
+  },
+  "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.3.3": {
+    "published": "2026-11-03T16:52:31Z",
+    "repo": "HA-Zeitarchiv",
+    "tag": "v1.3.3"
+  },
+  "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.4.0": {
+    "published": "2026-11-05T18:27:25Z",
+    "repo": "HA-Zeitarchiv",
+    "tag": "v1.4.0"
+  },
+  "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.4.1": {
+    "published": "2026-11-05T22:48:42Z",
+    "repo": "HA-Zeitarchiv",
+    "tag": "v1.4.1"
+  },
+  "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.4.2": {
+    "published": "2026-11-08T10:39:11Z",
+    "repo": "HA-Zeitarchiv",
+    "tag": "v1.4.2"
+  },
+  "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.5.0": {
+    "published": "2026-11-10T12:50:40Z",
+    "repo": "HA-Zeitarchiv",
+    "tag": "v1.5.0"
+  },
+  "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.6.0": {
+    "published": "2026-11-13T21:55:27Z",
+    "repo": "HA-Zeitarchiv",
+    "tag": "v1.6.0"
+  },
+  "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.7.0": {
+    "published": "2026-11-20T16:30:56Z",
+    "repo": "HA-Zeitarchiv",
+    "tag": "v1.7.0"
+  },
+  "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.8.0": {
+    "published": "2026-11-24T17:56:56Z",
+    "repo": "HA-Zeitarchiv",
+    "tag": "v1.8.0"
+  },
+  "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.9.0": {
+    "published": "2026-11-27T15:52:56Z",
+    "repo": "HA-Zeitarchiv",
+    "tag": "v1.9.0"
+  },
+  "https://github.com/bertel2020/HA-audi_connect/releases/tag/v1.0.0": {
+    "published": "2026-11-22T17:06:14Z",
+    "repo": "HA-audi_connect",
+    "tag": "v1.0.0"
+  },
+  "https://github.com/bertel2020/HA-audi_connect/releases/tag/v1.1.0": {
+    "published": "2026-11-27T15:46:00Z",
+    "repo": "HA-audi_connect",
+    "tag": "v1.1.0"
+  },
+  "https://github.com/bertel2020/HA-bwt_aqa_perla/releases/tag/v0.3.0": {
+    "published": "2026-10-07T08:49:28Z",
+    "repo": "HA-bwt_aqa_perla",
+    "tag": "v0.3.0"
+  },
+  "https://github.com/bertel2020/HA-bwt_aqa_perla/releases/tag/v1.0.0": {
+    "published": "2026-10-15T13:06:17Z",
+    "repo": "HA-bwt_aqa_perla",
+    "tag": "v1.0.0"
+  },
+  "https://github.com/bertel2020/HA-bwt_aqa_perla/releases/tag/v1.1.0": {
+    "published": "2026-10-15T13:54:12Z",
+    "repo": "HA-bwt_aqa_perla",
+    "tag": "v1.1.0"
+  },
+  "https://github.com/bertel2020/HA-bwt_aqa_perla/releases/tag/v1.2.0": {
+    "published": "2026-10-24T11:45:57Z",
+    "repo": "HA-bwt_aqa_perla",
+    "tag": "v1.2.0"
+  },
+  "https://github.com/bertel2020/HA-bwt_aqa_perla/releases/tag/v1.3.0": {
+    "published": "2026-10-24T11:59:13Z",
+    "repo": "HA-bwt_aqa_perla",
+    "tag": "v1.3.0"
+  },
+  "https://github.com/bertel2020/HA-bwt_aqa_perla/releases/tag/v1.4.0": {
+    "published": "2026-11-08T22:08:17Z",
+    "repo": "HA-bwt_aqa_perla",
+    "tag": "v1.4.0"
+  },
+  "https://github.com/bertel2020/HA-bwt_aqa_perla/releases/tag/v1.4.1": {
+    "published": "2026-11-30T14:36:10Z",
+    "repo": "HA-bwt_aqa_perla",
+    "tag": "v1.4.1"
+  },
+  "https://github.com/bertel2020/HA-bwt_aqa_perla/releases/tag/v1.5.0": {
+    "published": "2026-12-01T15:36:23Z",
+    "repo": "HA-bwt_aqa_perla",
+    "tag": "v1.5.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v0.2.0": {
+    "published": "2026-11-02T15:47:31Z",
+    "repo": "HA-fritzbox_network",
+    "tag": "v0.2.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.0.0": {
+    "published": "2026-11-02T15:51:01Z",
+    "repo": "HA-fritzbox_network",
+    "tag": "v1.0.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.1.0": {
+    "published": "2026-11-04T19:59:58Z",
+    "repo": "HA-fritzbox_network",
+    "tag": "v1.1.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.10.0": {
+    "published": "2026-11-13T22:47:54Z",
+    "repo": "HA-fritzbox_network",
+    "tag": "v1.10.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.11.0": {
+    "published": "2026-11-14T21:48:33Z",
+    "repo": "HA-fritzbox_network",
+    "tag": "v1.11.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.12.0": {
+    "published": "2026-11-17T13:24:40Z",
+    "repo": "HA-fritzbox_network",
+    "tag": "v1.12.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.13.0": {
+    "published": "2026-11-20T17:07:00Z",
+    "repo": "HA-fritzbox_network",
+    "tag": "v1.13.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.14.0": {
+    "published": "2026-11-22T17:21:32Z",
+    "repo": "HA-fritzbox_network",
+    "tag": "v1.14.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.15.0": {
+    "published": "2026-11-24T17:20:32Z",
+    "repo": "HA-fritzbox_network",
+    "tag": "v1.15.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.16.0": {
+    "published": "2026-11-27T17:10:12Z",
+    "repo": "HA-fritzbox_network",
+    "tag": "v1.16.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.17.0": {
+    "published": "2026-11-28T16:54:05Z",
+    "repo": "HA-fritzbox_network",
+    "tag": "v1.17.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.17.1": {
+    "published": "2026-11-29T10:50:05Z",
+    "repo": "HA-fritzbox_network",
+    "tag": "v1.17.1"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.17.2": {
+    "published": "2026-11-30T11:41:35Z",
+    "repo": "HA-fritzbox_network",
+    "tag": "v1.17.2"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.17.3": {
+    "published": "2026-12-01T15:15:43Z",
+    "repo": "HA-fritzbox_network",
+    "tag": "v1.17.3"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.18.0": {
+    "published": "2026-12-03T12:38:18Z",
+    "repo": "HA-fritzbox_network",
+    "tag": "v1.18.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.19.0": {
+    "published": "2026-12-03T20:22:33Z",
+    "repo": "HA-fritzbox_network",
+    "tag": "v1.19.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.2.0": {
+    "published": "2026-11-05T17:58:12Z",
+    "repo": "HA-fritzbox_network",
+    "tag": "v1.2.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.20.0": {
+    "published": "2026-12-03T21:05:01Z",
+    "repo": "HA-fritzbox_network",
+    "tag": "v1.20.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.21.0": {
+    "published": "2026-12-04T16:49:02Z",
+    "repo": "HA-fritzbox_network",
+    "tag": "v1.21.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.22.0": {
+    "published": "2026-12-04T21:28:13Z",
+    "repo": "HA-fritzbox_network",
+    "tag": "v1.22.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.23.0": {
+    "published": "2026-12-05T14:17:26Z",
+    "repo": "HA-fritzbox_network",
+    "tag": "v1.23.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.24.0": {
+    "published": "2026-12-09T12:51:26Z",
+    "repo": "HA-fritzbox_network",
+    "tag": "v1.24.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.25.0": {
+    "published": "2026-12-10T20:18:12Z",
+    "repo": "HA-fritzbox_network",
+    "tag": "v1.25.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.25.1": {
+    "published": "2026-12-12T09:26:16Z",
+    "repo": "HA-fritzbox_network",
+    "tag": "v1.25.1"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.25.2": {
+    "published": "2026-12-14T08:43:58Z",
+    "repo": "HA-fritzbox_network",
+    "tag": "v1.25.2"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.3.0": {
+    "published": "2026-11-06T15:09:45Z",
+    "repo": "HA-fritzbox_network",
+    "tag": "v1.3.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.30.0": {
+    "published": "2026-12-22T21:08:09Z",
+    "repo": "HA-fritzbox_network",
+    "tag": "v1.30.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.31.0": {
+    "published": "2026-12-23T16:38:14Z",
+    "repo": "HA-fritzbox_network",
+    "tag": "v1.31.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.4.0": {
+    "published": "2026-11-06T22:03:41Z",
+    "repo": "HA-fritzbox_network",
+    "tag": "v1.4.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.5.0": {
+    "published": "2026-11-08T10:29:49Z",
+    "repo": "HA-fritzbox_network",
+    "tag": "v1.5.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.6.0": {
+    "published": "2026-11-09T12:51:04Z",
+    "repo": "HA-fritzbox_network",
+    "tag": "v1.6.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.7.0": {
+    "published": "2026-11-10T11:47:38Z",
+    "repo": "HA-fritzbox_network",
+    "tag": "v1.7.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.8.0": {
+    "published": "2026-11-13T11:11:29Z",
+    "repo": "HA-fritzbox_network",
+    "tag": "v1.8.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.9.0": {
+    "published": "2026-11-13T21:49:17Z",
+    "repo": "HA-fritzbox_network",
+    "tag": "v1.9.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_phone/releases/tag/v1.15.0": {
+    "published": "2026-09-07T22:05:58Z",
+    "repo": "HA-fritzbox_phone",
+    "tag": "v1.15.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_phone/releases/tag/v1.15.1": {
+    "published": "2026-10-07T08:29:02Z",
+    "repo": "HA-fritzbox_phone",
+    "tag": "v1.15.1"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_phone/releases/tag/v2.0.0": {
+    "published": "2026-10-25T07:43:39Z",
+    "repo": "HA-fritzbox_phone",
+    "tag": "v2.0.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_phone/releases/tag/v2.0.1": {
+    "published": "2026-10-25T09:56:13Z",
+    "repo": "HA-fritzbox_phone",
+    "tag": "v2.0.1"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_phone/releases/tag/v2.0.2": {
+    "published": "2026-10-25T11:14:29Z",
+    "repo": "HA-fritzbox_phone",
+    "tag": "v2.0.2"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_phone/releases/tag/v2.0.3": {
+    "published": "2026-10-31T11:51:21Z",
+    "repo": "HA-fritzbox_phone",
+    "tag": "v2.0.3"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_phone/releases/tag/v2.1.0": {
+    "published": "2026-11-01T13:51:05Z",
+    "repo": "HA-fritzbox_phone",
+    "tag": "v2.1.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_phone/releases/tag/v2.1.1": {
+    "published": "2026-11-05T18:34:28Z",
+    "repo": "HA-fritzbox_phone",
+    "tag": "v2.1.1"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_phone/releases/tag/v2.2.0": {
+    "published": "2026-11-05T18:40:57Z",
+    "repo": "HA-fritzbox_phone",
+    "tag": "v2.2.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_phone/releases/tag/v2.3.0": {
+    "published": "2026-11-07T17:20:05Z",
+    "repo": "HA-fritzbox_phone",
+    "tag": "v2.3.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_phone/releases/tag/v2.3.1": {
+    "published": "2026-11-09T13:05:15Z",
+    "repo": "HA-fritzbox_phone",
+    "tag": "v2.3.1"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_phone/releases/tag/v2.3.2": {
+    "published": "2026-11-14T21:19:10Z",
+    "repo": "HA-fritzbox_phone",
+    "tag": "v2.3.2"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_phone/releases/tag/v2.3.3": {
+    "published": "2026-11-17T13:10:14Z",
+    "repo": "HA-fritzbox_phone",
+    "tag": "v2.3.3"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_phone/releases/tag/v2.4.0": {
+    "published": "2026-11-20T17:08:03Z",
+    "repo": "HA-fritzbox_phone",
+    "tag": "v2.4.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_phone/releases/tag/v2.5.0": {
+    "published": "2026-11-24T09:32:56Z",
+    "repo": "HA-fritzbox_phone",
+    "tag": "v2.5.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_phone/releases/tag/v2.6.0": {
+    "published": "2026-11-24T17:36:23Z",
+    "repo": "HA-fritzbox_phone",
+    "tag": "v2.6.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_phone/releases/tag/v2.7.0": {
+    "published": "2026-11-27T17:17:31Z",
+    "repo": "HA-fritzbox_phone",
+    "tag": "v2.7.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_phone/releases/tag/v2.7.1": {
+    "published": "2026-12-01T14:33:16Z",
+    "repo": "HA-fritzbox_phone",
+    "tag": "v2.7.1"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_phone/releases/tag/v2.7.2": {
+    "published": "2026-12-05T11:34:56Z",
+    "repo": "HA-fritzbox_phone",
+    "tag": "v2.7.2"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_phone/releases/tag/v2.8.0": {
+    "published": "2026-12-09T08:10:50Z",
+    "repo": "HA-fritzbox_phone",
+    "tag": "v2.8.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_phone/releases/tag/v2.8.1": {
+    "published": "2026-12-14T08:59:16Z",
+    "repo": "HA-fritzbox_phone",
+    "tag": "v2.8.1"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_phone/releases/tag/v2.9.0": {
+    "published": "2026-12-16T11:28:38Z",
+    "repo": "HA-fritzbox_phone",
+    "tag": "v2.9.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_phone/releases/tag/v2.9.1": {
+    "published": "2026-12-16T13:37:53Z",
+    "repo": "HA-fritzbox_phone",
+    "tag": "v2.9.1"
+  },
+  "https://github.com/bertel2020/HA-kostal_piko/releases/tag/v2.2.0": {
+    "published": "2026-11-04T14:43:59Z",
+    "repo": "HA-kostal_piko",
+    "tag": "v2.2.0"
+  },
+  "https://github.com/bertel2020/HA-kostal_piko/releases/tag/v2.3.0": {
+    "published": "2026-11-04T16:28:53Z",
+    "repo": "HA-kostal_piko",
+    "tag": "v2.3.0"
+  },
+  "https://github.com/bertel2020/HA-kostal_piko/releases/tag/v2.4.0": {
+    "published": "2026-11-06T22:09:06Z",
+    "repo": "HA-kostal_piko",
+    "tag": "v2.4.0"
+  },
+  "https://github.com/bertel2020/HA-kostal_piko/releases/tag/v2.5.0": {
+    "published": "2026-11-06T22:27:58Z",
+    "repo": "HA-kostal_piko",
+    "tag": "v2.5.0"
+  },
+  "https://github.com/bertel2020/HA-kostal_piko/releases/tag/v2.6.0": {
+    "published": "2026-11-06T22:59:32Z",
+    "repo": "HA-kostal_piko",
+    "tag": "v2.6.0"
+  },
+  "https://github.com/bertel2020/HA-kostal_piko/releases/tag/v2.6.1": {
+    "published": "2026-11-13T22:27:58Z",
+    "repo": "HA-kostal_piko",
+    "tag": "v2.6.1"
+  },
+  "https://github.com/bertel2020/HA-kostal_piko/releases/tag/v2.7.0": {
+    "published": "2026-11-17T21:39:34Z",
+    "repo": "HA-kostal_piko",
+    "tag": "v2.7.0"
+  },
+  "https://github.com/bertel2020/HA-kostal_piko/releases/tag/v2.8.0": {
+    "published": "2026-11-22T17:58:14Z",
+    "repo": "HA-kostal_piko",
+    "tag": "v2.8.0"
+  },
+  "https://github.com/bertel2020/HA-kostal_piko/releases/tag/v2.8.1": {
+    "published": "2026-11-23T12:21:00Z",
+    "repo": "HA-kostal_piko",
+    "tag": "v2.8.1"
+  },
+  "https://github.com/bertel2020/HA-kostal_piko/releases/tag/v2.8.2": {
+    "published": "2026-11-30T14:41:46Z",
+    "repo": "HA-kostal_piko",
+    "tag": "v2.8.2"
+  },
+  "https://github.com/bertel2020/HA-kostal_piko/releases/tag/v2.8.3": {
+    "published": "2026-12-03T16:44:50Z",
+    "repo": "HA-kostal_piko",
+    "tag": "v2.8.3"
+  }
+}

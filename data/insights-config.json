@@ -5,6 +5,7 @@
     "HA-Device-Proxy": {"amd64": "amd64-device_proxy", "aarch64": "aarch64-device_proxy"}
   },
   "analytics": {
+    "HA-Home-Energy-Center": {"source":"custom_integrations","key":"home_energy_center"},
     "HA-Housekeeper": {"source":"custom_integrations","key":"ha_housekeeper"},
     "HA-Apps": {"source":"addons","key":"c1c17729_zeitarchiv","label_de":"Zeitarchiv App","label_en":"Zeitarchiv app"},
     "HA-Zeitarchiv": {"source":"custom_integrations","key":"zeitarchiv","label_de":"Zeitarchiv Integration","label_en":"Zeitarchiv integration"},

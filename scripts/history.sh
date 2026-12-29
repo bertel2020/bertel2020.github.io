@@ -12,11 +12,19 @@ case "$1" in
       git fetch --no-tags origin "$branch"
       git rev-parse FETCH_HEAD > "$state"
       git show FETCH_HEAD:data/insights-history.json > data/insights-history.json
-      for file in data/releases.json data/snapshot.json; do
-        if git cat-file -e "FETCH_HEAD:$file" 2>/dev/null; then
-          git show "FETCH_HEAD:$file" > "$file"
-        fi
-      done
+      if git cat-file -e FETCH_HEAD:data/snapshot.json 2>/dev/null; then
+        git show FETCH_HEAD:data/snapshot.json > data/snapshot.json
+      fi
+      if git cat-file -e FETCH_HEAD:data/releases.json 2>/dev/null; then
+        # Keep the local archive as a fallback and prefer newer branch metadata.
+        git show FETCH_HEAD:data/releases.json | python3 -c '
+import json, pathlib, sys
+archive = pathlib.Path("data/releases.json")
+releases = json.loads(archive.read_text()) if archive.exists() else {}
+releases.update(json.load(sys.stdin))
+archive.write_text(json.dumps(releases, ensure_ascii=False, sort_keys=True, indent=2) + "\n")
+'
+      fi
       if git cat-file -e FETCH_HEAD:assets/thumbnails 2>/dev/null; then
         git archive FETCH_HEAD assets/images assets/thumbnails | tar -xf -
       fi

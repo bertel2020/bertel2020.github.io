@@ -786,6 +786,72 @@
     }
   },
   {
+    "id": "home-energy-center",
+    "name": "Home Energy Center",
+    "category": "energy",
+    "kind": "integration",
+    "installation": {
+      "minimum_ha": "2025.1.0",
+      "domain": "home_energy_center",
+      "de": "Du brauchst einen Sensor für die Netzleistung. Ordne ihn nach der Einrichtung über das Zahnrad im Home Energy Center zu. Für den Verlauf benötigen die Sensoren eine state_class.",
+      "en": "You need a grid power sensor. After setup, use the gear icon in Home Energy Center to assign it. Sensors need a state_class to display history."
+    },
+    "repos": [
+      "HA-Home-Energy-Center"
+    ],
+    "color": "#147d72",
+    "images": {
+      "de": [
+        "HA-Home-Energy-Center",
+        "images/de/jetzt.png"
+      ],
+      "en": [
+        "HA-Home-Energy-Center",
+        "images/en/jetzt.png"
+      ]
+    },
+    "de": {
+      "headline": "Energieflüsse sehen und den Verbrauch planen.",
+      "description": "Sieh in der Home-Assistant-Seitenleiste, wie viel Strom dein Haus gerade aus dem Netz, der PV-Anlage und dem Akku bezieht.",
+      "search": [
+        {
+          "text": "Energiefluss im Haus verfolgen",
+          "keywords": "Solar Photovoltaik Balkonkraftwerk Stromverbrauch"
+        },
+        {
+          "text": "E-Auto mit PV-Überschuss laden",
+          "keywords": "Wallbox Autoladen Strompreis"
+        }
+      ],
+      "features": [
+        "Stromfluss und aktuelle Kosten im Blick behalten",
+        "Speicher, Geräte und Wärmepumpe für günstige Stunden planen",
+        "Ladevorgänge nach Abfahrtszeit, Sonne, Preis oder CO₂ steuern",
+        "Energiebilanz nach Tag, Monat und Jahr auswerten und Tarife vergleichen"
+      ]
+    },
+    "en": {
+      "headline": "Track energy flows and plan consumption.",
+      "description": "See how much power your home draws from the grid, solar panels and battery in real time in the Home Assistant sidebar.",
+      "search": [
+        {
+          "text": "Track energy flows at home",
+          "keywords": "solar photovoltaic PV electricity consumption"
+        },
+        {
+          "text": "Charge an EV with surplus solar power",
+          "keywords": "wallbox car charging electricity prices"
+        }
+      ],
+      "features": [
+        "Monitor live power flows and costs",
+        "Schedule battery charging, appliances and heat pump operation for cheaper hours",
+        "Plan EV charging around departure time, sunshine, price or CO₂ emissions",
+        "Review daily, monthly and yearly energy balances and compare tariffs"
+      ]
+    }
+  },
+  {
     "id": "edl21",
     "name": "EDL21 / SML",
     "category": "energy",
