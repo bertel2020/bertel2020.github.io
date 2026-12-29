@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T06:59:53.076322+00:00",
+  "updated_at": "2026-12-29T11:40:11.275451+00:00",
   "repos": {
     "HA-Apps": {
       "stars": 66,
@@ -72,7 +72,7 @@
         "name": "v1.20.0",
         "html_url": "https://github.com/bertel2020/HA-Enocean-Eltako/releases/tag/v1.20.0",
         "published_at": "2026-12-23T17:44:25Z",
-        "downloads": 49,
+        "downloads": 56,
         "asset_count": 1
       }
     },
@@ -91,12 +91,12 @@
         "name": "Home Energy Center 1.0.0",
         "html_url": "https://github.com/bertel2020/HA-Home-Energy-Center/releases/tag/v1.0.0",
         "published_at": "2026-12-28T23:31:11Z",
-        "downloads": 0,
+        "downloads": 2,
         "asset_count": 1
       }
     },
     "HA-Housekeeper": {
-      "stars": 217,
+      "stars": 218,
       "forks": 18,
       "url": "https://github.com/bertel2020/HA-Housekeeper",
       "branch": "main",
@@ -110,7 +110,7 @@
         "name": "v2.7.0",
         "html_url": "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v2.7.0",
         "published_at": "2026-12-28T16:46:21Z",
-        "downloads": 1407,
+        "downloads": 2207,
         "asset_count": 1
       }
     },
@@ -129,7 +129,7 @@
         "name": "v2.8.0",
         "html_url": "https://github.com/bertel2020/HA-Proxon_FWT/releases/tag/v2.8.0",
         "published_at": "2026-12-28T19:08:04Z",
-        "downloads": 2,
+        "downloads": 3,
         "asset_count": 1
       }
     },
@@ -163,7 +163,7 @@
         "name": "Zeitarchiv Integration 1.14.0",
         "html_url": "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.14.0",
         "published_at": "2026-12-26T18:58:46Z",
-        "downloads": 1120,
+        "downloads": 1135,
         "asset_count": 1
       }
     },
@@ -210,17 +210,17 @@
       "forks": 1,
       "url": "https://github.com/bertel2020/HA-fritzbox_network",
       "branch": "main",
-      "pushed_at": "2026-12-27T11:18:28Z",
+      "pushed_at": "2026-12-29T07:15:21Z",
       "requirements": {
         "minimum_ha": "2026.8.0",
         "checked_at": "2026-12-29"
       },
       "release": {
-        "tag_name": "v1.31.0",
-        "name": "Release 1.31.0",
-        "html_url": "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.31.0",
-        "published_at": "2026-12-23T16:38:14Z",
-        "downloads": 147,
+        "tag_name": "v1.31.1",
+        "name": "Release 1.31.1",
+        "html_url": "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.31.1",
+        "published_at": "2026-12-29T07:15:43Z",
+        "downloads": 31,
         "asset_count": 1
       }
     },
@@ -239,7 +239,7 @@
         "name": "Release 2.9.1",
         "html_url": "https://github.com/bertel2020/HA-fritzbox_phone/releases/tag/v2.9.1",
         "published_at": "2026-12-16T13:37:53Z",
-        "downloads": 463,
+        "downloads": 468,
         "asset_count": 1
       }
     },
