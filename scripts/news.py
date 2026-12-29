@@ -24,11 +24,14 @@ def release_notes(releases):
     path = DATA / 'release-notes.json'
     notes = json.loads(path.read_text()) if path.exists() else {}
     for entry in releases.values():
-        if 'summary' in entry:
+        # Older model-generated summaries have no matching source excerpts.
+        pair = entry.get('excerpts')
+        if isinstance(pair, dict) and all(isinstance(pair.get(lang), str) and pair[lang].strip()
+                                          for lang in ('de', 'en')):
             version = notes.setdefault(entry['repo'], {}).setdefault(entry['tag'], {})
             for lang in ('de', 'en'):
                 if not version.get(lang):
-                    version[lang] = entry['summary'][lang]
+                    version[lang] = pair[lang]
     return notes
 
 

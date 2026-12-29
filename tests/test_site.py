@@ -209,19 +209,19 @@ class Website(unittest.TestCase):
     def test_release_summaries(self):
         url = 'https://github.com/example/demo/releases/tag/v1.0.0'
         release = dict(html_url=url, tag_name='v1.0.0', published_at='2026-01-01T00:00:00Z',
-                       body='The dashboard now shows battery levels.')
-        texts = {'de': 'Das Dashboard zeigt den Batteriestand.', 'en': release['body']}
+                       body='- The dashboard now shows the battery level of each device.')
+        texts = {'de': 'Das Dashboard zeigt den Batteriestand jedes Geräts.', 'en': release['body'][2:]}
         with tempfile.TemporaryDirectory() as tmp, patch.object(news, 'DATA', Path(tmp)):
             archive = news.DATA / 'releases.json'
             archive.write_text(json.dumps({url: dict(repo='demo', tag='v1.0.0', published=release['published_at'])}))
             (news.DATA / 'news.json').write_text('[]')
-            model = unittest.mock.Mock()
-            model.create_chat_completion.return_value = {'choices': [{'message': {'content': json.dumps(texts)}}]}
+            sources = [f'## 1.0.0\n### {section}\n- {texts[lang]}\n'.encode()
+                       for lang, section in [('de', 'Neu'), ('en', 'New')]]
             with patch.object(collector, 'releases', return_value=[release]), \
-                 patch.object(release_summaries, 'load_model', return_value=model):
+                 patch.object(refresh, 'request', side_effect=sources) as request:
                 release_summaries.main()
                 release_summaries.main()
-            model.create_chat_completion.assert_called_once()
+            self.assertEqual(request.call_count, 2)
             project = dict(id='demo', name='Demo', repos=['demo'])
             repos = {'demo': {'release': release}}
             for lang in ('de', 'en'):
@@ -232,3 +232,16 @@ class Website(unittest.TestCase):
             (news.DATA / 'release-notes.json').write_text(json.dumps({'demo': {'v1.0.0': {'de': 'Redaktion'}}}))
             self.assertEqual(news.entries('de', [project], repos)[0][3], 'Redaktion')
             self.assertEqual(news.entries('en', [project], repos)[0][3], texts['en'])
+
+    def test_unverified_release_summaries_are_withheld(self):
+        body = '- A double-click on the legend shows only the selected series.'
+        sections = {'de': '### Neu\n- Ein Doppelklick zeigt nur die ausgewählte Reihe an.',
+                    'en': '### New\n' + body}
+        self.assertIsNone(release_summaries.select_excerpts(body, dict(sections, de='')))
+        self.assertIsNone(release_summaries.select_excerpts(body, dict(sections, de=sections['de'] + '\n- Extra')))
+        self.assertIsNone(release_summaries.select_excerpts('- Unrelated change', sections))
+        self.assertIsNone(release_summaries.select_excerpts(body, dict(sections, de=sections['en'])))
+        self.assertEqual(release_summaries.version_section('## 1.0.1\n- Newer', 'v1.0.0'), '')
+        with tempfile.TemporaryDirectory() as tmp, patch.object(news, 'DATA', Path(tmp)):
+            self.assertEqual(news.release_notes({'url': {'repo': 'demo', 'tag': 'v1.0.0',
+                                                         'summary': {'de': 'Alt', 'en': 'Old'}}}), {})
