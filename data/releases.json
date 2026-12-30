@@ -74,6 +74,15 @@
     "repo": "HA-Device-Proxy",
     "tag": "v1.22.0"
   },
+  "https://github.com/bertel2020/HA-Device-Proxy/releases/tag/v1.23.0": {
+    "excerpts": {
+      "de": "Aufzeichnung hinzufügen: Eine .log-Datei lässt sich auf der Seite „Aufzeichnungen“ hochladen, ansehen und abspielen, ohne Samba.",
+      "en": "Add a recording: upload a .log file on the Recordings page, view it and play it back, without Samba."
+    },
+    "published": "2026-12-30T13:28:19Z",
+    "repo": "HA-Device-Proxy",
+    "tag": "v1.23.0"
+  },
   "https://github.com/bertel2020/HA-Device-Proxy/releases/tag/v1.6.2": {
     "published": "2026-11-14T21:47:36Z",
     "repo": "HA-Device-Proxy",
@@ -794,6 +803,15 @@
     "repo": "HA-Zeitarchiv",
     "tag": "v1.14.0"
   },
+  "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.15.0": {
+    "excerpts": {
+      "de": "Lovelace-Karte: Der Datumsauswahl von Home Assistant auf demselben Dashboard folgen",
+      "en": "Lovelace card: Follow the date selection of Home Assistant on the same dashboard"
+    },
+    "published": "2026-12-30T13:19:08Z",
+    "repo": "HA-Zeitarchiv",
+    "tag": "v1.15.0"
+  },
   "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.2.0": {
     "published": "2026-10-25T20:00:17Z",
     "repo": "HA-Zeitarchiv",
@@ -1064,6 +1082,15 @@
     "repo": "HA-fritzbox_network",
     "tag": "v1.31.1"
   },
+  "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.32.0": {
+    "excerpts": {
+      "de": "WAN-Datenmenge je Gerät: Neue Sensoren „WAN-Bytes empfangen“ und „WAN-Bytes gesendet“ mit der Internet-Datenmenge, die die Box für das Gerät zählt.",
+      "en": "WAN traffic per device: New sensors \"WAN bytes received\" and \"WAN bytes sent\" with the internet traffic the box counts for the device."
+    },
+    "published": "2026-12-29T16:01:45Z",
+    "repo": "HA-fritzbox_network",
+    "tag": "v1.32.0"
+  },
   "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.4.0": {
     "published": "2026-11-06T22:03:41Z",
     "repo": "HA-fritzbox_network",
@@ -1133,6 +1160,15 @@
     "published": "2026-11-05T18:34:28Z",
     "repo": "HA-fritzbox_phone",
     "tag": "v2.1.1"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_phone/releases/tag/v2.10.0": {
+    "excerpts": {
+      "de": "Anrufmonitor-Karte: Antippen klappt Details zum Anruf auf, mit Rückruf und, mit show_manage, „Ins Telefonbuch“ und „Sperren“. Ohne Anruf öffnet es die Entität.",
+      "en": "Call monitor card: Tapping expands the details of the call, with call back and, with show_manage, \"Add to phonebook\" and \"Block\". Without a call it opens the entity."
+    },
+    "published": "2026-12-30T11:57:46Z",
+    "repo": "HA-fritzbox_phone",
+    "tag": "v2.10.0"
   },
   "https://github.com/bertel2020/HA-fritzbox_phone/releases/tag/v2.2.0": {
     "published": "2026-11-05T18:40:57Z",

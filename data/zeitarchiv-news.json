@@ -1,0 +1,18 @@
+[
+  {
+    "id": "zeitarchiv-app-1-72-0",
+    "version": "1.72.0",
+    "project": "zeitarchiv",
+    "component": "app",
+    "path": "projects/zeitarchiv.html",
+    "de": [
+      "Zeitarchiv App 1.72.0",
+      "Charts mit Bereichen: Mehrere Bereiche untereinander teilen sich Zeitachse und Zoom, mit bis zu 50 Entitäten je Chart"
+    ],
+    "en": [
+      "Zeitarchiv App 1.72.0",
+      "Charts with panels: several panels below each other share the time axis and the zoom, with up to 50 entities per chart"
+    ],
+    "published": "2026-12-30T00:00:00Z"
+  }
+]
