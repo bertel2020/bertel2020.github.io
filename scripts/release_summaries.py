@@ -7,7 +7,7 @@ import collect_insights
 import news
 import refresh
 
-from check_release import app_story, changelog_paths, select_excerpts, version_section
+from check_release import app_story, bullets, changelog_paths, select_excerpts, version_section
 
 
 def update_app_news():
@@ -40,6 +40,26 @@ def update_app_news():
     archive.write_text(json.dumps(generated, ensure_ascii=False, indent=2) + '\n')
 
 
+def audi_commit_excerpts(tag, body, sections):
+    """Older Audi releases list commits instead of quoting the tagged changelog."""
+    base = f'https://github.com/{collect_insights.OWNER}/HA-audi_connect'
+    version = re.escape(tag.removeprefix('v'))
+    header = rf'^# \[{version}\]\({re.escape(base)}/compare/v\d+\.\d+\.\d+\.\.\.{re.escape(tag)}\)'
+    if not re.search(header, body, re.M):
+        return None
+    titles = re.findall(
+        rf'(?m)^\* (.+?) \(\[[0-9a-f]+\]\({re.escape(base)}/commit/[0-9a-f]{{40}}\)\) *$',
+        body,
+    )
+    # Match the entire topic label, never a partial word or a footer link.
+    supported = []
+    for _, _, text in bullets(sections['en']):
+        topic = re.match(r'^\*\*(.+?):\*\* ', text)
+        if topic and any(re.search(rf'\b{re.escape(topic[1])}\b', title, re.I) for title in titles):
+            supported.append('- ' + text)
+    return select_excerpts('\n'.join(supported), sections)
+
+
 def excerpts(repo, tag, body):
     if not re.fullmatch(r'v?\d+\.\d+\.\d+', tag):
         return None
@@ -48,7 +68,10 @@ def excerpts(repo, tag, body):
     for lang, path in changelog_paths(repo).items():
         markdown = refresh.request(base + path).decode('utf-8')
         sections[lang] = version_section(markdown, tag)
-    return select_excerpts(body, sections)
+    pair = select_excerpts(body, sections)
+    if not pair and repo == 'HA-audi_connect':
+        return audi_commit_excerpts(tag, body, sections)
+    return pair
 
 
 def main():

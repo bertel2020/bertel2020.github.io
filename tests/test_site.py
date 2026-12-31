@@ -246,6 +246,25 @@ class Website(unittest.TestCase):
             self.assertEqual(news.release_notes({'url': {'repo': 'demo', 'tag': 'v1.0.0',
                                                          'summary': {'de': 'Alt', 'en': 'Old'}}}), {})
 
+    def test_audi_commit_notes_require_matching_tag_and_topic(self):
+        base = 'https://github.com/bertel2020/HA-audi_connect'
+        tag = 'v1.2.0'
+        body = (f'# [1.2.0]({base}/compare/v1.1.0...{tag}) (2026-12-01)\n'
+                f'* add entities for new charging profiles ([abcdef0]({base}/commit/{"a"*40}))')
+        sections = {
+            'de': '**Neu**\n- **Ladeprofile:** Neue Ladeprofile erscheinen beim nächsten Abruf.',
+            'en': '**New**\n- **Charging profiles:** New charging profiles appear on the next poll.',
+        }
+        match = release_summaries.audi_commit_excerpts
+        self.assertEqual(match(tag, body, sections), {
+            'de': 'Ladeprofile: Neue Ladeprofile erscheinen beim nächsten Abruf.',
+            'en': 'Charging profiles: New charging profiles appear on the next poll.',
+        })
+        self.assertIsNone(match('v1.3.0', body, sections))
+        self.assertIsNone(match(tag, body.replace('charging profiles', 'vehicles'), sections))
+        self.assertIsNone(match(tag, body.replace('/commit/', '/issues/'), sections))
+        self.assertIsNone(match(tag, body, dict(sections, de='')))
+
     def test_zeitarchiv_app_highlights(self):
         app = {'app_version': '1.72.0', 'branch': 'main'}
         project = {'id': 'zeitarchiv', 'name': 'Zeitarchiv', 'repos': ['HA-Apps', 'HA-Zeitarchiv']}
