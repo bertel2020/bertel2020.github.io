@@ -812,6 +812,11 @@
     "repo": "HA-Zeitarchiv",
     "tag": "v1.15.0"
   },
+  "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.16.0": {
+    "published": "2026-12-31T12:40:36Z",
+    "repo": "HA-Zeitarchiv",
+    "tag": "v1.16.0"
+  },
   "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.2.0": {
     "published": "2026-10-25T20:00:17Z",
     "repo": "HA-Zeitarchiv",
@@ -1090,6 +1095,26 @@
     "published": "2026-12-29T16:01:45Z",
     "repo": "HA-fritzbox_network",
     "tag": "v1.32.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.33.0": {
+    "published": "2026-12-30T14:20:34Z",
+    "repo": "HA-fritzbox_network",
+    "tag": "v1.33.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.34.0": {
+    "published": "2026-12-31T11:38:06Z",
+    "repo": "HA-fritzbox_network",
+    "tag": "v1.34.0"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.34.1": {
+    "published": "2026-12-31T12:12:44Z",
+    "repo": "HA-fritzbox_network",
+    "tag": "v1.34.1"
+  },
+  "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.34.2": {
+    "published": "2026-12-31T12:52:39Z",
+    "repo": "HA-fritzbox_network",
+    "tag": "v1.34.2"
   },
   "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.4.0": {
     "published": "2026-11-06T22:03:41Z",
