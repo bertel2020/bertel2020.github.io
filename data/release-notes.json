@@ -101,7 +101,10 @@
     "v1.12.0": {
       "de": "Der KI-Assistent beantwortet Fragen zur Energiebilanz einer Kalenderwoche von Montag bis Sonntag.",
       "en": "The AI assistant can report energy totals for a calendar week from Monday to Sunday.",
-      "update": {"de": "Für Wochenwerte brauchst du eine App-Version mit Wochenansicht.", "en": "Weekly totals require an app version that supports weekly periods."}
+      "update": {
+        "de": "Für Wochenwerte brauchst du eine App-Version mit Wochenansicht.",
+        "en": "Weekly totals require an app version that supports weekly periods."
+      }
     },
     "v1.11.0": {
       "de": "Die Lovelace-Karte zeigt für Tabellen mit Quartalswerten den Hinweis auf das aktuelle Quartal.",
@@ -114,6 +117,22 @@
     "v1.10.0": {
       "de": "Die Karte übernimmt Schwellenlinien und farbige Wertebereiche aus dem Diagramm.",
       "en": "The card displays threshold lines and coloured ranges from the chart."
+    },
+    "v1.16.0": {
+      "de": "Lovelace-Tabellen erhalten eine Kalenderjahresnavigation; die KI kann Zählerstände freigegebener Zähler zum Tagesende abfragen (nur Administratoren).",
+      "en": "Lovelace tables gain calendar-year navigation; AI can retrieve end-of-day readings for shared meters (administrators only).",
+      "update": {
+        "de": "Zeitarchiv App 1.73.0 erforderlich.",
+        "en": "Requires Zeitarchiv app 1.73.0."
+      }
+    },
+    "v1.15.0": {
+      "de": "Lovelace-Karten unterstützen die Zeitraumnavigation und Diagrammpanels mit bis zu 50 Entitäten. Mehrere Archivverbindungen erhalten getrennte Labels; die Datenübertragung ist robuster.",
+      "en": "Lovelace cards support period navigation and chart panels with up to 50 entities. Multiple archive connections use separate labels and data transfer is more robust.",
+      "update": {
+        "de": "Für die neuen Kartenfunktionen ist App 1.72.0 oder neuer erforderlich.",
+        "en": "New card features require app 1.72.0 or later."
+      }
     }
   },
   "HA-Device-Proxy": {
@@ -184,7 +203,10 @@
     "v1.20.0": {
       "de": "Die Verbindungsübersicht zeigt Probleme und die nächsten Schritte. Die Adresse für Home Assistant lässt sich direkt kopieren.",
       "en": "The connections page highlights problems and next steps. You can copy the Home Assistant address directly.",
-      "update": {"de": "Änderungen an Zugriffsrechten und Hinweisen zu neuen Rechnern greifen erst nach „Speichern“. Bearbeite Verbindungen im Tab „Einstellungen“.", "en": "Save changes to connection permissions and new-computer alerts to apply them. Edit connections on the Settings tab."}
+      "update": {
+        "de": "Änderungen an Zugriffsrechten und Hinweisen zu neuen Rechnern greifen erst nach „Speichern“. Bearbeite Verbindungen im Tab „Einstellungen“.",
+        "en": "Save changes to connection permissions and new-computer alerts to apply them. Edit connections on the Settings tab."
+      }
     },
     "v1.18.0": {
       "de": "Die App meldet, wenn ein Modbus-Gerät in den letzten 24 Stunden deutlich langsamer oder unzuverlässiger geantwortet hat.",
@@ -201,6 +223,14 @@
     "v1.16.1": {
       "de": "Beim Einschalten einer Verbindung über MQTT gelten jetzt dieselben Prüfungen wie im Panel.",
       "en": "Enabling a connection over MQTT now runs the same checks as the panel."
+    },
+    "v1.23.0": {
+      "de": "Aufzeichnungen lassen sich hochladen und abspielen; Modbus-Testverbindungen funktionieren ohne echtes Gerät. gensio 3.0.6 behebt Sicherheits- und weitere Fehler.",
+      "en": "Recordings can be uploaded and replayed; Modbus test connections work without real hardware. gensio 3.0.6 fixes security and other issues.",
+      "update": {
+        "de": "Backups mit Testverbindungen sind in älteren Versionen nicht wiederherstellbar.",
+        "en": "Backups containing test connections cannot be restored in older versions."
+      }
     }
   },
   "HA-Housekeeper": {
@@ -371,7 +401,10 @@
     "v2.5.0": {
       "de": "Die Befundsensoren zählen Ursachen und Folgefehler gemeinsam. Kritische Ereignisse melden nur noch Befunde mit sofortigem Handlungsbedarf.",
       "en": "Finding sensors count each cause and its follow-up issues once. Critical events now cover only findings requiring immediate attention.",
-      "update": {"de": "Prüfe Grenzwerte in Automationen und passe Vorlagen für topics.level an. Die neuen Werte sind now, soon, whenever und none.", "en": "Review automation thresholds and update templates using topics.level. The new values are now, soon, whenever and none."}
+      "update": {
+        "de": "Prüfe Grenzwerte in Automationen und passe Vorlagen für topics.level an. Die neuen Werte sind now, soon, whenever und none.",
+        "en": "Review automation thresholds and update templates using topics.level. The new values are now, soon, whenever and none."
+      }
     },
     "v2.4.2": {
       "de": "Housekeeper liest App-, Host- und Speicherdaten über den Supervisor-Client von Home Assistant aus.",
@@ -538,7 +571,10 @@
     "v1.20.0": {
       "de": "Das experimentelle Einlernen über den Bus schreibt Sender direkt über FAM14 in unterstützte Aktoren. Die Funktion ist an realer Hardware noch ungetestet.",
       "en": "Experimental bus teach-in writes sender entries to supported actuators via FAM14. It has not yet been tested on physical hardware.",
-      "update": {"de": "Vor dem Einlernen mit PCT14 sichern und PCT14 vollständig schließen. Danach den Aktor in PCT14 neu einlesen und kontrollieren.", "en": "Before teaching in, back up with PCT14 and close it completely. Afterwards, read the actuator again in PCT14 and verify the result."}
+      "update": {
+        "de": "Vor dem Einlernen mit PCT14 sichern und PCT14 vollständig schließen. Danach den Aktor in PCT14 neu einlesen und kontrollieren.",
+        "en": "Before teaching in, back up with PCT14 and close it completely. Afterwards, read the actuator again in PCT14 and verify the result."
+      }
     },
     "v1.19.0": {
       "de": "Die Geräteverwaltung schlägt freie Sender-IDs aus dem verfügbaren Pool vor.",
@@ -573,7 +609,10 @@
     "v1.4.0": {
       "de": "Die Integration liest SML-Telegramme unter Home Assistant 2026.12 wieder korrekt aus.",
       "en": "The integration can read SML telegrams again on Home Assistant 2026.12.",
-      "update": {"de": "Vor der Installation prüfen, ob Home Assistant 2026.12 oder neuer läuft.", "en": "Check that you have Home Assistant 2026.12 or later before installing."}
+      "update": {
+        "de": "Vor der Installation prüfen, ob Home Assistant 2026.12 oder neuer läuft.",
+        "en": "Check that you have Home Assistant 2026.12 or later before installing."
+      }
     }
   },
   "HA-TPLink_Switch": {
@@ -630,7 +669,10 @@
     "v1.5.0": {
       "de": "„Regeneration aktiv“ meldet nur noch die Schritte 1 bis 10. Der Zähler seit dem letzten Service berücksichtigt Rücksetzungen in der Langzeitstatistik. Gültige Antworten bleiben auch nach einem Störbyte oder fremden Telegramm erhalten.",
       "en": "The regeneration sensor now covers steps 1–10 only. Long-term statistics for the service counter now account for resets. Valid responses survive stray bytes or foreign telegrams.",
-      "update": {"de": "Falls Home Assistant einen Statistikfehler meldet, korrigiere den Zähler unter „Reparaturen“.", "en": "If Home Assistant reports a statistics issue, correct the counter under Repairs."}
+      "update": {
+        "de": "Falls Home Assistant einen Statistikfehler meldet, korrigiere den Zähler unter „Reparaturen“.",
+        "en": "If Home Assistant reports a statistics issue, correct the counter under Repairs."
+      }
     }
   },
   "HA-kostal_piko": {
@@ -837,6 +879,30 @@
     "v1.20.0": {
       "de": "Repeater und FRITZ!Box können gleichzeitig Ringpuffer führen. Ein gemeinsamer Auslöser sichert die Aufnahmen.",
       "en": "A repeater and the router can run ring buffers simultaneously. A single trigger saves the captures."
+    },
+    "v1.34.2": {
+      "de": "Ausführlichere Diagnosen bei abgelehnten Zugriffen und ein LED-Schalter für Boxen ohne dimmbare LEDs.",
+      "en": "More detailed diagnostics for denied access and an LED switch for routers without dimmable LEDs."
+    },
+    "v1.34.1": {
+      "de": "Die Diagnose zeigt modellabhängige Unterstützung und Antworten für LED-Anzeige, Tastensperre, WPS und Auslastung.",
+      "en": "Diagnostics identify model-specific support and responses for LEDs, button lock, WPS and utilization."
+    },
+    "v1.34.0": {
+      "de": "Optionale LED-Steuerung, WPS und Tastensperre sowie ein zeitgesteuerter WLAN-Gastzugang.",
+      "en": "Optional LED control, WPS and button lock, plus timed guest Wi-Fi.",
+      "update": {
+        "de": "LED, WPS und Tastensperre benötigen FRITZ!Box-Einstellungsrechte; Unterstützung ist modellabhängig.",
+        "en": "LEDs, WPS and button lock require FRITZ!Box settings permissions; support varies by model."
+      }
+    },
+    "v1.33.0": {
+      "de": "Neue Orbit-Netzkarte, zeitlich begrenzte Zugangsprofile mit automatischer Rückstellung sowie Firmware-Update-Filter für Netzwerkgeräte.",
+      "en": "New orbit network map, temporary access profiles with automatic restoration, and a firmware-update filter for network devices."
+    },
+    "v1.32.0": {
+      "de": "Optionale Sensoren für empfangene und gesendete WAN-Datenmengen pro Gerät.",
+      "en": "Optional per-device sensors for received and sent WAN data volumes."
     }
   },
   "HA-fritzbox_phone": {
@@ -911,7 +977,10 @@
     "v2.9.1": {
       "de": "Telefonbuch und Rufsperre übertragen Umlaute, ß und Eurozeichen mit einer expliziten UTF-8-Deklaration.",
       "en": "Phonebook and call-blocking entries now declare UTF-8 explicitly to preserve accented characters, ß and euro signs.",
-      "update": {"de": "Trage bereits fehlerhaft gespeicherte Namen einmal neu ein. Danach lässt sich ein wegen dieser Einträge blockiertes Telefonbuch wieder abrufen.", "en": "Re-enter any names already stored incorrectly. This also restores phonebook access if those entries caused a parsing error."}
+      "update": {
+        "de": "Trage bereits fehlerhaft gespeicherte Namen einmal neu ein. Danach lässt sich ein wegen dieser Einträge blockiertes Telefonbuch wieder abrufen.",
+        "en": "Re-enter any names already stored incorrectly. This also restores phonebook access if those entries caused a parsing error."
+      }
     },
     "v2.9.0": {
       "de": "Der Sensor „Neue Anrufe“ zählt eingehende und verpasste Anrufe seit dem letzten Markieren als gesehen.",
@@ -920,7 +989,10 @@
     "v2.8.1": {
       "de": "Die Integration entfernt Steuerzeichen aus Namen und E-Mail-Adressen und korrigiert die Übertragung von Sonderzeichen.",
       "en": "The integration strips control characters from names and email addresses and fixes special-character handling.",
-      "update": {"de": "Bereits falsch gespeicherte Namen erneut eintragen.", "en": "Re-enter names that were already stored incorrectly."}
+      "update": {
+        "de": "Bereits falsch gespeicherte Namen erneut eintragen.",
+        "en": "Re-enter names that were already stored incorrectly."
+      }
     },
     "v2.8.0": {
       "de": "Die Gesprächsdauer steht zusätzlich als lesbarer Text im Attribut duration_text.",
@@ -933,6 +1005,10 @@
     "v2.7.1": {
       "de": "Der Timer für zeitgesteuerte Rufumleitungen und Anrufbeantworter bleibt erhalten, wenn die Box beim Ablauf nicht antwortet.",
       "en": "Timers for call forwarding and answering machines survive a router outage at the scheduled end time."
+    },
+    "v2.10.0": {
+      "de": "Anrufmonitor mit Details und Rückruf, nach Zeitraum filterbare Anruflisten und schnellerer Verbindungsaufbau ohne TLS.",
+      "en": "Call monitor with details and callback, call lists filtered by period, and faster connection setup without TLS."
     }
   },
   "HA-Proxon_FWT": {

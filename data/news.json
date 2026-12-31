@@ -1,5 +1,45 @@
 [
   {
+    "id": "zeitarchiv-app-1-73-0",
+    "version": "1.73.0",
+    "published": "2026-12-31T00:00:00Z",
+    "path": "projects/zeitarchiv.html",
+    "project": "zeitarchiv",
+    "component": "app",
+    "de": [
+      "Zeitarchiv App 1.73.0",
+      "Kalenderjahrestabellen mit Jahresnavigation und Zählerstände zum Stichtag mit Druckbericht, Export und KI-Abfrage; schnelleres Speichern großer Entitäten."
+    ],
+    "en": [
+      "Zeitarchiv App 1.73.0",
+      "Calendar-year tables with year navigation and meter readings at a reference date, including printable reports, export and AI queries; faster saving for large entities."
+    ],
+    "update": {
+      "de": "Für Jahresnavigation in Lovelace und die KI-Abfrage (nur Administratoren) auch die Integration auf 1.16.0 aktualisieren.",
+      "en": "Update the integration to 1.16.0 for year navigation in Lovelace and AI queries (administrators only)."
+    }
+  },
+  {
+    "id": "zeitarchiv-app-1-72-0",
+    "version": "1.72.0",
+    "published": "2026-12-30T00:00:00Z",
+    "path": "projects/zeitarchiv.html",
+    "project": "zeitarchiv",
+    "component": "app",
+    "de": [
+      "Zeitarchiv App 1.72.0",
+      "Diagramme mit synchronisierten Panels und bis zu 50 Entitäten, direkter Sprung zur Entität im passenden Zeitraum sowie Korrektur von Zählersprüngen."
+    ],
+    "en": [
+      "Zeitarchiv App 1.72.0",
+      "Charts with synchronized panels and up to 50 entities, drill-down to entities in the matching period, and counter-jump correction."
+    ],
+    "update": {
+      "de": "Für die neuen Diagrammfunktionen in Lovelace auch die Integration auf 1.15.0 oder neuer aktualisieren.",
+      "en": "Update the integration to 1.15.0 or later for the new chart features in Lovelace."
+    }
+  },
+  {
     "id": "project-insights",
     "published": "2026-12-27T10:47:24Z",
     "path": "insights.html",
