@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T13:36:19.673914+00:00",
+  "updated_at": "2027-01-02T19:23:42.537011+00:00",
   "repos": {
     "HA-Apps": {
       "stars": 70,
@@ -96,11 +96,11 @@
       }
     },
     "HA-Housekeeper": {
-      "stars": 223,
-      "forks": 19,
+      "stars": 234,
+      "forks": 20,
       "url": "https://github.com/bertel2020/HA-Housekeeper",
       "branch": "main",
-      "pushed_at": "2026-12-29T12:38:13Z",
+      "pushed_at": "2027-01-02T19:23:01Z",
       "requirements": {
         "minimum_ha": "2026.8.0",
         "checked_at": "2027-01-02"
@@ -110,7 +110,7 @@
         "name": "v2.7.0",
         "html_url": "https://github.com/bertel2020/HA-Housekeeper/releases/tag/v2.7.0",
         "published_at": "2026-12-28T16:46:21Z",
-        "downloads": 4442,
+        "downloads": 4874,
         "asset_count": 1
       }
     },
@@ -129,7 +129,7 @@
         "name": "v2.8.0",
         "html_url": "https://github.com/bertel2020/HA-Proxon_FWT/releases/tag/v2.8.0",
         "published_at": "2026-12-28T19:08:04Z",
-        "downloads": 7,
+        "downloads": 8,
         "asset_count": 1
       }
     },
@@ -163,7 +163,7 @@
         "name": "Zeitarchiv Integration 1.16.0",
         "html_url": "https://github.com/bertel2020/HA-Zeitarchiv/releases/tag/v1.16.0",
         "published_at": "2026-12-31T12:40:36Z",
-        "downloads": 1129,
+        "downloads": 1177,
         "asset_count": 1
       }
     },
@@ -220,7 +220,7 @@
         "name": "Release 1.34.2",
         "html_url": "https://github.com/bertel2020/HA-fritzbox_network/releases/tag/v1.34.2",
         "published_at": "2026-12-31T12:52:39Z",
-        "downloads": 140,
+        "downloads": 145,
         "asset_count": 1
       }
     },
@@ -239,7 +239,7 @@
         "name": "Release 2.10.0",
         "html_url": "https://github.com/bertel2020/HA-fritzbox_phone/releases/tag/v2.10.0",
         "published_at": "2026-12-30T11:57:46Z",
-        "downloads": 414,
+        "downloads": 426,
         "asset_count": 1
       }
     },
