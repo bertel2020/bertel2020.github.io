@@ -225,6 +225,12 @@
     },
     "media": [
       {
+        "name": "Caschys Blog",
+        "de": "HA Housekeeper 2.7.0 meldet ausgefallene Rauchmelder aufs Smartphone",
+        "en": "HA Housekeeper 2.7.0 sends phone alerts when smoke detectors go offline (German)",
+        "url": "https://stadt-bremerhaven.de/ha-housekeeper-version-2-7-0-meldet-ausgefallene-rauchmelder-aufs-smartphone/"
+      },
+      {
         "name": "Simon42",
         "de": "Home Assistant aufräumen, ohne etwas kaputtzumachen",
         "en": "Housekeeper review (German)",

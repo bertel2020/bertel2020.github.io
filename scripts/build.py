@@ -164,7 +164,7 @@ def home(l):
 <section class="section wrap"><div class="section-title"><h2>{t(l,"Im Fokus","Featured projects")}</h2></div><div class="featured">{featured}</div></section>
 <section class="section wrap" id="projects"><div class="section-title"><h2>{t(l,"Alle Projekte","All projects")}</h2><div class="catalog-share" hidden><button type="button" class="btn btn-outline">{t(l,"Link kopieren","Copy link")}</button><span role="status"></span></div></div><div class="filters" aria-label="{t(l,"Projekte filtern","Filter projects")}"><input id="project-search" type="search" class="search" placeholder="{t(l,"Projekt oder Funktion suchen…","Search projects or features…")}" aria-label="{t(l,"Projekt oder Funktion suchen","Search projects or features")}">{buttons}</div>{compatibility_form(l)}<div class="catalog">{catalog}</div><p id="empty-state" class="empty" role="status" hidden>{t(l,"Keine passenden Projekte gefunden.","No matching projects.")}</p></section>
 <section class="section wrap" id="releases"><div class="section-title"><h2>{t(l,"Aktuelle Releases","Latest releases")}</h2><p>{t(l,"Stabile Veröffentlichungen aus GitHub","Stable releases from GitHub")}</p></div><div class="release-list">{rels}</div><a class="back" href="news.html">{t(l,"Alle Meldungen und Releases","All news and releases")} →</a></section>
-<section class="section wrap" id="media"><div class="section-title"><h2>{t(l,"Videos & Berichte","Videos & coverage")}</h2></div><div class="media-grid">{press}</div></section>'''
+<section class="section wrap" id="media"><div class="section-title"><h2>{t(l,"Presse & Community","Press & Community")}</h2></div><div class="media-grid">{press}</div></section>'''
     return page(l,f'{title} | Roberto Martins',t(l,'Open-Source-Integrationen und Apps für Home Assistant von Roberto Martins.','Open-source integrations and apps for Home Assistant by Roberto Martins.'),folder(l)+'index.html',other,root,body)
 
 
@@ -476,7 +476,7 @@ def details(p,l):
         ('github', 'GitHub'),
     ])
     if med:
-        links.append(('media', t(l, 'Videos & Berichte', 'Videos & coverage')))
+        links.append(('media', t(l, 'Presse & Community', 'Press & Community')))
     jumps = ''.join(f'<a href="#{esc(target)}">{esc(label)}</a>' for target, label in links)
     demo_panel = ''.join(screenshot_demo(p, l, root, demo) for demo in demos)
     if demos:
@@ -488,7 +488,7 @@ def details(p,l):
 {troubleshooting(p,l,histories)}
 {demo_panel}
 <section class="wrap detail-body"><article class="panel"><h2 id="features">{t(l,"Funktionen","Features")}</h2><ul>{fts}</ul></article><aside class="panel"><h2 id="github">GitHub</h2>{rows}<p class="note">{t(l,"Downloadzahlen zählen Release-Dateien, nicht eindeutige Installationen.","Download counts refer to release assets, not unique installations.")}</p><p><a class="button-link" href="{GH}/{repo}/issues">{t(l,"Feedback und Fehlermeldungen","Feedback and issues")} ↗</a></p></aside></section>
-{('<section class="wrap section"><div class="section-title"><h2 id="media">'+t(l,"Videos & Berichte","Videos & coverage")+'</h2></div><div class="media-grid">'+med+'</div></section>') if med else ''}
+{('<section class="wrap section"><div class="section-title"><h2 id="media">'+t(l,"Presse & Community","Press & Community")+'</h2></div><div class="media-grid">'+med+'</div></section>') if med else ''}
 <section class="wrap section"><div class="section-title"><h2>{t(l,"Weitere Projekte","More projects")}</h2></div><div class="catalog">{''.join(card(q,l,root).replace('href="projects/','href="') for q in PROJECTS if q!=p and q.get('featured'))}</div><a class="back results-link" href="../index.html#projects">← {t(l,"Zurück zu den Ergebnissen","Back to results")}</a></section>'''
     return path,page(l,f'{name(p,l)} | Roberto Martins',p[l]['description'],path,other,root,body,src)
 if OUT.exists():shutil.rmtree(OUT)
